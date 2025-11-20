@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PINFRA - Almacén</title>
+
+  <link rel="icon" type="image/x-icon" href="./assets/icons/ico.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Carga local XLSX (preferente) -->
+  <script>
+    (function(){
+      const local = "./vendor/xlsx.full.min.js";
+      const s = document.createElement("script");
+      s.src = local;
+      s.onload = () => console.info("XLSX (local) cargado.");
+      s.onerror = () => console.warn("No se pudo cargar xlsx desde vendor/ (asegúrate de vendor/xlsx.full.min.js)");
+      document.head.appendChild(s);
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./assets/img/Logo.jpg" alt="logo" />
+        <h1>PINFRA · Almacén</h1>
+      </div>
+      <nav>
+        <button class="menu-item active" data-view="productos">
+          <span>📦</span> Productos
+        </button>
+        <button class="menu-item" data-view="entradas">
+          <span>📥</span> Entradas
+        </button>
+        <button class="menu-item" data-view="requisiciones">
+          <span>📋</span> Requisiciones
+        </button>
+        <button class="menu-item" data-view="salidas">
+          <span>📤</span> Salidas
+        </button>
+        <button class="menu-item" data-view="reportes">
+          <span>📊</span> Reportes
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <!-- Se actualiza automáticamente con JavaScript -->
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div class="top-left">
+          <h2 id="pageTitle">Productos</h2>
+        </div>
+        <div class="top-right">
+          <button id="btnBackup" class="btn small">
+            <span>💾</span> Backup
+          </button>
+          <button id="btnRestore" class="btn small">
+            <span>🔄</span> Restaurar
+          </button>
+          <button id="btnLimpiarSistema" class="btn small error">
+            <span>🗑️</span> Limpiar Sistema
+          </button>
+          <input id="inputRestoreJSON" type="file" accept=".json" style="display:none" />
+        </div>
+      </header>
+
+      <!-- PRODUCTOS -->
+      <section class="content" id="view-productos">
+        <div class="card controls-card">
+          <div class="row">
+            <input id="searchProducto" class="input" placeholder="Buscar producto por ID, nombre o descripción..." />
+            <div class="actions">
+              <button id="btnShowAddProduct" class="btn">
+                <span>➕</span> Agregar producto
+              </button>
+              <label class="btn file-btn">
+                <span>📊</span> Importar Excel
+                <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" />
+              </label>
+              <button id="btnExportCSV" class="btn ghost">
+                <span>📥</span> Exportar CSV
+              </button>
+            </div>
+          </div>
+          <div class="search-command-hint">
+            💡 Comandos: "stock:bajo", "stock:critico", "stock:cero", "marca:nombre"
+          </div>
+        </div>
+
+        <div id="addProductForm" class="card form-card hidden">
+          <h3>Agregar nuevo producto</h3>
+          <div class="form-grid">
+            <div>
+              <label>ID del producto *</label>
+              <input id="newProductId" class="input" placeholder="Ej: PROD-001" />
+            </div>
+            <div>
+              <label>Nombre *</label>
+              <input id="newProductName" class="input" placeholder="Nombre completo del producto" />
+            </div>
+            <div>
+              <label>Descripción</label>
+              <input id="newProductDescription" class="input" placeholder="Descripción del producto" />
+            </div>
+            <div>
+              <label>Marca</label>
+              <input id="newProductMarca" class="input" placeholder="Marca del producto" />
+            </div>
+            <div>
+              <label>Unidad de medida *</label>
+              <input id="newProductUnit" class="input" placeholder="Ej: Lt, Pza, Kg, Gal" />
+            </div>
+            <div>
+              <label>Stock inicial</label>
+              <input id="newProductStock" type="number" min="0" class="input" value="0" />
+            </div>
+            <div>
+              <label>Stock mínimo</label>
+              <input id="newProductMinStock" type="number" min="0" class="input" value="1" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="btnAddProduct" class="btn success">Guardar producto</button>
+            <button id="btnCancelAdd" class="btn ghost">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <div class="card-header">
+            <h4>Inventario de productos</h4>
+            <small>Total: <span id="productCount">0</span> productos</small>
+          </div>
+          <ul id="productosLista" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- ENTRADAS -->
+      <section class="content hidden" id="view-entradas">
+        <div class="card">
+          <h3>Registrar Entrada (Factura)</h3>
+          <div class="form-grid">
+            <div>
+              <label>Orden de Compra *</label>
+              <input id="entradaOrdenCompra" class="input" placeholder="Número de orden de compra" />
+            </div>
+            <div>
+              <label>Proveedor *</label>
+              <select id="entradaProveedor" class="input"></select>
+            </div>
+            <div>
+              <label>Número de Factura *</label>
+              <input id="entradaFactura" class="input" placeholder="Número de factura" />
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 16px; background: #f8fafc;">
+            <div class="card-header">
+              <h4 style="margin: 0;">Productos de la Factura</h4>
+            </div>
+            <div id="entradaItems" style="padding: 12px;">
+              <!-- Los items se agregan dinámicamente aquí -->
+            </div>
+            <div style="padding: 0 12px 12px;">
+              <button id="btnAddEntradaItem" class="btn small" type="button">+ Agregar Producto</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnAddEntrada" class="btn success">Registrar Entrada</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4>Historial de Entradas (Facturas)</h4>
+          </div>
+          <ul id="listaEntradas" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- REQUISICIONES -->
+      <section class="content hidden" id="view-requisiciones">
+        <div class="card">
+          <h3>Crear Nueva Requisición</h3>
+          <div class="form-grid">
+            <div>
+              <label>Solicitante *</label>
+              <select id="reqSolicitanteSelect" class="input"></select>
+            </div>
+            <div>
+              <label>Rol</label>
+              <input id="reqSolicitanteRol" class="input" readonly />
+            </div>
+            <div>
+              <label>Área</label>
+              <input id="reqSolicitanteArea" class="input" readonly />
+            </div>
+            <div>
+              <label>Turno *</label>
+              <select id="reqSolicitanteTurno" class="input">
+                <option value="">Seleccionar turno...</option>
+                <option value="Matutino">Matutino</option>
+                <option value="Vespertino">Vespertino</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 16px; background: #f8fafc;">
+            <div class="card-header">
+              <h4 style="margin: 0;">Productos Solicitados</h4>
+            </div>
+            <div id="reqItems" style="padding: 12px;">
+              <!-- Los items se agregan dinámicamente aquí -->
+            </div>
+            <div style="padding: 0 12px 12px;">
+              <button id="btnAddReqItem" class="btn small">+ Agregar Producto</button>
+            </div>
+          </div>
+
+          <div class="form-actions" style="margin-top: 20px;">
+            <button id="btnCreateReq" class="btn success">Crear Requisición</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4>Gestión de Solicitantes</h4>
+          </div>
+          <div style="padding: 16px;">
+            <div class="form-grid">
+              <div>
+                <label>Nombre completo *</label>
+                <input id="newSolicitanteNombre" class="input" placeholder="Ej: Juan Pérez" />
+              </div>
+              <div>
+                <label>Rol *</label>
+                <input id="newSolicitanteRol" class="input" placeholder="Ej: Intendencia" />
+              </div>
+              <div>
+                <label>Turno *</label>
+                <select id="newSolicitanteTurno" class="input">
+                  <option value="">Seleccionar...</option>
+                  <option value="Matutino">Matutino</option>
+                  <option value="Vespertino">Vespertino</option>
+                </select>
+              </div>
+              <div>
+                <label>Área *</label>
+                <input id="newSolicitanteArea" class="input" placeholder="Ej: Servicios Generales" />
+              </div>
+            </div>
+            <div class="form-actions" style="margin-top: 16px;">
+              <button id="btnAddSolicitante" class="btn">Agregar Solicitante</button>
+              <button id="btnAddSolicitanteQuick" class="btn ghost">Agregar Rápido</button>
+            </div>
+            <ul id="listaSolicitantes" class="list" style="margin-top: 16px;"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4>Requisiciones</h4>
+            <div>
+              <select id="filterStatus" class="input">
+                <option value="">Todos los estados</option>
+                <option>Pendiente</option>
+                <option>Validada</option>
+                <option>Autorizada</option>
+                <option>En Entrega</option>
+                <option>Entregada</option>
+                <option>Cerrada</option>
+                <option>Rechazada</option>
+              </select>
+            </div>
+          </div>
+          <ul id="listaRequisiciones" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- SALIDAS -->
+      <section class="content hidden" id="view-salidas">
+        <div class="card">
+          <div class="card-header">
+            <h4>Registro de Salidas (Entregas)</h4>
+          </div>
+          <div style="padding: 20px;">
+            <p style="color: var(--muted); margin: 0;">
+              Las salidas se generan automáticamente cuando se entregan las requisiciones autorizadas.
+              Cada entrega actualiza el stock de los productos.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h4>Historial de Salidas</h4>
+          </div>
+          <ul id="listaSalidas" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- REPORTES -->
+      <section class="content hidden" id="view-reportes">
+        <div id="reportesContent">
+          <!-- El contenido de reportes se genera dinámicamente -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PREVIEW -->
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Previsualización de importación</h3>
+      <div id="previewContainer" style="max-height:320px; overflow:auto; margin-top:8px;"></div>
+      <div class="modal-actions">
+        <button id="btnConfirmImport" class="btn success">Importar y sobrescribir</button>
+        <button id="btnCancelImport" class="btn ghost">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- App JS (único archivo, sin módulos) -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
