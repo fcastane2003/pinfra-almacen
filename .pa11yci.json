@@ -1,0 +1,23 @@
+{
+  "defaults": {
+    "timeout": 30000,
+    "wait": 3000,
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+    },
+    "standard": "WCAG2AA",
+    "hideElements": [
+      ".sr-only"
+    ]
+  },
+  "urls": [
+    {
+      "url": "http://localhost:8080/",
+      "screenCapture": "pa11y-screenshots/homepage.png"
+    },
+    {
+      "url": "http://localhost:8080/almacen.html",
+      "screenCapture": "pa11y-screenshots/almacen.png"
+    }
+  ]
+}

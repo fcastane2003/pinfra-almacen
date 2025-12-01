@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Ejecutando pre-commit checks..."
+
+# Ejecutar lint-staged
+npx lint-staged
+
+# Ejecutar tests rápidos
+echo "🧪 Ejecutando tests rápidos..."
+npm test -- --passWithNoTests --silent
+
+if [ $? -ne 0 ]; then
+  echo "❌ Tests fallaron. Por favor corrige los errores antes del commit."
+  exit 1
+fi
+
+echo "✅ Pre-commit checks pasaron correctamente"

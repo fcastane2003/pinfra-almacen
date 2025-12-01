@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PINFRA - Almacén PRO</title>
+  <link rel="icon" type="image/x-icon" href="assets/icons/ico.ico" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Pantalla de carga -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Iniciando Sistema PINFRA Almacén PRO...</div>
+    <div class="loading-details" id="loadingDetails">Cargando componentes del sistema</div>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">🌓</button>
+  
+  <div class="app" id="appContainer" style="display: none;">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/img/Logo.jpg" alt="Logo PINFRA Almacén" onerror="this.style.display='none'" />
+        <h1>PINFRA · Almacén PRO</h1>
+      </div>
+      <nav aria-label="Navegación principal">
+        <button class="menu-item active" data-view="productos" aria-current="page" type="button">
+          <span>📦</span> Productos
+        </button>
+        <button class="menu-item" data-view="entradas" type="button">
+          <span>📥</span> Entradas
+        </button>
+        <button class="menu-item" data-view="requisiciones" type="button">
+          <span>📋</span> Requisiciones
+        </button>
+        <button class="menu-item" data-view="salidas" type="button">
+          <span>📤</span> Salidas
+        </button>
+        <button class="menu-item" data-view="reportes" type="button">
+          <span>📊</span> Reportes
+        </button>
+        <button class="menu-item" data-view="auditoria" type="button">
+          <span>🛡️</span> Auditoría
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-info">
+          <small>v2.3 OPTIMIZADO</small>
+          <small id="dbInfo">Cargando...</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent">
+      <header class="topbar">
+        <div class="top-left">
+          <h1 id="pageTitle">Productos</h1>
+          <div id="systemIndicators" class="system-indicators">
+            <span class="indicator" id="indicatorProducts">
+              <span>📦</span> <span id="productCount">0</span> productos
+            </span>
+            <span class="indicator warning" id="indicatorLowStock">
+              <span>⚠️</span> <span id="lowStockCount">0</span> bajos
+            </span>
+            <span class="indicator error" id="indicatorZeroStock">
+              <span>🔴</span> <span id="zeroStockCount">0</span> agotados
+            </span>
+            <span class="indicator good" id="indicatorSystem">
+              <span>✅</span> Sistema
+            </span>
+          </div>
+        </div>
+        <div class="top-right">
+          <button id="btnSugerencias" class="btn small warning" type="button" title="Ver sugerencias de compra">
+            <span>💡</span> Sugerencias
+          </button>
+          <button id="btnBackup" class="btn small" type="button" title="Crear backup del sistema">
+            <span>💾</span> Backup
+          </button>
+          <button id="btnRestore" class="btn small" type="button" title="Restaurar desde backup">
+            <span>🔄</span> Restaurar
+          </button>
+          <button id="btnDiagnostico" class="btn small" type="button" title="Diagnóstico del sistema">
+            <span>🔍</span> Diagnóstico
+          </button>
+          <button id="btnLimpiarSistema" class="btn small error" type="button" title="Limpiar todos los datos">
+            <span>🗑️</span> Limpiar
+          </button>
+          <input id="inputRestoreJSON" type="file" accept=".json" style="display:none" aria-label="Seleccionar archivo de respaldo" />
+        </div>
+      </header>
+
+      <!-- VISTA PRODUCTOS -->
+      <section class="content" id="view-productos">
+        <div class="card controls-card">
+          <form id="searchForm" class="row">
+            <input id="searchProducto" class="input" placeholder="Buscar producto por ID, nombre, marca o categoría..." 
+                   aria-label="Buscar productos" />
+            <div class="actions">
+              <button id="btnShowAddProduct" class="btn primary" type="button">
+                <span>➕</span> Agregar producto
+              </button>
+              <label class="btn primary file-btn">
+                <span>📊</span> Importar Excel
+                <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" aria-label="Importar desde Excel" />
+                <span class="sr-only">Seleccionar archivo Excel para importar</span>
+              </label>
+              <button id="btnExportCSV" class="btn ghost" type="button" title="Exportar a CSV">
+                <span>📥</span> Exportar CSV
+              </button>
+            </div>
+          </form>
+          <div class="search-command-hint">
+            💡 Comandos de búsqueda: "stock:bajo", "stock:critico", "stock:cero", "marca:nombre", "categoria:nombre"
+          </div>
+        </div>
+
+        <form id="addProductForm" class="card form-card hidden">
+          <h2>Agregar nuevo producto</h2>
+          <div class="form-grid">
+            <div>
+              <label for="newProductId">ID del producto *</label>
+              <input id="newProductId" class="input" placeholder="Ej: PROD-001" required name="id" />
+            </div>
+            <div>
+              <label for="newProductName">Nombre *</label>
+              <input id="newProductName" class="input" placeholder="Nombre completo del producto" required name="nombre" />
+            </div>
+            <div>
+              <label for="newProductDescription">Descripción</label>
+              <input id="newProductDescription" class="input" placeholder="Descripción del producto" name="descripcion" />
+            </div>
+            <div>
+              <label for="newProductMarca">Marca</label>
+              <input id="newProductMarca" class="input" placeholder="Marca del producto" name="marca" />
+            </div>
+            <div>
+              <label for="newProductCategoria">Categoría</label>
+              <select id="newProductCategoria" class="input" name="categoria">
+                <option value="">Seleccionar categoría...</option>
+                <option value="Limpieza">Limpieza</option>
+                <option value="Papelería">Papelería</option>
+                <option value="Herramientas">Herramientas</option>
+                <option value="Seguridad">Seguridad</option>
+                <option value="Oficina">Oficina</option>
+                <option value="Mantenimiento">Mantenimiento</option>
+                <option value="Eléctrico">Eléctrico</option>
+                <option value="Fontanería">Fontanería</option>
+              </select>
+            </div>
+            <div>
+              <label for="newProductUnit">Unidad de medida *</label>
+              <input id="newProductUnit" class="input" placeholder="Ej: Pza, Lt, Kg, Gal, m" required name="unidad" />
+            </div>
+            <div>
+              <label for="newProductStock">Stock inicial</label>
+              <input id="newProductStock" type="number" min="0" class="input" value="0" name="stock" />
+            </div>
+            <div>
+              <label for="newProductMinStock">Stock mínimo</label>
+              <input id="newProductMinStock" type="number" min="1" class="input" value="1" name="stockMinimo" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="btnAddProduct" class="btn success" type="submit">Guardar producto</button>
+            <button id="btnCancelAdd" class="btn ghost" type="button">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="card list-card">
+          <div class="card-header">
+            <h2>Inventario de productos</h2>
+            <div class="card-stats">
+              <small>Total: <span id="productCountHeader">0</span> | </small>
+              <small>Stock bajo: <span id="lowStockCountHeader">0</span> | </small>
+              <small>Sin stock: <span id="zeroStockCountHeader">0</span></small>
+            </div>
+          </div>
+          <ul id="productosLista" class="list" aria-label="Lista de productos"></ul>
+        </div>
+      </section>
+
+      <!-- OTRAS VISTAS (se generan dinámicamente) -->
+      <section class="content hidden" id="view-entradas"></section>
+      <section class="content hidden" id="view-requisiciones"></section>
+      <section class="content hidden" id="view-salidas"></section>
+      <section class="content hidden" id="view-reportes"></section>
+      <section class="content hidden" id="view-auditoria"></section>
+    </main>
+  </div>
+
+  <!-- MODALES CON ACCESIBILIDAD MEJORADA -->
+  <div id="sugerenciasModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sugerenciasTitle">
+    <div class="modal-content" style="max-width: 700px;">
+      <h2 id="sugerenciasTitle">💡 Sugerencias de Compra Inteligentes</h2>
+      <div id="sugerenciasContent" style="max-height: 400px; overflow-y: auto;"></div>
+      <div class="modal-actions">
+        <button id="btnGenerarOC" class="btn success" type="button">📋 Generar Órdenes de Compra</button>
+        <button id="btnExportSugerencias" class="btn primary" type="button">📥 Exportar Sugerencias</button>
+        <button id="btnCerrarSugerencias" class="btn ghost" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="diagnosticoModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="diagnosticoTitle">
+    <div class="modal-content" style="max-width: 800px;">
+      <h2 id="diagnosticoTitle">🔍 Diagnóstico del Sistema</h2>
+      <div id="diagnosticoContent" style="max-height: 500px; overflow-y: auto;"></div>
+      <div class="modal-actions">
+        <button id="btnCerrarDiagnostico" class="btn ghost" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" aria-live="polite" aria-atomic="true" role="status"></div>
+
+  <!-- Scripts: vendor XLSX + main ES module -->
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
