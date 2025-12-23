@@ -1,0 +1,445 @@
+{% extends "base_modulos.html" %}
+
+{% block title %}Compras - Almacén PINFRA{% endblock %}
+
+{% block page_content %}
+<div class="content-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1>Compras</h1>
+        <button class="btn btn-primary" type="button" onclick="abrirModalNuevaOrden()" data-bs-toggle="modal" data-bs-target="#modalOrden">
+            <i class="fas fa-plus me-2"></i>Nueva Orden
+        </button>
+    </div>
+</div>
+
+<div class="content-main">
+    <!-- Estadísticas -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100" style="border-left: 4px solid #17A2B8;">
+                <div class="card-body text-center">
+                    <i class="fas fa-shopping-cart" style="font-size: 2rem; color: #17A2B8;"></i>
+                    <h6 class="card-title mt-2 mb-1" style="color: #666;">Total Órdenes</h6>
+                    <h3 id="totalOrdenes" style="color: #17A2B8; font-weight: bold;">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100" style="border-left: 4px solid #FFC107;">
+                <div class="card-body text-center">
+                    <i class="fas fa-hourglass-half" style="font-size: 2rem; color: #FFC107;"></i>
+                    <h6 class="card-title mt-2 mb-1" style="color: #666;">Pendientes</h6>
+                    <h3 id="ordenesPendientes" style="color: #FFC107; font-weight: bold;">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100" style="border-left: 4px solid #28A745;">
+                <div class="card-body text-center">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; color: #28A745;"></i>
+                    <h6 class="card-title mt-2 mb-1" style="color: #666;">Recibidas</h6>
+                    <h3 id="ordenesRecibidas" style="color: #28A745; font-weight: bold;">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card h-100" style="border-left: 4px solid #0066CC;">
+                <div class="card-body text-center">
+                    <i class="fas fa-dollar-sign" style="font-size: 2rem; color: #0066CC;"></i>
+                    <h6 class="card-title mt-2 mb-1" style="color: #666;">Total Gastado</h6>
+                    <h3 id="totalGastado" style="color: #0066CC; font-weight: bold;">$0.00</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tabs for Órdenes, Facturas and Proveedores -->
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="ordenes-tab" data-bs-toggle="tab" data-bs-target="#ordenes-content" type="button" role="tab">
+                <i class="fas fa-list me-2"></i>Órdenes de Compra
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="facturas-tab" data-bs-toggle="tab" data-bs-target="#facturas-content" type="button" role="tab">
+                <i class="fas fa-file-invoice me-2"></i>Facturas
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="proveedores-tab" data-bs-toggle="tab" data-bs-target="#proveedores-content" type="button" role="tab">
+                <i class="fas fa-building me-2"></i>Proveedores
+            </button>
+        </li>
+    </ul>
+
+    <!-- Órdenes Tab -->
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="ordenes-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Órdenes de Compra</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="ordenesTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Número</th>
+                                    <th>Proveedor</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">Cargando órdenes...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Facturas Tab -->
+        <div class="tab-pane fade" id="facturas-content" role="tabpanel">
+            <div class="row mb-3">
+                <div class="col-12">
+                    <button class="btn btn-primary" type="button" onclick="abrirModalNuevaFactura()" data-bs-toggle="modal" data-bs-target="#modalFactura">
+                        <i class="fas fa-plus me-2"></i>Nueva Factura
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Facturas de Proveedor</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="facturasTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Número</th>
+                                    <th>Proveedor</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">Cargando facturas...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proveedores Tab -->
+        <div class="tab-pane fade" id="proveedores-content" role="tabpanel">
+            <div class="card">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">Proveedores</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="proveedoresTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Contacto</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Ciudad</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted">Cargando proveedores...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nueva/Editar Orden -->
+<div class="modal fade" id="modalOrden" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalOrdenTitulo">Nueva Orden de Compra</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formOrden">
+                    <!-- CSRF token - Flask-WTF deshabilitado para API-first approach -->
+                    <input type="hidden" id="ordenId" value="">
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="ordenProveedor" class="form-label">Proveedor</label>
+                            <select id="ordenProveedor" class="form-select" required>
+                                <option value="">Seleccionar proveedor...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ordenNumeroManual" class="form-label">Número Manual (OC)</label>
+                            <input type="text" id="ordenNumeroManual" class="form-control" placeholder="Ej: 120" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="ordenFecha" class="form-label">Fecha</label>
+                            <input type="date" id="ordenFecha" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Productos</label>
+                        <div id="productosOrdenContainer">
+                            <div class="row mb-2">
+                                <div class="col-md-5">
+                                    <select class="form-select producto-select-orden" required>
+                                        <option value="">Seleccionar producto...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" class="form-control cantidad-orden-input" placeholder="Cantidad" min="1" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="number" class="form-control precio-orden-input" placeholder="Precio unitario" step="0.01" min="0" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-danger btn-sm w-100" onclick="eliminarProductoOrden(this)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-secondary mt-2" onclick="agregarProductoOrden()">
+                            <i class="fas fa-plus me-2"></i>Agregar Producto
+                        </button>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ordenEstado" class="form-label">Estado</label>
+                        <select id="ordenEstado" class="form-select" required>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Recibida">Recibida</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="guardarOrden()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Detalles Orden -->
+<div class="modal fade" id="modalDetallesOrden" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-file-alt me-2"></i>Detalles de Orden de Compra</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detallesOrdenContent">
+                <p class="text-muted">Cargando detalles...</p>
+            </div>
+            
+            <!-- Sección de Evidencias -->
+            <div class="modal-body border-top" id="seccionEvidenciasOrden">
+                <h6 class="mb-3"><i class="fas fa-camera me-2 text-primary"></i>Evidencias de la Orden de Compra</h6>
+                
+                <!-- Subir nueva evidencia -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <input type="file" class="form-control" id="inputEvidenciaOrden" 
+                                       accept="image/*,.pdf" onchange="previsualizarEvidenciaOrden(this)">
+                                <small class="text-muted">Formatos permitidos: JPG, PNG, GIF, PDF, WEBP</small>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success w-100" onclick="subirEvidenciaOrden()">
+                                    <i class="fas fa-upload me-2"></i>Subir Evidencia
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Preview -->
+                        <div id="previewEvidenciaOrden" class="mt-3" style="display: none;">
+                            <img id="imgPreviewOrden" src="" alt="Preview" class="img-thumbnail" style="max-height: 150px;">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lista de evidencias existentes -->
+                <div id="listaEvidenciasOrden" class="row g-3">
+                    <div class="col-12 text-center text-muted">
+                        <i class="fas fa-images fa-2x mb-2"></i>
+                        <p>No hay evidencias adjuntas</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Nueva Factura -->
+<div class="modal fade" id="modalFactura" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Nueva Factura</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formFactura">
+                    <!-- CSRF token - Flask-WTF deshabilitado para API-first approach -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="facturanNumeroSerie" class="form-label">Número de Serie</label>
+                            <input type="text" class="form-control" id="facturaNúmeroSerie" placeholder="Ej. 001">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="facturaNumeroManual" class="form-label">Número Manual</label>
+                            <input type="text" class="form-control" id="facturaNumeroManual" placeholder="Ej. 530A">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="facturaProveedor" class="form-label">Proveedor</label>
+                            <select class="form-select" id="facturaProveedor" required>
+                                <option value="">Seleccionar proveedor...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="facturaFecha" class="form-label">Fecha</label>
+                            <input type="date" id="facturaFecha" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Total</label>
+                        <input type="number" class="form-control" id="facturaTotal" placeholder="0.00" step="0.01" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" id="facturaObservaciones" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar Factura</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Detalles Factura -->
+<div class="modal fade" id="modalDetallesFactura" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="fas fa-file-invoice me-2"></i>Detalles de Factura</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detallesFacturaContent">
+                <p class="text-muted">Cargando detalles...</p>
+            </div>
+            
+            <!-- Sección de Evidencias de Factura -->
+            <div class="modal-body border-top" id="seccionEvidenciasFactura">
+                <h6 class="mb-3"><i class="fas fa-camera me-2 text-success"></i>Evidencias de la Factura</h6>
+                
+                <!-- Subir nueva evidencia -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <input type="file" class="form-control" id="inputEvidenciaFactura" 
+                                       accept="image/*,.pdf" onchange="previsualizarEvidenciaFactura(this)">
+                                <small class="text-muted">Formatos permitidos: JPG, PNG, GIF, PDF, WEBP</small>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success w-100" onclick="subirEvidenciaFactura()">
+                                    <i class="fas fa-upload me-2"></i>Subir Evidencia
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Preview -->
+                        <div id="previewEvidenciaFactura" class="mt-3" style="display: none;">
+                            <img id="imgPreviewFactura" src="" alt="Preview" class="img-thumbnail" style="max-height: 150px;">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lista de evidencias existentes -->
+                <div id="listaEvidenciasFactura" class="row g-3">
+                    <div class="col-12 text-center text-muted">
+                        <i class="fas fa-images fa-2x mb-2"></i>
+                        <p>No hay evidencias adjuntas</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Imagen Grande -->
+<div class="modal fade" id="modalVerImagen" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloImagenModal">Evidencia</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center p-0" style="background: #333;">
+                <img id="imagenGrandeModal" src="" alt="Evidencia" class="img-fluid" style="max-height: 80vh;">
+            </div>
+            <div class="modal-footer">
+                <a id="btnDescargarImagen" href="" download class="btn btn-primary">
+                    <i class="fas fa-download me-2"></i>Descargar
+                </a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/compras.js') }}"></script>
+<script src="{{ url_for('static', filename='js/facturas.js') }}"></script>
+{% endblock %}

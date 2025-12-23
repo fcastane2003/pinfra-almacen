@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico del Sistema - Productos</title>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icono.png') }}">
+    <style>
+        body { font-family: Segoe UI, sans-serif; margin: 20px; background: #f5f7fa; }
+        .section { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .title { color: #003366; font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+        .subsection { margin: 15px 0; padding: 15px; background: #f9f9f9; border-left: 4px solid #0066CC; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .code { background: #f0f0f0; padding: 10px; border-radius: 4px; font-family: monospace; overflow-x: auto; }
+        button { padding: 10px 15px; margin: 5px; background: #0066CC; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #004499; }
+        #resultado { margin-top: 15px; padding: 15px; background: #fffbf0; border: 1px solid #ffa500; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #003366; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="section">
+<div style="text-align:center; margin-bottom:18px;">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Premium" style="max-width:90px; margin-bottom:8px; border-radius:18px; box-shadow:0 2px 12px #3332;">
+</div>
+        <div class="title">🔍 Diagnóstico del Sistema - Productos</div>
+    
+    <div class="subsection">
+        <h3>Token JWT</h3>
+        <p>Token guardado: <span id="tokenStatus" class="error">No encontrado</span></p>
+        <div id="tokenContent" class="code" style="display:none;"></div>
+    </div>
+    
+    <div class="subsection">
+        <h3>API /api/inventario/productos</h3>
+        <button onclick="testAPI()">Probar API</button>
+        <div id="apiResult"></div>
+    </div>
+    
+    <div class="subsection">
+        <h3>Información en Página</h3>
+        <button onclick="checkPageElements()">Verificar Elementos</button>
+        <div id="pageResult"></div>
+    </div>
+    
+    <div class="subsection">
+        <h3>Verificación de JavaScript</h3>
+        <button onclick="checkJSFunctions()">Verificar Funciones</button>
+        <div id="jsResult"></div>
+    </div>
+</div>
+
+<script>
+// Verificar si el token existe
+window.addEventListener('load', () => {
+    const token = localStorage.getItem('token');
+    const tokenEl = document.getElementById('tokenStatus');
+    const tokenContent = document.getElementById('tokenContent');
+    
+    if (token) {
+        tokenEl.innerHTML = `<span class="success">✓ Token encontrado (${token.substring(0, 20)}...)</span>`;
+        tokenContent.textContent = token;
+        tokenContent.style.display = 'block';
+    } else {
+        tokenEl.innerHTML = '<span class="error">✗ NO hay token en localStorage</span>';
+    }
+});
+
+// Probar API
+async function testAPI() {
+    const result = document.getElementById('apiResult');
+    const token = localStorage.getItem('token');
+    
+    result.innerHTML = '<p>Probando...</p>';
+    
+    try {
+        const response = await fetch('/api/inventario/productos', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': token ? `Bearer ${token}` : ''
+            }
+        });
+        
+        const data = await response.json();
+        
+        let html = `
+            <p><strong>Status:</strong> ${response.status}</p>
+            <p><strong>Content-Type:</strong> ${response.headers.get('content-type')}</p>
+        `;
+        
+        if (response.ok) {
+            html += `
+                <p class="success">✓ API respondió correctamente</p>
+                <p><strong>Total de productos:</strong> ${data.total || 0}</p>
+                <p><strong>Productos en página:</strong> ${data.data ? data.data.length : 0}</p>
+            `;
+            
+            if (data.data && data.data.length > 0) {
+                html += `
+                    <h4>Primeros 3 productos:</h4>
+                    <table>
+                        <tr>
+                            <th>ID</th><th>SKU</th><th>Nombre</th><th>Stock</th>
+                        </tr>
+                `;
+                data.data.slice(0, 3).forEach(p => {
+                    html += `<tr>
+                        <td>${p.id}</td>
+                        <td>${p.sku}</td>
+                        <td>${p.nombre}</td>
+                        <td>${p.stock_actual}</td>
+                    </tr>`;
+                });
+                html += '</table>';
+            }
+        } else {
+            html += `<p class="error">✗ Error: ${data.error || response.statusText}</p>`;
+        }
+        
+        result.innerHTML = html;
+    } catch (error) {
+        result.innerHTML = `<p class="error">✗ Error de conexión: ${error.message}</p>`;
+    }
+}
+
+// Verificar elementos de página
+function checkPageElements() {
+    const result = document.getElementById('pageResult');
+    let html = '';
+    
+    // En esta página de diagnóstico, no hay tabla, pero en inventario.html sí
+    html += '<p><em>Esta es una página de diagnóstico.</em></p>';
+    html += '<p>En la página de inventario, se verifica:</p>';
+    html += '<ul>';
+    html += '<li>Elemento #productosTable (tabla principal)</li>';
+    html += '<li>Elemento tbody (cuerpo de tabla)</li>';
+    html += '<li>Elemento #modalProducto (modal de nuevo producto)</li>';
+    html += '</ul>';
+    
+    result.innerHTML = html;
+}
+
+// Verificar funciones JS
+function checkJSFunctions() {
+    const result = document.getElementById('jsResult');
+    let html = '<ul>';
+    
+    // Verificar API client
+    if (typeof window.Inventario !== 'undefined') {
+        html += '<li class="success">✓ API Client Inventario existe</li>';
+    } else {
+        html += '<li class="error">✗ API Client Inventario NO existe</li>';
+    }
+    
+    // Verificar función cargarProductos
+    if (typeof window.cargarProductos !== 'undefined') {
+        html += '<li class="success">✓ Función cargarProductos existe</li>';
+    } else {
+        html += '<li class="error">✗ Función cargarProductos NO existe</li>';
+    }
+    
+    // Verificar función cargarEstadisticas
+    if (typeof window.cargarEstadisticas !== 'undefined') {
+        html += '<li class="success">✓ Función cargarEstadisticas existe</li>';
+    } else {
+        html += '<li class="error">✗ Función cargarEstadisticas NO existe</li>';
+    }
+    
+    html += '</ul>';
+    result.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
