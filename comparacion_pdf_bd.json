@@ -1,0 +1,638 @@
+{
+  "productos_correctos": [],
+  "productos_incompletos": [
+    {
+      "sku": "PROD-007",
+      "bd": 4.0,
+      "pdf": 7,
+      "falta": 3.0
+    },
+    {
+      "sku": "PROD-008",
+      "bd": 0.0,
+      "pdf": 8,
+      "falta": 8.0
+    },
+    {
+      "sku": "PROD-012",
+      "bd": 6.0,
+      "pdf": 12,
+      "falta": 6.0
+    },
+    {
+      "sku": "PROD-013",
+      "bd": 7.0,
+      "pdf": 13,
+      "falta": 6.0
+    },
+    {
+      "sku": "PROD-015",
+      "bd": 7.0,
+      "pdf": 15,
+      "falta": 8.0
+    },
+    {
+      "sku": "PROD-016",
+      "bd": 3.0,
+      "pdf": 16,
+      "falta": 13.0
+    },
+    {
+      "sku": "PROD-017",
+      "bd": 14.0,
+      "pdf": 17,
+      "falta": 3.0
+    },
+    {
+      "sku": "PROD-019",
+      "bd": 3.0,
+      "pdf": 19,
+      "falta": 16.0
+    },
+    {
+      "sku": "PROD-020",
+      "bd": 1.0,
+      "pdf": 20,
+      "falta": 19.0
+    },
+    {
+      "sku": "PROD-021",
+      "bd": 1.0,
+      "pdf": 21,
+      "falta": 20.0
+    },
+    {
+      "sku": "PROD-022",
+      "bd": 0.0,
+      "pdf": 22,
+      "falta": 22.0
+    },
+    {
+      "sku": "PROD-023",
+      "bd": 3.0,
+      "pdf": 23,
+      "falta": 20.0
+    },
+    {
+      "sku": "PROD-024",
+      "bd": 9.0,
+      "pdf": 24,
+      "falta": 15.0
+    },
+    {
+      "sku": "PROD-025",
+      "bd": 4.0,
+      "pdf": 25,
+      "falta": 21.0
+    },
+    {
+      "sku": "PROD-026",
+      "bd": 20.0,
+      "pdf": 26,
+      "falta": 6.0
+    },
+    {
+      "sku": "PROD-027",
+      "bd": 0.0,
+      "pdf": 27,
+      "falta": 27.0
+    },
+    {
+      "sku": "PROD-036",
+      "bd": 3.0,
+      "pdf": 36,
+      "falta": 33.0
+    },
+    {
+      "sku": "PROD-037",
+      "bd": 13.0,
+      "pdf": 37,
+      "falta": 24.0
+    },
+    {
+      "sku": "PROD-039",
+      "bd": 20.0,
+      "pdf": 39,
+      "falta": 19.0
+    },
+    {
+      "sku": "PROD-041",
+      "bd": 19.0,
+      "pdf": 41,
+      "falta": 22.0
+    },
+    {
+      "sku": "PROD-042",
+      "bd": 3.0,
+      "pdf": 42,
+      "falta": 39.0
+    },
+    {
+      "sku": "PROD-043",
+      "bd": 30.0,
+      "pdf": 43,
+      "falta": 13.0
+    },
+    {
+      "sku": "PROD-044",
+      "bd": 6.0,
+      "pdf": 44,
+      "falta": 38.0
+    },
+    {
+      "sku": "PROD-045",
+      "bd": 4.0,
+      "pdf": 45,
+      "falta": 41.0
+    },
+    {
+      "sku": "PROD-046",
+      "bd": 30.0,
+      "pdf": 46,
+      "falta": 16.0
+    },
+    {
+      "sku": "PROD-047",
+      "bd": 4.0,
+      "pdf": 47,
+      "falta": 43.0
+    },
+    {
+      "sku": "PROD-048",
+      "bd": 1.0,
+      "pdf": 48,
+      "falta": 47.0
+    },
+    {
+      "sku": "PROD-049",
+      "bd": 16.0,
+      "pdf": 49,
+      "falta": 33.0
+    },
+    {
+      "sku": "PROD-050",
+      "bd": 2.0,
+      "pdf": 50,
+      "falta": 48.0
+    },
+    {
+      "sku": "PROD-051",
+      "bd": 2.0,
+      "pdf": 51,
+      "falta": 49.0
+    },
+    {
+      "sku": "PROD-052",
+      "bd": 13.0,
+      "pdf": 52,
+      "falta": 39.0
+    },
+    {
+      "sku": "PROD-053",
+      "bd": 0.0,
+      "pdf": 53,
+      "falta": 53.0
+    },
+    {
+      "sku": "PROD-054",
+      "bd": 7.0,
+      "pdf": 54,
+      "falta": 47.0
+    },
+    {
+      "sku": "PROD-055",
+      "bd": 10.0,
+      "pdf": 55,
+      "falta": 45.0
+    },
+    {
+      "sku": "PROD-056",
+      "bd": 17.0,
+      "pdf": 56,
+      "falta": 39.0
+    },
+    {
+      "sku": "PROD-057",
+      "bd": 4.0,
+      "pdf": 57,
+      "falta": 53.0
+    },
+    {
+      "sku": "PROD-058",
+      "bd": 40.0,
+      "pdf": 58,
+      "falta": 18.0
+    },
+    {
+      "sku": "PROD-059",
+      "bd": 5.0,
+      "pdf": 59,
+      "falta": 54.0
+    },
+    {
+      "sku": "PROD-060",
+      "bd": 33.0,
+      "pdf": 60,
+      "falta": 27.0
+    },
+    {
+      "sku": "PROD-061",
+      "bd": 3.0,
+      "pdf": 61,
+      "falta": 58.0
+    },
+    {
+      "sku": "PROD-062",
+      "bd": 0.0,
+      "pdf": 62,
+      "falta": 62.0
+    },
+    {
+      "sku": "PROD-063",
+      "bd": 24.0,
+      "pdf": 63,
+      "falta": 39.0
+    },
+    {
+      "sku": "PROD-064",
+      "bd": 2.0,
+      "pdf": 64,
+      "falta": 62.0
+    },
+    {
+      "sku": "PROD-065",
+      "bd": 33.0,
+      "pdf": 65,
+      "falta": 32.0
+    },
+    {
+      "sku": "PROD-067",
+      "bd": 42.0,
+      "pdf": 67,
+      "falta": 25.0
+    },
+    {
+      "sku": "PROD-068",
+      "bd": 4.0,
+      "pdf": 68,
+      "falta": 64.0
+    },
+    {
+      "sku": "PROD-069",
+      "bd": 27.0,
+      "pdf": 69,
+      "falta": 42.0
+    },
+    {
+      "sku": "PROD-070",
+      "bd": 7.0,
+      "pdf": 70,
+      "falta": 63.0
+    },
+    {
+      "sku": "PROD-071",
+      "bd": 65.0,
+      "pdf": 71,
+      "falta": 6.0
+    },
+    {
+      "sku": "PROD-072",
+      "bd": 0.0,
+      "pdf": 72,
+      "falta": 72.0
+    },
+    {
+      "sku": "PROD-073",
+      "bd": 12.0,
+      "pdf": 73,
+      "falta": 61.0
+    },
+    {
+      "sku": "PROD-076",
+      "bd": 50.0,
+      "pdf": 76,
+      "falta": 26.0
+    },
+    {
+      "sku": "PROD-077",
+      "bd": 53.0,
+      "pdf": 77,
+      "falta": 24.0
+    },
+    {
+      "sku": "PROD-078",
+      "bd": 13.0,
+      "pdf": 78,
+      "falta": 65.0
+    },
+    {
+      "sku": "PROD-079",
+      "bd": 40.0,
+      "pdf": 79,
+      "falta": 39.0
+    },
+    {
+      "sku": "PROD-080",
+      "bd": 0.0,
+      "pdf": 80,
+      "falta": 80.0
+    },
+    {
+      "sku": "PROD-081",
+      "bd": 20.0,
+      "pdf": 81,
+      "falta": 61.0
+    },
+    {
+      "sku": "PROD-082",
+      "bd": 0.0,
+      "pdf": 82,
+      "falta": 82.0
+    },
+    {
+      "sku": "PROD-083",
+      "bd": 0.0,
+      "pdf": 83,
+      "falta": 83.0
+    },
+    {
+      "sku": "PROD-084",
+      "bd": 0.0,
+      "pdf": 84,
+      "falta": 84.0
+    },
+    {
+      "sku": "PROD-085",
+      "bd": 2.0,
+      "pdf": 85,
+      "falta": 83.0
+    },
+    {
+      "sku": "PROD-086",
+      "bd": 0.0,
+      "pdf": 86,
+      "falta": 86.0
+    },
+    {
+      "sku": "PROD-087",
+      "bd": 6.0,
+      "pdf": 87,
+      "falta": 81.0
+    },
+    {
+      "sku": "PROD-088",
+      "bd": 14.0,
+      "pdf": 88,
+      "falta": 74.0
+    },
+    {
+      "sku": "PROD-089",
+      "bd": 25.0,
+      "pdf": 89,
+      "falta": 64.0
+    },
+    {
+      "sku": "PROD-090",
+      "bd": 25.0,
+      "pdf": 90,
+      "falta": 65.0
+    },
+    {
+      "sku": "PROD-091",
+      "bd": 9.0,
+      "pdf": 91,
+      "falta": 82.0
+    },
+    {
+      "sku": "PROD-092",
+      "bd": 4.0,
+      "pdf": 92,
+      "falta": 88.0
+    },
+    {
+      "sku": "PROD-093",
+      "bd": 5.0,
+      "pdf": 93,
+      "falta": 88.0
+    },
+    {
+      "sku": "PROD-094",
+      "bd": 2.0,
+      "pdf": 94,
+      "falta": 92.0
+    },
+    {
+      "sku": "PROD-095",
+      "bd": 8.0,
+      "pdf": 95,
+      "falta": 87.0
+    },
+    {
+      "sku": "PROD-096",
+      "bd": 30.0,
+      "pdf": 96,
+      "falta": 66.0
+    },
+    {
+      "sku": "PROD-097",
+      "bd": 9.0,
+      "pdf": 97,
+      "falta": 88.0
+    },
+    {
+      "sku": "PROD-098",
+      "bd": 0.0,
+      "pdf": 98,
+      "falta": 98.0
+    },
+    {
+      "sku": "PROD-099",
+      "bd": 0.0,
+      "pdf": 99,
+      "falta": 99.0
+    },
+    {
+      "sku": "PROD-100",
+      "bd": 2.0,
+      "pdf": 100,
+      "falta": 98.0
+    },
+    {
+      "sku": "PROD-101",
+      "bd": 2.0,
+      "pdf": 101,
+      "falta": 99.0
+    },
+    {
+      "sku": "PROD-102",
+      "bd": 2.0,
+      "pdf": 102,
+      "falta": 100.0
+    },
+    {
+      "sku": "PROD-103",
+      "bd": 5.0,
+      "pdf": 103,
+      "falta": 98.0
+    },
+    {
+      "sku": "PROD-104",
+      "bd": 1.0,
+      "pdf": 104,
+      "falta": 103.0
+    }
+  ],
+  "productos_exceso": [
+    {
+      "sku": "PROD-001",
+      "bd": 2.5,
+      "pdf": 1,
+      "exceso": 1.5
+    },
+    {
+      "sku": "PROD-002",
+      "bd": 5.0,
+      "pdf": 2,
+      "exceso": 3.0
+    },
+    {
+      "sku": "PROD-003",
+      "bd": 43.0,
+      "pdf": 3,
+      "exceso": 40.0
+    },
+    {
+      "sku": "PROD-004",
+      "bd": 5.0,
+      "pdf": 4,
+      "exceso": 1.0
+    },
+    {
+      "sku": "PROD-005",
+      "bd": 19.0,
+      "pdf": 5,
+      "exceso": 14.0
+    },
+    {
+      "sku": "PROD-006",
+      "bd": 11.0,
+      "pdf": 6,
+      "exceso": 5.0
+    },
+    {
+      "sku": "PROD-009",
+      "bd": 11867.0,
+      "pdf": 9,
+      "exceso": 11858.0
+    },
+    {
+      "sku": "PROD-010",
+      "bd": 750.0,
+      "pdf": 10,
+      "exceso": 740.0
+    },
+    {
+      "sku": "PROD-011",
+      "bd": 250.0,
+      "pdf": 11,
+      "exceso": 239.0
+    },
+    {
+      "sku": "PROD-014",
+      "bd": 93.0,
+      "pdf": 14,
+      "exceso": 79.0
+    },
+    {
+      "sku": "PROD-018",
+      "bd": 42.0,
+      "pdf": 18,
+      "exceso": 24.0
+    },
+    {
+      "sku": "PROD-028",
+      "bd": 29.0,
+      "pdf": 28,
+      "exceso": 1.0
+    },
+    {
+      "sku": "PROD-029",
+      "bd": 83.0,
+      "pdf": 29,
+      "exceso": 54.0
+    },
+    {
+      "sku": "PROD-030",
+      "bd": 83.0,
+      "pdf": 30,
+      "exceso": 53.0
+    },
+    {
+      "sku": "PROD-031",
+      "bd": 68.0,
+      "pdf": 31,
+      "exceso": 37.0
+    },
+    {
+      "sku": "PROD-032",
+      "bd": 35.0,
+      "pdf": 32,
+      "exceso": 3.0
+    },
+    {
+      "sku": "PROD-033",
+      "bd": 54.0,
+      "pdf": 33,
+      "exceso": 21.0
+    },
+    {
+      "sku": "PROD-034",
+      "bd": 40.0,
+      "pdf": 34,
+      "exceso": 6.0
+    },
+    {
+      "sku": "PROD-035",
+      "bd": 66.0,
+      "pdf": 35,
+      "exceso": 31.0
+    },
+    {
+      "sku": "PROD-038",
+      "bd": 72.0,
+      "pdf": 38,
+      "exceso": 34.0
+    },
+    {
+      "sku": "PROD-040",
+      "bd": 43.0,
+      "pdf": 40,
+      "exceso": 3.0
+    },
+    {
+      "sku": "PROD-066",
+      "bd": 294.0,
+      "pdf": 66,
+      "exceso": 228.0
+    },
+    {
+      "sku": "PROD-074",
+      "bd": 118.0,
+      "pdf": 74,
+      "exceso": 44.0
+    },
+    {
+      "sku": "PROD-075",
+      "bd": 1544.0,
+      "pdf": 75,
+      "exceso": 1469.0
+    }
+  ],
+  "resumen": {
+    "total_pdf": 104,
+    "total_bd": 104,
+    "correctos": 0,
+    "incompletos": 80,
+    "exceso": 24
+  }
+}
