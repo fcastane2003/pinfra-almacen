@@ -1,0 +1,984 @@
+{
+  "fecha_auditoria": "2026-01-11T14:34:09.413670",
+  "total_productos": 104,
+  "productos_ok": 29,
+  "productos_discrepancias": 75,
+  "porcentaje_exactitud": 27.88,
+  "discrepancias": [
+    {
+      "codigo": "PROD-001",
+      "nombre": "Aceite lustrador para madera atomizador",
+      "stock_actual_bd": 5.0,
+      "stock_esperado": 10.0,
+      "diferencia": -5.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 5.0 - 0 = 10.0"
+      }
+    },
+    {
+      "codigo": "PROD-002",
+      "nombre": "Aceite lustrador para madera botella",
+      "stock_actual_bd": 10.0,
+      "stock_esperado": 8.0,
+      "diferencia": 2.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 2.0,
+        "formula": "5.0 + 5.0 - 2.0 = 8.0"
+      }
+    },
+    {
+      "codigo": "PROD-003",
+      "nombre": "Ajax amonia (g)",
+      "stock_actual_bd": 86.0,
+      "stock_esperado": 57.0,
+      "diferencia": 29.0,
+      "calculo": {
+        "inicial": 20.0,
+        "compras_completadas": 83.0,
+        "requisiciones_entregadas": 46.0,
+        "formula": "20.0 + 83.0 - 46.0 = 57.0"
+      }
+    },
+    {
+      "codigo": "PROD-008",
+      "nombre": "Bolsa Alta 50r 60x60",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 2024.0,
+      "diferencia": -2024.0,
+      "calculo": {
+        "inicial": 500.0,
+        "compras_completadas": 2000.0,
+        "requisiciones_entregadas": 476.0,
+        "formula": "500.0 + 2000.0 - 476.0 = 2024.0"
+      }
+    },
+    {
+      "codigo": "PROD-009",
+      "nombre": "Bolsa chica 20r 24x24",
+      "stock_actual_bd": 23734.0,
+      "stock_esperado": 23262.0,
+      "diferencia": 472.0,
+      "calculo": {
+        "inicial": 11867.0,
+        "compras_completadas": 11867.0,
+        "requisiciones_entregadas": 472.0,
+        "formula": "11867.0 + 11867.0 - 472.0 = 23262.0"
+      }
+    },
+    {
+      "codigo": "PROD-010",
+      "nombre": "Bolsa chica 30r 24x24",
+      "stock_actual_bd": 1500.0,
+      "stock_esperado": 1470.0,
+      "diferencia": 30.0,
+      "calculo": {
+        "inicial": 750.0,
+        "compras_completadas": 750.0,
+        "requisiciones_entregadas": 30.0,
+        "formula": "750.0 + 750.0 - 30.0 = 1470.0"
+      }
+    },
+    {
+      "codigo": "PROD-012",
+      "nombre": "Bomba destapacaños",
+      "stock_actual_bd": 12.0,
+      "stock_esperado": 10.0,
+      "diferencia": 2.0,
+      "calculo": {
+        "inicial": 3.0,
+        "compras_completadas": 9.0,
+        "requisiciones_entregadas": 2.0,
+        "formula": "3.0 + 9.0 - 2.0 = 10.0"
+      }
+    },
+    {
+      "codigo": "PROD-017",
+      "nombre": "Escoba plástico Hechicera",
+      "stock_actual_bd": 28.0,
+      "stock_esperado": 21.0,
+      "diferencia": 7.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 19.0,
+        "requisiciones_entregadas": 3.0,
+        "formula": "5.0 + 19.0 - 3.0 = 21.0"
+      }
+    },
+    {
+      "codigo": "PROD-018",
+      "nombre": "Cloralex",
+      "stock_actual_bd": 84.0,
+      "stock_esperado": 67.0,
+      "diferencia": 17.0,
+      "calculo": {
+        "inicial": 12.0,
+        "compras_completadas": 66.0,
+        "requisiciones_entregadas": 11.0,
+        "formula": "12.0 + 66.0 - 11.0 = 67.0"
+      }
+    },
+    {
+      "codigo": "PROD-019",
+      "nombre": "Cubeta Verde",
+      "stock_actual_bd": 6.0,
+      "stock_esperado": 4.0,
+      "diferencia": 2.0,
+      "calculo": {
+        "inicial": 3.0,
+        "compras_completadas": 3.0,
+        "requisiciones_entregadas": 2.0,
+        "formula": "3.0 + 3.0 - 2.0 = 4.0"
+      }
+    },
+    {
+      "codigo": "PROD-020",
+      "nombre": "Detergente en Polvo",
+      "stock_actual_bd": 2.0,
+      "stock_esperado": 1.0,
+      "diferencia": 1.0,
+      "calculo": {
+        "inicial": 1.0,
+        "compras_completadas": 1.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "1.0 + 1.0 - 1.0 = 1.0"
+      }
+    },
+    {
+      "codigo": "PROD-026",
+      "nombre": "Escoba de mijo",
+      "stock_actual_bd": 40.0,
+      "stock_esperado": 27.0,
+      "diferencia": 13.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 25.0,
+        "requisiciones_entregadas": 3.0,
+        "formula": "5.0 + 25.0 - 3.0 = 27.0"
+      }
+    },
+    {
+      "codigo": "PROD-027",
+      "nombre": "Escoba plastico grande",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": -2.0,
+      "diferencia": 2.0,
+      "calculo": {
+        "inicial": 0,
+        "compras_completadas": 0,
+        "requisiciones_entregadas": 2.0,
+        "formula": "0 + 0 - 2.0 = -2.0"
+      }
+    },
+    {
+      "codigo": "PROD-028",
+      "nombre": "Fabuloso",
+      "stock_actual_bd": 58.0,
+      "stock_esperado": 52.0,
+      "diferencia": 6.0,
+      "calculo": {
+        "inicial": 12.0,
+        "compras_completadas": 53.0,
+        "requisiciones_entregadas": 13.0,
+        "formula": "12.0 + 53.0 - 13.0 = 52.0"
+      }
+    },
+    {
+      "codigo": "PROD-029",
+      "nombre": "Fibra Blanca",
+      "stock_actual_bd": 166.0,
+      "stock_esperado": 140.0,
+      "diferencia": 26.0,
+      "calculo": {
+        "inicial": 24.0,
+        "compras_completadas": 119.0,
+        "requisiciones_entregadas": 3.0,
+        "formula": "24.0 + 119.0 - 3.0 = 140.0"
+      }
+    },
+    {
+      "codigo": "PROD-030",
+      "nombre": "Fibra Negra",
+      "stock_actual_bd": 166.0,
+      "stock_esperado": 136.0,
+      "diferencia": 30.0,
+      "calculo": {
+        "inicial": 24.0,
+        "compras_completadas": 119.0,
+        "requisiciones_entregadas": 7.0,
+        "formula": "24.0 + 119.0 - 7.0 = 136.0"
+      }
+    },
+    {
+      "codigo": "PROD-031",
+      "nombre": "Fibra Verde",
+      "stock_actual_bd": 136.0,
+      "stock_esperado": 110.0,
+      "diferencia": 26.0,
+      "calculo": {
+        "inicial": 24.0,
+        "compras_completadas": 104.0,
+        "requisiciones_entregadas": 18.0,
+        "formula": "24.0 + 104.0 - 18.0 = 110.0"
+      }
+    },
+    {
+      "codigo": "PROD-032",
+      "nombre": "Franela Blanca",
+      "stock_actual_bd": 70.0,
+      "stock_esperado": 80.0,
+      "diferencia": -10.0,
+      "calculo": {
+        "inicial": 25.0,
+        "compras_completadas": 60.0,
+        "requisiciones_entregadas": 5.0,
+        "formula": "25.0 + 60.0 - 5.0 = 80.0"
+      }
+    },
+    {
+      "codigo": "PROD-033",
+      "nombre": "Guantes Amarillo 7",
+      "stock_actual_bd": 108.0,
+      "stock_esperado": 73.0,
+      "diferencia": 35.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 64.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "10.0 + 64.0 - 1.0 = 73.0"
+      }
+    },
+    {
+      "codigo": "PROD-034",
+      "nombre": "Guantes Amarillo 8",
+      "stock_actual_bd": 80.0,
+      "stock_esperado": 40.0,
+      "diferencia": 40.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 45.0,
+        "requisiciones_entregadas": 10.0,
+        "formula": "5.0 + 45.0 - 10.0 = 40.0"
+      }
+    },
+    {
+      "codigo": "PROD-036",
+      "nombre": "Guantes Rojo 7",
+      "stock_actual_bd": 6.0,
+      "stock_esperado": 12.0,
+      "diferencia": -6.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 8.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "5.0 + 8.0 - 1.0 = 12.0"
+      }
+    },
+    {
+      "codigo": "PROD-037",
+      "nombre": "Guantes Rojo 8",
+      "stock_actual_bd": 26.0,
+      "stock_esperado": 23.0,
+      "diferencia": 3.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 28.0,
+        "requisiciones_entregadas": 15.0,
+        "formula": "10.0 + 28.0 - 15.0 = 23.0"
+      }
+    },
+    {
+      "codigo": "PROD-038",
+      "nombre": "Hipoclorito al 10%",
+      "stock_actual_bd": 144.0,
+      "stock_esperado": 137.0,
+      "diferencia": 7.0,
+      "calculo": {
+        "inicial": 40.0,
+        "compras_completadas": 152.0,
+        "requisiciones_entregadas": 55.0,
+        "formula": "40.0 + 152.0 - 55.0 = 137.0"
+      }
+    },
+    {
+      "codigo": "PROD-040",
+      "nombre": "Jabon con cloro (g)",
+      "stock_actual_bd": 86.0,
+      "stock_esperado": 89.5,
+      "diferencia": -3.5,
+      "calculo": {
+        "inicial": 20.0,
+        "compras_completadas": 93.0,
+        "requisiciones_entregadas": 23.5,
+        "formula": "20.0 + 93.0 - 23.5 = 89.5"
+      }
+    },
+    {
+      "codigo": "PROD-041",
+      "nombre": "Jabon industrial (Mant)",
+      "stock_actual_bd": 38.0,
+      "stock_esperado": 37.0,
+      "diferencia": 1.0,
+      "calculo": {
+        "inicial": 19.0,
+        "compras_completadas": 19.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "19.0 + 19.0 - 1.0 = 37.0"
+      }
+    },
+    {
+      "codigo": "PROD-043",
+      "nombre": "Jabon para trastes (g)",
+      "stock_actual_bd": 60.0,
+      "stock_esperado": 74.0,
+      "diferencia": -14.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 70.0,
+        "requisiciones_entregadas": 6.0,
+        "formula": "10.0 + 70.0 - 6.0 = 74.0"
+      }
+    },
+    {
+      "codigo": "PROD-044",
+      "nombre": "Jalador para Piso",
+      "stock_actual_bd": 12.0,
+      "stock_esperado": 11.0,
+      "diferencia": 1.0,
+      "calculo": {
+        "inicial": 6.0,
+        "compras_completadas": 6.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "6.0 + 6.0 - 1.0 = 11.0"
+      }
+    },
+    {
+      "codigo": "PROD-046",
+      "nombre": "Limpia vidrios (g)",
+      "stock_actual_bd": 60.0,
+      "stock_esperado": 53.0,
+      "diferencia": 7.0,
+      "calculo": {
+        "inicial": 30.0,
+        "compras_completadas": 30.0,
+        "requisiciones_entregadas": 7.0,
+        "formula": "30.0 + 30.0 - 7.0 = 53.0"
+      }
+    },
+    {
+      "codigo": "PROD-047",
+      "nombre": "Limpiador multiusos (fabuloso g)",
+      "stock_actual_bd": 8.0,
+      "stock_esperado": -54.0,
+      "diferencia": 62.0,
+      "calculo": {
+        "inicial": 4.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 62.0,
+        "formula": "4.0 + 4.0 - 62.0 = -54.0"
+      }
+    },
+    {
+      "codigo": "PROD-049",
+      "nombre": "Limpiador para madera - Pledge",
+      "stock_actual_bd": 32.0,
+      "stock_esperado": 27.0,
+      "diferencia": 5.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 23.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "5.0 + 23.0 - 1.0 = 27.0"
+      }
+    },
+    {
+      "codigo": "PROD-052",
+      "nombre": "Limpiador para pisos de madera - Alex",
+      "stock_actual_bd": 26.0,
+      "stock_esperado": 22.0,
+      "diferencia": 4.0,
+      "calculo": {
+        "inicial": 13.0,
+        "compras_completadas": 13.0,
+        "requisiciones_entregadas": 4.0,
+        "formula": "13.0 + 13.0 - 4.0 = 22.0"
+      }
+    },
+    {
+      "codigo": "PROD-053",
+      "nombre": "Limpiador para serpentines (Mant)",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": -15.0,
+      "diferencia": 15.0,
+      "calculo": {
+        "inicial": 0,
+        "compras_completadas": 0,
+        "requisiciones_entregadas": 15.0,
+        "formula": "0 + 0 - 15.0 = -15.0"
+      }
+    },
+    {
+      "codigo": "PROD-056",
+      "nombre": "Mechudo",
+      "stock_actual_bd": 34.0,
+      "stock_esperado": 22.0,
+      "diferencia": 12.0,
+      "calculo": {
+        "inicial": 17.0,
+        "compras_completadas": 17.0,
+        "requisiciones_entregadas": 12.0,
+        "formula": "17.0 + 17.0 - 12.0 = 22.0"
+      }
+    },
+    {
+      "codigo": "PROD-058",
+      "nombre": "Micro Fibra Amarilla",
+      "stock_actual_bd": 80.0,
+      "stock_esperado": 57.0,
+      "diferencia": 23.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 50.0,
+        "requisiciones_entregadas": 3.0,
+        "formula": "10.0 + 50.0 - 3.0 = 57.0"
+      }
+    },
+    {
+      "codigo": "PROD-060",
+      "nombre": "Micro Fibra Azul",
+      "stock_actual_bd": 66.0,
+      "stock_esperado": 45.0,
+      "diferencia": 21.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 43.0,
+        "requisiciones_entregadas": 8.0,
+        "formula": "10.0 + 43.0 - 8.0 = 45.0"
+      }
+    },
+    {
+      "codigo": "PROD-061",
+      "nombre": "Micro Fibra Blanca",
+      "stock_actual_bd": 6.0,
+      "stock_esperado": 1.0,
+      "diferencia": 5.0,
+      "calculo": {
+        "inicial": 3.0,
+        "compras_completadas": 3.0,
+        "requisiciones_entregadas": 5.0,
+        "formula": "3.0 + 3.0 - 5.0 = 1.0"
+      }
+    },
+    {
+      "codigo": "PROD-062",
+      "nombre": "Micro Fibra Gris",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": -1.0,
+      "diferencia": 1.0,
+      "calculo": {
+        "inicial": 0,
+        "compras_completadas": 0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "0 + 0 - 1.0 = -1.0"
+      }
+    },
+    {
+      "codigo": "PROD-063",
+      "nombre": "Micro Fibra Verde",
+      "stock_actual_bd": 48.0,
+      "stock_esperado": 40.0,
+      "diferencia": 8.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 34.0,
+        "requisiciones_entregadas": 4.0,
+        "formula": "10.0 + 34.0 - 4.0 = 40.0"
+      }
+    },
+    {
+      "codigo": "PROD-065",
+      "nombre": "Papel Higienico (Rollo) Dalia",
+      "stock_actual_bd": 66.0,
+      "stock_esperado": 276.0,
+      "diferencia": -210.0,
+      "calculo": {
+        "inicial": 240.0,
+        "compras_completadas": 525.0,
+        "requisiciones_entregadas": 489.0,
+        "formula": "240.0 + 525.0 - 489.0 = 276.0"
+      }
+    },
+    {
+      "codigo": "PROD-066",
+      "nombre": "Papel Higienico Petalo (colchón)",
+      "stock_actual_bd": 588.0,
+      "stock_esperado": 564.0,
+      "diferencia": 24.0,
+      "calculo": {
+        "inicial": 96.0,
+        "compras_completadas": 486.0,
+        "requisiciones_entregadas": 18.0,
+        "formula": "96.0 + 486.0 - 18.0 = 564.0"
+      }
+    },
+    {
+      "codigo": "PROD-067",
+      "nombre": "Pastillas media luna sanitisantes",
+      "stock_actual_bd": 84.0,
+      "stock_esperado": 118.0,
+      "diferencia": -34.0,
+      "calculo": {
+        "inicial": 50.0,
+        "compras_completadas": 142.0,
+        "requisiciones_entregadas": 74.0,
+        "formula": "50.0 + 142.0 - 74.0 = 118.0"
+      }
+    },
+    {
+      "codigo": "PROD-068",
+      "nombre": "Pino del Bosque",
+      "stock_actual_bd": 8.0,
+      "stock_esperado": 14.0,
+      "diferencia": -6.0,
+      "calculo": {
+        "inicial": 12.0,
+        "compras_completadas": 16.0,
+        "requisiciones_entregadas": 14.0,
+        "formula": "12.0 + 16.0 - 14.0 = 14.0"
+      }
+    },
+    {
+      "codigo": "PROD-069",
+      "nombre": "Pinol",
+      "stock_actual_bd": 54.0,
+      "stock_esperado": 46.0,
+      "diferencia": 8.0,
+      "calculo": {
+        "inicial": 12.0,
+        "compras_completadas": 39.0,
+        "requisiciones_entregadas": 5.0,
+        "formula": "12.0 + 39.0 - 5.0 = 46.0"
+      }
+    },
+    {
+      "codigo": "PROD-072",
+      "nombre": "Shampoo  para manos (g)",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": -20.0,
+      "diferencia": 20.0,
+      "calculo": {
+        "inicial": 0,
+        "compras_completadas": 0,
+        "requisiciones_entregadas": 20.0,
+        "formula": "0 + 0 - 20.0 = -20.0"
+      }
+    },
+    {
+      "codigo": "PROD-074",
+      "nombre": "Toalla (Rollo) PETALO",
+      "stock_actual_bd": 236.0,
+      "stock_esperado": 399.0,
+      "diferencia": -163.0,
+      "calculo": {
+        "inicial": 120.0,
+        "compras_completadas": 478.0,
+        "requisiciones_entregadas": 199.0,
+        "formula": "120.0 + 478.0 - 199.0 = 399.0"
+      }
+    },
+    {
+      "codigo": "PROD-075",
+      "nombre": "Bolsa Alta 50r 60x60",
+      "stock_actual_bd": 3088.0,
+      "stock_esperado": 11413.0,
+      "diferencia": -8325.0,
+      "calculo": {
+        "inicial": 2000.0,
+        "compras_completadas": 9544.0,
+        "requisiciones_entregadas": 131.0,
+        "formula": "2000.0 + 9544.0 - 131.0 = 11413.0"
+      }
+    },
+    {
+      "codigo": "PROD-076",
+      "nombre": "Jabón Líquido para manos Rojo (g)",
+      "stock_actual_bd": 100.0,
+      "stock_esperado": 180.0,
+      "diferencia": -80.0,
+      "calculo": {
+        "inicial": 40.0,
+        "compras_completadas": 150.0,
+        "requisiciones_entregadas": 10.0,
+        "formula": "40.0 + 150.0 - 10.0 = 180.0"
+      }
+    },
+    {
+      "codigo": "PROD-077",
+      "nombre": "Fabuloso Concentrado (g)",
+      "stock_actual_bd": 106.0,
+      "stock_esperado": 193.0,
+      "diferencia": -87.0,
+      "calculo": {
+        "inicial": 40.0,
+        "compras_completadas": 153.0,
+        "requisiciones_entregadas": 0,
+        "formula": "40.0 + 153.0 - 0 = 193.0"
+      }
+    },
+    {
+      "codigo": "PROD-078",
+      "nombre": "Guantes Amarillo 9",
+      "stock_actual_bd": 26.0,
+      "stock_esperado": 30.0,
+      "diferencia": -4.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 28.0,
+        "requisiciones_entregadas": 3.0,
+        "formula": "5.0 + 28.0 - 3.0 = 30.0"
+      }
+    },
+    {
+      "codigo": "PROD-079",
+      "nombre": "Jerga Carpe",
+      "stock_actual_bd": 80.0,
+      "stock_esperado": 111.0,
+      "diferencia": -31.0,
+      "calculo": {
+        "inicial": 25.0,
+        "compras_completadas": 90.0,
+        "requisiciones_entregadas": 4.0,
+        "formula": "25.0 + 90.0 - 4.0 = 111.0"
+      }
+    },
+    {
+      "codigo": "PROD-080",
+      "nombre": "Lampara Led MR-16",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 40.0,
+      "diferencia": -40.0,
+      "calculo": {
+        "inicial": 40.0,
+        "compras_completadas": 40.0,
+        "requisiciones_entregadas": 40.0,
+        "formula": "40.0 + 40.0 - 40.0 = 40.0"
+      }
+    },
+    {
+      "codigo": "PROD-081",
+      "nombre": "Lampara FLC Lineal",
+      "stock_actual_bd": 40.0,
+      "stock_esperado": 75.0,
+      "diferencia": -35.0,
+      "calculo": {
+        "inicial": 30.0,
+        "compras_completadas": 50.0,
+        "requisiciones_entregadas": 5.0,
+        "formula": "30.0 + 50.0 - 5.0 = 75.0"
+      }
+    },
+    {
+      "codigo": "PROD-082",
+      "nombre": "LUM SOB TECH",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 4.0,
+      "diferencia": -4.0,
+      "calculo": {
+        "inicial": 4.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 4.0,
+        "formula": "4.0 + 4.0 - 4.0 = 4.0"
+      }
+    },
+    {
+      "codigo": "PROD-083",
+      "nombre": "LUM BL FLAT",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 4.0,
+      "diferencia": -4.0,
+      "calculo": {
+        "inicial": 4.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 4.0,
+        "formula": "4.0 + 4.0 - 4.0 = 4.0"
+      }
+    },
+    {
+      "codigo": "PROD-084",
+      "nombre": "Lampara Led Illux TL-1530",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 4.0,
+      "diferencia": -4.0,
+      "calculo": {
+        "inicial": 2.0,
+        "compras_completadas": 2.0,
+        "requisiciones_entregadas": 0,
+        "formula": "2.0 + 2.0 - 0 = 4.0"
+      }
+    },
+    {
+      "codigo": "PROD-085",
+      "nombre": "Cepillo Lava Vidrios",
+      "stock_actual_bd": 4.0,
+      "stock_esperado": 8.0,
+      "diferencia": -4.0,
+      "calculo": {
+        "inicial": 3.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 0,
+        "formula": "3.0 + 5.0 - 0 = 8.0"
+      }
+    },
+    {
+      "codigo": "PROD-086",
+      "nombre": "Disco Melamina 20",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 10.0,
+      "diferencia": -10.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 5.0 - 0 = 10.0"
+      }
+    },
+    {
+      "codigo": "PROD-087",
+      "nombre": "Disco Bonette 19",
+      "stock_actual_bd": 12.0,
+      "stock_esperado": 18.0,
+      "diferencia": -6.0,
+      "calculo": {
+        "inicial": 6.0,
+        "compras_completadas": 12.0,
+        "requisiciones_entregadas": 0,
+        "formula": "6.0 + 12.0 - 0 = 18.0"
+      }
+    },
+    {
+      "codigo": "PROD-088",
+      "nombre": "Guantes Rojo 9",
+      "stock_actual_bd": 28.0,
+      "stock_esperado": 33.0,
+      "diferencia": -5.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 24.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "10.0 + 24.0 - 1.0 = 33.0"
+      }
+    },
+    {
+      "codigo": "PROD-089",
+      "nombre": "Franela Roja",
+      "stock_actual_bd": 50.0,
+      "stock_esperado": 75.0,
+      "diferencia": -25.0,
+      "calculo": {
+        "inicial": 25.0,
+        "compras_completadas": 50.0,
+        "requisiciones_entregadas": 0,
+        "formula": "25.0 + 50.0 - 0 = 75.0"
+      }
+    },
+    {
+      "codigo": "PROD-090",
+      "nombre": "Franela Gris",
+      "stock_actual_bd": 50.0,
+      "stock_esperado": 75.0,
+      "diferencia": -25.0,
+      "calculo": {
+        "inicial": 25.0,
+        "compras_completadas": 50.0,
+        "requisiciones_entregadas": 0,
+        "formula": "25.0 + 50.0 - 0 = 75.0"
+      }
+    },
+    {
+      "codigo": "PROD-091",
+      "nombre": "Atomizador 1/2 lt",
+      "stock_actual_bd": 18.0,
+      "stock_esperado": 28.0,
+      "diferencia": -10.0,
+      "calculo": {
+        "inicial": 10.0,
+        "compras_completadas": 19.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "10.0 + 19.0 - 1.0 = 28.0"
+      }
+    },
+    {
+      "codigo": "PROD-092",
+      "nombre": "Disco de piso Canela 19",
+      "stock_actual_bd": 8.0,
+      "stock_esperado": 13.0,
+      "diferencia": -5.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 9.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "5.0 + 9.0 - 1.0 = 13.0"
+      }
+    },
+    {
+      "codigo": "PROD-093",
+      "nombre": "Disco de piso Azul 19",
+      "stock_actual_bd": 10.0,
+      "stock_esperado": 15.0,
+      "diferencia": -5.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 10.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 10.0 - 0 = 15.0"
+      }
+    },
+    {
+      "codigo": "PROD-094",
+      "nombre": "Limpiador para vidrios Windex",
+      "stock_actual_bd": 4.0,
+      "stock_esperado": 6.0,
+      "diferencia": -2.0,
+      "calculo": {
+        "inicial": 2.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 0,
+        "formula": "2.0 + 4.0 - 0 = 6.0"
+      }
+    },
+    {
+      "codigo": "PROD-095",
+      "nombre": "Fibra para Trastes Verde con Amarillo",
+      "stock_actual_bd": 16.0,
+      "stock_esperado": 31.0,
+      "diferencia": -15.0,
+      "calculo": {
+        "inicial": 12.0,
+        "compras_completadas": 20.0,
+        "requisiciones_entregadas": 1.0,
+        "formula": "12.0 + 20.0 - 1.0 = 31.0"
+      }
+    },
+    {
+      "codigo": "PROD-096",
+      "nombre": "Micro Fibra",
+      "stock_actual_bd": 60.0,
+      "stock_esperado": 90.0,
+      "diferencia": -30.0,
+      "calculo": {
+        "inicial": 30.0,
+        "compras_completadas": 60.0,
+        "requisiciones_entregadas": 0,
+        "formula": "30.0 + 60.0 - 0 = 90.0"
+      }
+    },
+    {
+      "codigo": "PROD-097",
+      "nombre": "Master Trapeador",
+      "stock_actual_bd": 18.0,
+      "stock_esperado": 27.0,
+      "diferencia": -9.0,
+      "calculo": {
+        "inicial": 9.0,
+        "compras_completadas": 18.0,
+        "requisiciones_entregadas": 0,
+        "formula": "9.0 + 18.0 - 0 = 27.0"
+      }
+    },
+    {
+      "codigo": "PROD-098",
+      "nombre": "Cuñas de 3 Pulgadas",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 10.0,
+      "diferencia": -10.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 5.0 - 0 = 10.0"
+      }
+    },
+    {
+      "codigo": "PROD-099",
+      "nombre": "Espátula Flexible de 2 pulgadas",
+      "stock_actual_bd": 0.0,
+      "stock_esperado": 10.0,
+      "diferencia": -10.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 5.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 5.0 - 0 = 10.0"
+      }
+    },
+    {
+      "codigo": "PROD-100",
+      "nombre": "Dispensador de Jabón ",
+      "stock_actual_bd": 4.0,
+      "stock_esperado": 6.0,
+      "diferencia": -2.0,
+      "calculo": {
+        "inicial": 2.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 0,
+        "formula": "2.0 + 4.0 - 0 = 6.0"
+      }
+    },
+    {
+      "codigo": "PROD-101",
+      "nombre": "Dispensador de Toalla",
+      "stock_actual_bd": 4.0,
+      "stock_esperado": 6.0,
+      "diferencia": -2.0,
+      "calculo": {
+        "inicial": 2.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 0,
+        "formula": "2.0 + 4.0 - 0 = 6.0"
+      }
+    },
+    {
+      "codigo": "PROD-102",
+      "nombre": "Dispensador de Papel Jumbo",
+      "stock_actual_bd": 4.0,
+      "stock_esperado": 6.0,
+      "diferencia": -2.0,
+      "calculo": {
+        "inicial": 2.0,
+        "compras_completadas": 4.0,
+        "requisiciones_entregadas": 0,
+        "formula": "2.0 + 4.0 - 0 = 6.0"
+      }
+    },
+    {
+      "codigo": "PROD-103",
+      "nombre": "Cepillos Lava",
+      "stock_actual_bd": 10.0,
+      "stock_esperado": 15.0,
+      "diferencia": -5.0,
+      "calculo": {
+        "inicial": 5.0,
+        "compras_completadas": 10.0,
+        "requisiciones_entregadas": 0,
+        "formula": "5.0 + 10.0 - 0 = 15.0"
+      }
+    },
+    {
+      "codigo": "PROD-104",
+      "nombre": "Repuesto par Master Trapeador",
+      "stock_actual_bd": 2.0,
+      "stock_esperado": 3.0,
+      "diferencia": -1.0,
+      "calculo": {
+        "inicial": 1.0,
+        "compras_completadas": 2.0,
+        "requisiciones_entregadas": 0,
+        "formula": "1.0 + 2.0 - 0 = 3.0"
+      }
+    }
+  ]
+}
