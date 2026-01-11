@@ -34,10 +34,10 @@ class AzureStorageService:
                 self.container_name
             )
             logger.info(
-                f"✓ Azure Storage initialized: {self.container_name}"
+                f"[OK] Azure Storage initialized: {self.container_name}"
             )
         except Exception as e:
-            logger.error(f"✗ Azure Storage initialization failed: {str(e)}")
+            logger.error(f"[*] Azure Storage initialization failed: {str(e)}")
             raise
 
     def upload_file(
@@ -68,10 +68,10 @@ class AzureStorageService:
                 overwrite=overwrite
             )
             blob_url = blob_client.url
-            logger.info(f"✓ File uploaded: {file_name}")
+            logger.info(f"[OK] File uploaded: {file_name}")
             return blob_url
         except Exception as e:
-            logger.error(f"✗ Upload failed for {file_name}: {str(e)}")
+            logger.error(f"[*] Upload failed for {file_name}: {str(e)}")
             return None
 
     def download_file(self, file_name: str) -> Optional[bytes]:
@@ -92,10 +92,10 @@ class AzureStorageService:
             blob_client = self.container_client.get_blob_client(file_name)
             download_stream = blob_client.download_blob()
             content = download_stream.readall()
-            logger.info(f"✓ File downloaded: {file_name}")
+            logger.info(f"[OK] File downloaded: {file_name}")
             return content
         except Exception as e:
-            logger.error(f"✗ Download failed for {file_name}: {str(e)}")
+            logger.error(f"[*] Download failed for {file_name}: {str(e)}")
             return None
 
     def list_files(self, prefix: str = "") -> List[str]:
@@ -115,10 +115,10 @@ class AzureStorageService:
         try:
             blobs = self.container_client.list_blobs(name_starts_with=prefix)
             file_list = [blob.name for blob in blobs]
-            logger.info(f"✓ Listed {len(file_list)} files")
+            logger.info(f"[OK] Listed {len(file_list)} files")
             return file_list
         except Exception as e:
-            logger.error(f"✗ List files failed: {str(e)}")
+            logger.error(f"[*] List files failed: {str(e)}")
             return []
 
     def delete_file(self, file_name: str) -> bool:
@@ -137,10 +137,10 @@ class AzureStorageService:
 
         try:
             self.container_client.delete_blob(file_name)
-            logger.info(f"✓ File deleted: {file_name}")
+            logger.info(f"[OK] File deleted: {file_name}")
             return True
         except Exception as e:
-            logger.error(f"✗ Delete failed for {file_name}: {str(e)}")
+            logger.error(f"[*] Delete failed for {file_name}: {str(e)}")
             return False
 
     def get_blob_url(self, file_name: str) -> Optional[str]:
@@ -161,7 +161,7 @@ class AzureStorageService:
             blob_client = self.container_client.get_blob_client(file_name)
             return blob_client.url
         except Exception as e:
-            logger.error(f"✗ Get URL failed for {file_name}: {str(e)}")
+            logger.error(f"[*] Get URL failed for {file_name}: {str(e)}")
             return None
 
     def is_available(self) -> bool:

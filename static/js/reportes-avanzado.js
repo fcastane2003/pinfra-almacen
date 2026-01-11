@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Módulo Reportes Avanzado
  * Análisis PEPS/FIFO, Flujos, Ciclo de Vida y KPIs Gerenciales
  */
@@ -212,7 +212,7 @@ function crearGraficoTendencias(movimientos) {
         }
     });
     
-    // Obtener fechas ordenadas (últimos 14 días)
+    // Obtener fechas ordenadas (íºltimos 14 días)
     const fechas = Object.keys(porFecha).sort().slice(-14);
     const entradas = fechas.map(f => porFecha[f].entradas);
     const salidas = fechas.map(f => porFecha[f].salidas);
@@ -252,7 +252,7 @@ function crearGraficoTendencias(movimientos) {
     });
 }
 
-// ========== ANÁLISIS PEPS/FIFO ==========
+// ========== ANíLISIS PEPS/FIFO ==========
 async function actualizarAnalisisPEPS() {
     try {
         const pepsResp = await fetch('/api/reportes/analisis-peps-fifo', {
@@ -268,7 +268,7 @@ async function actualizarAnalisisPEPS() {
         const datos = pepsData.data || [];
         const resumen = pepsData.resumen || {};
         
-        // Actualizar métricas - convertir a número si es necesario
+        // Actualizar métricas - convertir a níºmero si es necesario
         const rotacionPromedio = Number(resumen.rotacion_promedio) || 0;
         const diasPromedio = Number(resumen.dias_promedio_inventario) || 0;
         
@@ -287,7 +287,7 @@ async function actualizarAnalisisPEPS() {
                     <td>${(Number(d.stock_actual) || 0).toFixed(2)}</td>
                     <td><span class="badge bg-info">${(Number(d.indice_rotacion) || 0).toFixed(2)}</span></td>
                     <td>${(Number(d.dias_inventario_disponible) || 0).toFixed(1)} días</td>
-                    <td><span class="badge ${d.eficiencia_peps === 'Óptima' ? 'bg-success' : 'bg-warning'}">${d.eficiencia_peps}</span></td>
+                    <td><span class="badge ${d.eficiencia_peps === 'í“ptima' ? 'bg-success' : 'bg-warning'}">${d.eficiencia_peps}</span></td>
                     <td>$${(Number(d.valor_inventario) || 0).toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                 </tr>
             `).join('');
@@ -313,7 +313,7 @@ async function actualizarFlujoSuministro() {
         const etapas = flujoData.etapas || {};
         const eficiencia = flujoData.eficiencia || {};
         
-        // Actualizar números en diagrama
+        // Actualizar níºmeros en diagrama
         document.getElementById('flujoCompras').textContent = etapas.compras?.cantidad || 0;
         document.getElementById('flujoRecepcion').textContent = etapas.recepcion?.cantidad || 0;
         document.getElementById('flujoAlmacen').textContent = etapas.almacenamiento_entrada?.cantidad_movimientos || 0;

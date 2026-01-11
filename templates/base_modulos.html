@@ -218,12 +218,12 @@
             </button>
             <a class="navbar-brand-custom" href="/dashboard">
                 <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="45" height="45">
-                <span>Almacén PINFRA</span>
+                <span>REQUISICIÓN</span>
             </a>
             <div class="ms-auto">
-                <span style="color: #003366; margin-right: 1rem;">
+                <span style="color: #003366; margin-right: 1rem; font-weight: 600;">
                     <i class="fas fa-user-circle me-1"></i>
-                    <span id="usuarioNombre"></span>
+                    <span id="usuarioNombre">Usuario</span>
                 </span>
                 <button class="btn btn-outline-primary btn-sm" onclick="logout()">
                     <i class="fas fa-sign-out-alt"></i> Salir
@@ -325,29 +325,36 @@
     <script src="{{ url_for('static', filename='js/app.js') }}?v=4.0"></script>
     
     <!-- Control de Módulos por Rol -->
-    <script src="{{ url_for('static', filename='js/modulos-control.js') }}?v=4.0"></script>
+    <script src="{{ url_for('static', filename='js/modulos-control.js') }}?v=4.1"></script>
 
     <!-- FILTRADO DE MÓDULOS POR ROL - EJECUTAR INMEDIATAMENTE -->
     <script>
     (function filtrarSidebar() {
         // Mapeo de módulos por rol
         const MODULOS_ROL = {
-            'Administrador': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
-            'Coordinador': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
+            'Administrador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
+            'Coordinador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
             'Almacén': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'alertas'],
-            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'reportes'],
-            'Auxiliar de Intendencia': ['requisiciones'],
-            'Mantenimiento': ['requisiciones'],
+            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'captura-requisiciones'],
+            'Auxiliar de Intendencia': ['requisiciones', 'captura-requisiciones'],
+            'Mantenimiento': ['requisiciones', 'captura-requisiciones'],
             'Compras': ['inventario', 'compras', 'proveedores', 'reportes']
         };
         
         // Obtener rol del localStorage
         var rol = 'Auxiliar de Intendencia';
+        var nombreUsuario = 'Usuario';
         try {
             var usuarioStr = localStorage.getItem('usuario');
             console.log('📦 localStorage usuario:', usuarioStr);
             if (usuarioStr) {
                 var usuario = JSON.parse(usuarioStr);
+                nombreUsuario = usuario.nombre || usuario.username || 'Usuario';
+                // Actualizar el nombre en el header
+                var spanNombre = document.getElementById('usuarioNombre');
+                if (spanNombre) {
+                    spanNombre.textContent = nombreUsuario;
+                }
                 rol = usuario.rol || 'Auxiliar de Intendencia';
             }
         } catch(e) { console.error('Error parseando usuario:', e); }

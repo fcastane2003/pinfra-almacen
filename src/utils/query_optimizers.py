@@ -30,7 +30,7 @@ class QueryOptimizer:
             columns_str = ", ".join(column_names)
             sql = text(f"CREATE INDEX IF NOT EXISTS {index_name} ON {table_name} ({columns_str})")
             db.engine.execute(sql)
-            logger.info(f"✓ Index created: {index_name}")
+            logger.info(f"[OK] Index created: {index_name}")
         except Exception as e:
             logger.warning(f"Index creation failed: {str(e)}")
 
@@ -132,7 +132,7 @@ class QueryOptimizer:
             records = [model(**item) for item in items]
             db.session.bulk_save_objects(records)
             db.session.commit()
-            logger.info(f"✓ Bulk inserted {len(records)} records")
+            logger.info(f"[OK] Bulk inserted {len(records)} records")
             return len(records)
         except Exception as e:
             db.session.rollback()
@@ -162,7 +162,7 @@ class QueryOptimizer:
                     count += 1
 
             db.session.commit()
-            logger.info(f"✓ Bulk updated {count} records")
+            logger.info(f"[OK] Bulk updated {count} records")
             return count
         except Exception as e:
             db.session.rollback()

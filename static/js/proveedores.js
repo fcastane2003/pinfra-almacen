@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
  */
 async function cargarProveedores(page = 1, search = '') {
     try {
-        const url = `/api/proveedores/proveedores?page=${page}&per_page=10&search=${search}`;
+        const url = `/api/proveedores?page=${page}&per_page=10&search=${search}`;
         const response = await fetch(url, {
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -38,7 +38,7 @@ async function cargarProveedores(page = 1, search = '') {
  */
 async function actualizarEstadisticas() {
     try {
-        const response = await fetch(`/api/proveedores/proveedores?page=1&per_page=1000`, {
+        const response = await fetch(`/api/proveedores?page=1&per_page=1000`, {
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
             }
@@ -176,7 +176,7 @@ async function abrirModalNuevoProveedor() {
  */
 async function editarProveedor(id) {
     try {
-        const response = await fetch(`/api/proveedores/proveedores/${id}`, {
+        const response = await fetch(`/api/proveedores/${id}`, {
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
             }
@@ -238,7 +238,7 @@ async function guardarProveedor() {
         let response;
         if (id) {
             // Actualizar
-            response = await fetch(`/api/proveedores/proveedores/${id}`, {
+            response = await fetch(`/api/proveedores/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -251,7 +251,7 @@ async function guardarProveedor() {
             }
         } else {
             // Crear
-            response = await fetch(`/api/proveedores/proveedores`, {
+            response = await fetch(`/api/proveedores`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -288,7 +288,7 @@ async function eliminarProveedor(id, nombre) {
     if (!confirm(`¿Eliminar proveedor "${nombre}"?`)) return;
 
     try {
-        const response = await fetch(`/api/proveedores/proveedores/${id}`, {
+        const response = await fetch(`/api/proveedores/${id}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`

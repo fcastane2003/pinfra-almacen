@@ -165,9 +165,18 @@ async function cargarRoles() {
             roles = [];
         }
         
-        // Filtrar roles permitidos
-        const rolesPermitidos = ['Administrador', 'Coordinador', 'Supervisor de Intendencia', 'Auxiliar de Intendencia', 'Mantenimiento', 'Almacén'];
-        roles = roles.filter(r => rolesPermitidos.includes(r.nombre));
+        // Filtrar roles permitidos - mapear nombres de BD a nombres para mostrar
+        const rolesPermitidos = {
+            'Administrador': true,
+            'Coordinador': true,
+            'Supervisor de Intendencia': true,
+            'Auxiliar de Intendencia': true,
+            'Mantenimiento': true,
+            'Almacén': true,
+            'Supervisor de Mantenimiento': true,
+            'Supervisor': true // Supervisor genérico
+        };
+        roles = roles.filter(r => rolesPermitidos[r.nombre]);
         
         const selectRol = document.getElementById('usuarioRol');
         
@@ -225,14 +234,17 @@ function abrirModalNuevoUsuario() {
  */
 async function guardarUsuario() {
     try {
-        const id = document.getElementById('usuarioId').value;
-        const nombre = document.getElementById('usuarioNombre').value;
-        const username = document.getElementById('usuarioUsername').value;
-        const email = document.getElementById('usuarioEmail').value;
-        const rol = document.getElementById('usuarioRol').value;
-        const activo = document.getElementById('usuarioActivo').value === 'true';
-        const password = document.getElementById('usuarioPassword').value;
-        const password2 = document.getElementById('usuarioPassword2').value;
+        // Obtener elementos dentro del formulario específicamente
+        const form = document.getElementById('formUsuario');
+        
+        const id = form.querySelector('#usuarioId').value;
+        const nombre = form.querySelector('#usuarioNombre').value;
+        const username = form.querySelector('#usuarioUsername').value;
+        const email = form.querySelector('#usuarioEmail').value;
+        const rol = form.querySelector('#usuarioRol').value;
+        const activo = form.querySelector('#usuarioActivo').value === 'true';
+        const password = form.querySelector('#usuarioPassword').value;
+        const password2 = form.querySelector('#usuarioPassword2').value;
         
         // Validaciones
         if (!nombre || !username || !email || !rol) {

@@ -1,63 +1,65 @@
-import requests
+#!/usr/bin/env python
+"""Test script para verificar que los nuevos endpoints funcionan"""
 
-print('🧪 Probando endpoints de la API...')
-print()
+import sys
+import os
 
-# Probar endpoint de status del sistema
-print('1. Probando /api/sistema/status')
-try:
-    response = requests.get('http://localhost:5000/api/sistema/status')
-    print(f'   Status Code: {response.status_code}')
-    if response.status_code == 200:
-        print('   ✅ Endpoint funciona correctamente')
-        print(f'   Respuesta: {response.json()}')
-    else:
-        print(f'   ❌ Error: {response.text}')
-except Exception as e:
-    print(f'   ❌ Error de conexión: {e}')
+sys.path.insert(0, os.path.dirname(__file__))
 
-print()
+from app import app, db
+from src.models import Usuario
+import json
 
-# Probar endpoint de login
-print('2. Probando /api/auth/login')
-try:
-    data = {'username': 'admin', 'password': 'admin123'}
-    response = requests.post('http://localhost:5000/api/auth/login', json=data)
-    print(f'   Status Code: {response.status_code}')
-    if response.status_code == 200:
-        print('   ✅ Login exitoso')
-        response_data = response.json()
-        if 'access_token' in response_data:
-            print('   Token JWT generado correctamente')
-            usuario = response_data.get('usuario', {})
-            print(f'   Usuario: {usuario.get("nombre", "N/A")}')
-            print(f'   Rol: {usuario.get("rol", "N/A")}')
-        else:
-            print('   Respuesta sin token JWT')
-    else:
-        print(f'   ❌ Error: {response.text}')
-except Exception as e:
-    print(f'   ❌ Error de conexión: {e}')
+# Crear app context
+with app.app_context():
+    # Obtener usuario para JWT
+    usuario = Usuario.query.first()
 
-print()
+    if not usuario:
+        print("❌ No hay usuarios en la BD para generar JWT")
+        sys.exit(1)
 
-# Probar endpoint de test-login
-print('3. Probando /api/auth/test-login')
-try:
-    data = {'username': 'admin', 'password': 'admin123'}
-    response = requests.post('http://localhost:5000/api/auth/test-login', json=data)
-    print(f'   Status Code: {response.status_code}')
-    if response.status_code == 200:
-        print('   ✅ Test login exitoso')
-        response_data = response.json()
-        if 'access_token' in response_data:
-            print('   Token JWT generado correctamente')
-        else:
-            print('   Respuesta sin token JWT')
-    else:
-        print(f'   ❌ Error: {response.text}')
-except Exception as e:
-    print(f'   ❌ Error de conexión: {e}')
+    # Crear JWT token
+    from flask_jwt_extended import create_access_token
 
-print()
-print('✅ Pruebas completadas')
+    token = create_access_token(identity=usuario.id)
+
+    # Crear test client
+    client = app.test_client()
+
+    # Headers con auth
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+    # Endpoints a testear
+    endpoints = [
+        "/api/reportes/analisis-financiero",
+        "/api/reportes/analisis-fifo",
+        "/api/reportes/movimientos-detallado",
+        "/api/reportes/ordenes-compra",
+        "/api/reportes/ciclo-vida",
+        "/api/reportes/cadena-suministro",
+        "/api/reportes/resumen-general",
+        "/api/reportes/kpis",
+    ]
+
+    print("\n📊 Testeando nuevos endpoints:")
+    print("=" * 60)
+
+    for endpoint in endpoints:
+        try:
+            response = client.get(endpoint, headers=headers)
+
+            if response.status_code == 200:
+                data = response.get_json()
+                print(f"✅ {endpoint:<50} → 200 OK")
+                # Verificar que tiene datos
+                if data and isinstance(data, dict) and len(data) > 0:
+                    print(f"   Datos: {list(data.keys())}")
+            else:
+                print(f"❌ {endpoint:<50} → {response.status_code}")
+                if response.status_code != 404:
+                    print(f"   Error: {response.get_json()}")
+        except Exception as e:
+            print(f"❌ {endpoint:<50} → Exception: {str(e)}")
+
+    print("=" * 60)

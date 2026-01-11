@@ -2,8 +2,35 @@
  * Módulo Inventario - Funciones del Frontend
  */
 
+// === CONTROL DE PERMISOS POR ROL ===
+function getRolUsuarioInventario() {
+    try {
+        const usuario = localStorage.getItem('usuario');
+        if (usuario) {
+            return JSON.parse(usuario).rol || 'Auxiliar';
+        }
+    } catch (e) {
+        console.error('Error obteniendo rol:', e);
+    }
+    return 'Auxiliar';
+}
+
+// Roles que NO pueden ver acciones en inventario
+const ROLES_SIN_ACCIONES_INVENTARIO = ['Supervisor de Intendencia', 'Auxiliar de Intendencia', 'Mantenimiento', 'Auxiliar'];
+
 // Cargar productos cuando se carga la página
 document.addEventListener('DOMContentLoaded', async () => {
+    // Ocultar columna de acciones y botón nuevo si el rol no tiene permiso
+    const rolActual = getRolUsuarioInventario();
+    if (ROLES_SIN_ACCIONES_INVENTARIO.includes(rolActual)) {
+        const colAcciones = document.querySelector('.col-acciones-inventario');
+        if (colAcciones) colAcciones.style.display = 'none';
+        
+        // Ocultar botón Nuevo Producto
+        const btnNuevo = document.querySelector('.btn-nuevo-producto');
+        if (btnNuevo) btnNuevo.style.display = 'none';
+    }
+    
     await cargarCategorias();
     await cargarProductos();
     await cargarEstadisticas();
@@ -67,12 +94,24 @@ async function cargarProductos(pagina = 1) {
             return skuA.localeCompare(skuB);
         });
         
+        // Verificar si el rol puede ver acciones
+        const rolActual = getRolUsuarioInventario();
+        const puedeVerAcciones = !ROLES_SIN_ACCIONES_INVENTARIO.includes(rolActual);
+        
         productosOrdenados.forEach(producto => {
             const estadoEmoji = producto.stock_actual <= producto.stock_minimo ? 
                 '⚠️' : 
                 '✅';
             
             const descripcion = producto.descripcion ? producto.descripcion.substring(0, 50) + (producto.descripcion.length > 50 ? '...' : '') : '-';
+            
+            // Construir celda de acciones solo si el rol tiene permiso
+            const celdaAcciones = puedeVerAcciones ? `
+                    <td style="text-align: center; white-space: nowrap;">
+                        <button class="btn btn-sm btn-link" type="button" title="Ver detalles" style="padding: 0; margin: 0 5px; font-size: 1.2em;" onclick="verProducto(${producto.id})">🔍</button>
+                        <button class="btn btn-sm btn-link" type="button" title="Editar" style="padding: 0; margin: 0 5px; font-size: 1.2em;" onclick="editarProducto(${producto.id})">🖊</button>
+                        <button class="btn btn-sm btn-link" type="button" title="Eliminar" style="padding: 0; margin: 0 5px; font-size: 1.2em; color: #dc3545;" onclick="eliminarProducto(${producto.id})">🗑</button>
+                    </td>` : '';
             
             const fila = `
                 <tr>
@@ -82,11 +121,7 @@ async function cargarProductos(pagina = 1) {
                     <td>${producto.stock_actual}</td>
                     <td>${producto.stock_minimo}</td>
                     <td>${estadoEmoji}</td>
-                    <td style="text-align: center; white-space: nowrap;">
-                        <button class="btn btn-sm btn-link" type="button" title="Ver detalles" style="padding: 0; margin: 0 5px; font-size: 1.2em;" onclick="verProducto(${producto.id})">🔍</button>
-                        <button class="btn btn-sm btn-link" type="button" title="Editar" style="padding: 0; margin: 0 5px; font-size: 1.2em;" onclick="editarProducto(${producto.id})">🖊</button>
-                        <button class="btn btn-sm btn-link" type="button" title="Eliminar" style="padding: 0; margin: 0 5px; font-size: 1.2em; color: #dc3545;" onclick="eliminarProducto(${producto.id})">🗑</button>
-                    </td>
+                    ${celdaAcciones}
                 </tr>
             `;
             tbody.innerHTML += fila;

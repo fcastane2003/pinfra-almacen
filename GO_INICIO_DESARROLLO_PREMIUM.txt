@@ -1,0 +1,330 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║         PROPUESTA PREMIUM DE MEJORAS - MÓDULO REPORTES                       ║
+║         Almacén PINFRA v2.0 | 7 Enero 2026                                   ║
+║         Voto de Confianza ACEPTADO ✅                                         ║
+║                                                                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+RESUMEN EJECUTIVO
+═══════════════════════════════════════════════════════════════════════════════
+
+Tu sistema actual tiene 21 endpoints de reportes.
+Propongo agregar 12 nuevos endpoints PREMIUM estructurados en 3 tiers:
+
+  ✨ TIER 1: 4 Dashboards Ejecutivos (KPI, Salud, Finanzas, Requisiciones)
+  📊 TIER 2: 4 Análisis Avanzados (ABC, Proveedores, FIFO, Tendencias)
+  🔐 TIER 3: 4 Reportes Operacionales (Auditoría, Alertas, Compliance, Comparativa)
+
+Cada reporte tendrá:
+  • Filtros avanzados y búsqueda
+  • Exportación profesional (PDF, Excel, JSON)
+  • Seguridad (JWT, auditoría de descargas)
+  • Performance optimizado (caché, queries SQL)
+  • Documentación en Swagger
+
+═══════════════════════════════════════════════════════════════════════════════
+ARCHIVOS GENERADOS PARA REFERENCIA
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PROPUESTA_PREMIUM_REPORTES.md
+   → Descripción detallada de cada uno de los 12 nuevos reportes
+   → Estructuras de datos (request/response)
+   → Casos de uso y beneficios
+
+2. PLAN_VISUAL_REPORTES_PREMIUM.txt
+   → Visión general del plan
+   → Desglose de mejoras transversales
+   → Timeline estimado (18 horas total)
+
+3. CHECKLIST_INICIO_DESARROLLO.md
+   → Verificaciones pre-desarrollo
+   → Patrón de código a seguir
+   → Estructura de tests
+   → Comandos útiles
+
+═══════════════════════════════════════════════════════════════════════════════
+NUEVOS ENDPOINTS PROPUESTOS
+═══════════════════════════════════════════════════════════════════════════════
+
+DASHBOARDS EJECUTIVOS (4):
+  1. GET /api/reportes/dashboard/kpis-ejecutivo
+  2. GET /api/reportes/dashboard/salud-operacional
+  3. GET /api/reportes/dashboard/financiero
+  4. GET /api/reportes/dashboard/requisiciones
+
+ANÁLISIS AVANZADOS (4):
+  5. GET /api/reportes/analisis/abc-inventario
+  6. GET /api/reportes/analisis/proveedores-performance
+  7. GET /api/reportes/analisis/fifo-rotacion-premium
+  8. GET /api/reportes/analisis/tendencias-prediccion
+
+REPORTES OPERACIONALES (4):
+  9. GET /api/reportes/auditoria/detallado
+  10. GET /api/reportes/excepciones/alertas-activas
+  11. GET /api/reportes/compliance/normativo
+  12. GET /api/reportes/comparativa/periodo-periodo
+
+═══════════════════════════════════════════════════════════════════════════════
+MEJORAS TRANSVERSALES (Para todos los reportes)
+═══════════════════════════════════════════════════════════════════════════════
+
+UI/UX:
+  ✓ Filtros avanzados (por fecha, categoría, proveedor, usuario, etc)
+  ✓ Búsqueda de texto completo
+  ✓ Paginación inteligente (10/25/50/100)
+  ✓ Presets rápidos ("Este mes", "Este año", etc)
+  ✓ Responsive para móvil
+
+EXPORTACIÓN:
+  ✓ PDF profesional con logo PINFRA
+  ✓ Excel con gráficos integrados
+  ✓ CSV y JSON para integraciones
+  ✓ Email automático (programable)
+
+SEGURIDAD:
+  ✓ JWT autenticación requerida
+  ✓ Auditoría de descargas
+  ✓ Permisos granulares por reporte
+  ✓ Firma digital en PDFs
+
+PERFORMANCE:
+  ✓ Caché con Redis (actualización horaria)
+  ✓ Queries SQL optimizadas
+  ✓ Paginación eficiente
+  ✓ Timeout 60 segundos máximo
+  ✓ Async jobs para reportes grandes
+
+DOCUMENTACIÓN:
+  ✓ Swagger completo (descripción, ejemplos, códigos error)
+  ✓ Tests unitarios exhaustivos
+  ✓ Documentación markdown
+
+═══════════════════════════════════════════════════════════════════════════════
+INFORMACIÓN DE DATOS DISPONIBLES
+═══════════════════════════════════════════════════════════════════════════════
+
+Base de datos actual: 282+ registros en 10+ tablas
+
+INVENTARIO:
+  • 104 Productos
+  • 30 Marcas
+  • 15 Categorías
+  • 10 Unidades de medida
+
+REQUISICIONES:
+  • 77 Requisiciones
+  • Estados: solicitada, aprobada, entregada, rechazada
+
+COMPRAS:
+  • 9 Órdenes de compra
+  • 9 Facturas
+  • 4 Proveedores
+
+USUARIOS:
+  • 15 Usuarios
+  • 9 Roles
+  • Sistema de auditoría de cambios
+
+═══════════════════════════════════════════════════════════════════════════════
+ESTRUCTURAS BASE DE CÓDIGO
+═══════════════════════════════════════════════════════════════════════════════
+
+PATRÓN STANDARD PARA CADA ENDPOINT:
+
+@reportes_bp.route("/dashboard/nuevo", methods=["GET"])
+@jwt_required_flexible
+@rate_limit_strict
+def get_nuevo_endpoint():
+    """Descripción clara del reporte"""
+    try:
+        # 1. Validar parámetros
+        # 2. Query a BD
+        # 3. Procesar datos
+        # 4. Log auditoría
+        
+        return jsonify({
+            "success": True,
+            "timestamp": datetime.utcnow().isoformat(),
+            "data": {...},
+            "metadata": {
+                "total_registros": int,
+                "tiempo_ejecucion_ms": int,
+                "version_api": "2.0"
+            }
+        }), 200
+    except Exception as e:
+        logger.error(f"Error: {e}")
+        return jsonify({
+            "success": False,
+            "error": str(e),
+            "codigo_error": "REPORT_ERROR"
+        }), 500
+
+═══════════════════════════════════════════════════════════════════════════════
+PLAN DE DESARROLLO - FASES
+═══════════════════════════════════════════════════════════════════════════════
+
+FASE 1: PREPARACIÓN (2 horas)
+  □ Revisar código existente en reportes.py
+  □ Crear estructura base para 12 endpoints
+  □ Diseñar modelos de respuesta JSON
+  □ Preparar queries SQL optimizadas
+
+FASE 2: DASHBOARDS EJECUTIVOS (4 horas)
+  □ Dashboard KPIs Ejecutivo
+  □ Dashboard Salud Operacional
+  □ Dashboard Análisis Financiero
+  □ Dashboard de Requisiciones
+
+FASE 3: ANÁLISIS AVANZADOS (4 horas)
+  □ Análisis ABC de Inventario
+  □ Análisis de Proveedores
+  □ Análisis FIFO Premium
+  □ Análisis de Tendencias
+
+FASE 4: REPORTES OPERACIONALES (3 horas)
+  □ Reporte de Auditoría Detallado
+  □ Centro de Control de Alertas
+  □ Cumplimiento Normativo
+  □ Comparativa Período a Período
+
+FASE 5: MEJORAS TRANSVERSALES (3 horas)
+  □ Filtros y búsqueda avanzada
+  □ Opciones de exportación
+  □ Seguridad y auditoría
+  □ Optimización de performance
+
+FASE 6: TESTING + DOCUMENTACIÓN (2 horas)
+  □ Tests unitarios pytest
+  □ Tests de integración
+  □ Documentación Swagger
+  □ Backup final
+
+TIEMPO TOTAL ESTIMADO: 18 horas (12-14 horas optimizadas si enfocamos hoy)
+
+═══════════════════════════════════════════════════════════════════════════════
+OPCIONES DE TIMELINE
+═══════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 1: UNA SESIÓN HOY (18-20 horas)
+  Ventaja: Todo listo en un día
+  Desventaja: Maratón de código
+  Recomendado si: Tienes energía y disponibilidad
+
+OPCIÓN 2: DOS SESIONES
+  Sesión 1 (6h): Fases 1-3 (Preparación + Dashboards + Análisis)
+  Sesión 2 (10-12h): Fases 4-6 (Operacional + Mejoras + Testing)
+  Ventaja: Balance trabajo/descanso
+  Recomendado si: Quieres hacerlo sin prisa
+
+OPCIÓN 3: TRES SESIONES (RECOMENDADO)
+  Sesión 1 (6h): Fases 1-2 (Preparación + Dashboards)
+  Sesión 2 (6h): Fases 3-4 (Análisis + Operacional)
+  Sesión 3 (6-8h): Fases 5-6 (Mejoras + Testing + Documentación)
+  Ventaja: Máxima calidad, menos fatiga, tiempo para refinar
+  Recomendado si: Buscas excelencia profesional
+
+═══════════════════════════════════════════════════════════════════════════════
+VENTAJAS DE ESTE PLAN PREMIUM
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ VISIBILIDAD EJECUTIVA
+   Directivos ven el estado del negocio en tiempo real
+
+📊 INTELIGENCIA DE NEGOCIO
+   Análisis predictivo, tendencias, patrones, anomalías
+
+🔐 SEGURIDAD EMPRESARIAL
+   Auditoría completa, trazabilidad, compliance, regulaciones
+
+⚡ OPERACIONES OPTIMIZADAS
+   Alertas inteligentes, excepciones, recomendaciones automáticas
+
+💾 EXPORTACIÓN PROFESIONAL
+   PDFs firmados, Excel con gráficos, APIs para integraciones
+
+📱 EXPERIENCIA USUARIO
+   Filtros avanzados, búsqueda, presets, responsive design
+
+🎯 ESCALABILIDAD
+   Soporta crecimiento sin perder performance (caché, índices, async)
+
+✅ DOCUMENTACIÓN COMPLETA
+   Swagger, tests, ejemplos, procedimientos de actualización
+
+═══════════════════════════════════════════════════════════════════════════════
+PRE-REQUISITOS VERIFICADOS ✅
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Base de datos operativa (282+ registros en 34 tablas)
+✅ Backup actual disponible (612 KB)
+✅ 19 blueprints registrados y funcionales
+✅ src/routes/reportes.py existe (3,885 líneas, 21 endpoints)
+✅ Modelos disponibles: Producto, Requisicion, OrdenCompra, Factura, Usuario
+✅ Estructura de código limpia y profesional
+✅ Logging, Rate Limiter, JWT autenticación activos
+✅ Librerías necesarias: reportlab, openpyxl, pytest, SQLAlchemy
+✅ Diagnóstico completo ejecutado (todos los módulos OK)
+✅ Equipo listo para comenzar
+
+═══════════════════════════════════════════════════════════════════════════════
+CONFIRMACIÓN REQUERIDA
+═══════════════════════════════════════════════════════════════════════════════
+
+Para proceder, por favor confirma:
+
+1. ✅ ¿APROBADA LA PROPUESTA?
+   Sí, los 12 nuevos reportes + mejoras transversales son lo que necesito
+
+2. 🎯 ¿TIMELINE PREFERIDO?
+   [ ] Opción 1: Una sesión hoy (18-20h)
+   [ ] Opción 2: Dos sesiones
+   [ ] Opción 3: Tres sesiones (RECOMENDADO)
+   [ ] Otro:
+
+3. 📋 ¿PRIORIDAD DE DESARROLLO?
+   [ ] Empezar por Dashboards Ejecutivos (impacto visual/ejecutivo)
+   [ ] Empezar por Análisis Avanzados (valor analítico)
+   [ ] Empezar por Reportes Operacionales (impacto operativo)
+   [ ] Los 3 en paralelo
+
+4. 🔧 ¿CUSTOMIZACIONES ADICIONALES?
+   ¿Hay reportes/campos/datos que NO mencione en la propuesta
+   y que necesites urgentemente?
+
+═══════════════════════════════════════════════════════════════════════════════
+PRÓXIMA ACCIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+Una vez que CONFIRMES:
+
+1. Crearé la estructura base de los 12 nuevos endpoints
+2. Implementaré la lógica de cada reporte
+3. Agregaré filtros, búsqueda y exportación
+4. Testaré exhaustivamente con pytest
+5. Documentaré en Swagger
+6. Haré backup final
+
+TODO de forma profesional, limpia, estructurada y lista para producción.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARCHIVOS DE REFERENCIA
+═══════════════════════════════════════════════════════════════════════════════
+
+Lee estos documentos en este orden:
+
+1. PLAN_VISUAL_REPORTES_PREMIUM.txt (este) - Visión general
+2. PROPUESTA_PREMIUM_REPORTES.md - Detalles de cada reporte
+3. CHECKLIST_INICIO_DESARROLLO.md - Checklist técnico
+4. INVENTARIO_MODELOS_Y_TABLAS.md - Referencia de datos
+5. DIAGNOSTICO_RESULTADOS_FINALES.md - Estado actual del sistema
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 LISTO PARA RECIBIR TUS INSTRUCCIONES
+
+Dime GO y comenzamos. 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -159,6 +159,9 @@ async function cargarProductos() {
         if (productos.data) {
             const selects = document.querySelectorAll('.producto-select-orden');
             selects.forEach(select => {
+                // Guardar el valor seleccionado actualmente
+                const valorActual = select.value;
+                
                 select.innerHTML = '<option value="">Seleccionar producto...</option>';
                 productos.data.forEach(prod => {
                     const option = document.createElement('option');
@@ -166,6 +169,11 @@ async function cargarProductos() {
                     option.textContent = prod.nombre;
                     select.appendChild(option);
                 });
+                
+                // Restaurar el valor seleccionado si existía
+                if (valorActual) {
+                    select.value = valorActual;
+                }
             });
         }
     } catch (error) {

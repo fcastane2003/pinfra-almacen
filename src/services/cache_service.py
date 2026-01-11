@@ -196,7 +196,7 @@ def init_cache_service(app, cache_backend=None) -> CacheService:
     if CacheConfig.CACHE_ENABLED:
         redis_ok = CacheConfig.is_redis_available()
         status = "Redis" if redis_ok else "SimpleCache"
-        logger.info(f"✓ Cache service initialized ({status})")
+        logger.info(f"[OK] Cache service initialized ({status})")
     else:
         logger.info("⚠ Caching disabled")
 

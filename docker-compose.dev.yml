@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: pinfra-api-dev
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: development
+      FLASK_APP: app.py
+      DATABASE_URL: sqlite:///pinfra_dev.db
+      REDIS_URL: redis://redis:6379/0
+      DEBUG: "True"
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+    networks:
+      - pinfra-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: pinfra-postgres-dev
+    environment:
+      POSTGRES_USER: pinfra
+      POSTGRES_PASSWORD: dev_password
+      POSTGRES_DB: pinfra_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    networks:
+      - pinfra-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: pinfra-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - pinfra-network
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:
+
+networks:
+  pinfra-network:
+    driver: bridge

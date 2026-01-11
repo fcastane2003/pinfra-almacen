@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Módulo Reportes - Gráficos y Exportación
  */
 
 /**
- * Formatear números como moneda
+ * Formatear níºmeros como moneda
  */
 function formatearMoneda(valor) {
     return valor.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -36,12 +36,12 @@ function formatearFecha(fechaString) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // Establecer fechas por defecto (últimos 30 días)
+    // Establecer fechas por defecto (íºltimos 365 días)
     const hoy = new Date();
-    const hace30dias = new Date(hoy.getTime() - (30 * 24 * 60 * 60 * 1000));
+    const hace365dias = new Date(hoy.getTime() - (365 * 24 * 60 * 60 * 1000));
     
     document.getElementById('filtroFechaFin').value = hoy.toISOString().split('T')[0];
-    document.getElementById('filtroFechaInicio').value = hace30dias.toISOString().split('T')[0];
+    document.getElementById('filtroFechaInicio').value = hace365dias.toISOString().split('T')[0];
     
     await cargarEstadisticas();
     await cargarGraficos();
@@ -292,10 +292,10 @@ function cambiarTipoReporte() {
             `;
             break;
         case 'ordenes':
-            titulo = 'Órdenes de Compra';
+            titulo = 'í“rdenes de Compra';
             encabezado = `
                 <th>ID</th>
-                <th>Nº Orden</th>
+                <th>NÂº Orden</th>
                 <th>Fecha</th>
                 <th>Proveedor</th>
                 <th>Total</th>
@@ -307,7 +307,7 @@ function cambiarTipoReporte() {
             titulo = 'Requisiciones';
             encabezado = `
                 <th>ID</th>
-                <th>Nº Requisición</th>
+                <th>NÂº Requisición</th>
                 <th>Fecha</th>
                 <th>Solicitante</th>
                 <th>Items</th>
@@ -375,7 +375,7 @@ async function aplicarFiltros() {
     
     if (tipoReporte === 'balance') {
         mostrarSeccionBalance();
-        cargarBalanceFinanciero();
+        await cargarBalanceFinanciero();
     } else {
         ocultarSeccionBalance();
         await cargarDatos();
@@ -384,7 +384,7 @@ async function aplicarFiltros() {
 }
 
 /**
- * Cargar datos según tipo de reporte
+ * Cargar datos segíºn tipo de reporte
  */
 async function cargarDatos() {
     try {
@@ -432,11 +432,11 @@ async function cargarDatos() {
             `}).join('') : '<tr><td colspan="8" class="text-center text-muted">Sin movimientos en el período</td></tr>';
             
         // =====================================================
-        // 2. ÓRDENES DE COMPRA
+        // 2. í“RDENES DE COMPRA
         // =====================================================
         } else if (reporteActual === 'ordenes') {
             try {
-                const ordenesResp = await fetch(`/api/compras/v2/ordenes?page=1&per_page=1000`, {
+                const ordenesResp = await fetch(`/api/compras/ordenes?page=1&per_page=1000`, {
                     headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
                 });
                 const ordenesData = await ordenesResp.json();
@@ -514,23 +514,23 @@ async function cargarDatos() {
                 });
                 const prodData = await prodResp.json();
                 productos = prodData.data || [];
-                console.log('📦 Productos cargados:', productos.length);
+                console.log('ðŸ“¦ Productos cargados:', productos.length);
                 
                 valorInventario = productos.reduce((sum, p) => {
                     return sum + ((p.stock_actual || 0) * (p.costo_unitario || p.precio_unitario || 0));
                 }, 0);
                 
                 stockBajo = productos.filter(p => (p.stock_actual || 0) < (p.stock_minimo || 0)).length;
-            } catch (e) { console.error('❌ Error cargando productos:', e); }
+            } catch (e) { console.error('âŒ Error cargando productos:', e); }
             
             try {
-                const ordResp = await fetch(`/api/compras/v2/ordenes?page=1&per_page=1000`, {
+                const ordResp = await fetch(`/api/compras/ordenes?page=1&per_page=1000`, {
                     headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
                 });
                 const ordData = await ordResp.json();
                 ordenes = ordData.data || [];
-                console.log('🛒 Órdenes cargadas:', ordenes.length);
-            } catch (e) { console.error('❌ Error cargando órdenes:', e); }
+                console.log('ðŸ›’ í“rdenes cargadas:', ordenes.length);
+            } catch (e) { console.error('âŒ Error cargando órdenes:', e); }
             
             try {
                 const reqResp = await fetch(`/api/requisiciones/requisiciones?page=1&per_page=1000`, {
@@ -538,18 +538,18 @@ async function cargarDatos() {
                 });
                 const reqData = await reqResp.json();
                 requisiciones = reqData.data || [];
-                console.log('📋 Requisiciones cargadas:', requisiciones.length, '- Entregadas:', requisiciones.filter(r => r.estado === 'Entregada').length);
-            } catch (e) { console.error('❌ Error cargando requisiciones:', e); }
+                console.log('ðŸ“‹ Requisiciones cargadas:', requisiciones.length, '- Entregadas:', requisiciones.filter(r => r.estado === 'Entregada').length);
+            } catch (e) { console.error('âŒ Error cargando requisiciones:', e); }
             
             try {
-                const facResp = await fetch(`/api/compras/v2/facturas?page=1&per_page=1000`, {
+                const facResp = await fetch(`/api/compras/facturas?page=1&per_page=1000`, {
                     headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
                 });
                 const facData = await facResp.json();
                 facturas = facData.data || [];
                 totalCompras = facturas.reduce((sum, f) => sum + (parseFloat(f.total_con_iva) || parseFloat(f.total) * 1.16 || 0), 0);
-                console.log('📄 Facturas cargadas:', facturas.length, '- Total IVA:', totalCompras);
-            } catch (e) { console.error('❌ Error cargando facturas:', e); }
+                console.log('ðŸ“„ Facturas cargadas:', facturas.length, '- Total IVA:', totalCompras);
+            } catch (e) { console.error('âŒ Error cargando facturas:', e); }
             
             // Calcular valores adicionales para mostrar en el resumen
             const valorStockBajo = productos
@@ -596,7 +596,7 @@ async function cargarDatos() {
                 </tr>
                 <tr>
                     <td>4</td>
-                    <td><i class="fas fa-shopping-cart text-info me-2"></i>Órdenes de Compra</td>
+                    <td><i class="fas fa-shopping-cart text-info me-2"></i>í“rdenes de Compra</td>
                     <td class="text-center"><strong>${ordenes.length}</strong></td>
                     <td class="text-end"><strong>$${formatearMoneda(totalOrdenesIVA)}</strong></td>
                     <td>órdenes generadas (con IVA)</td>
@@ -635,7 +635,7 @@ async function cargarDatos() {
             `;
             
         // =====================================================
-        // 5. ANÁLISIS PEPS/FIFO
+        // 5. ANíLISIS PEPS/FIFO
         // =====================================================
         } else if (reporteActual === 'peps') {
             // Cargar productos con información de lotes/movimientos
@@ -687,7 +687,7 @@ async function cargarDatos() {
             } catch (e) { console.error(e); }
             
             try {
-                const ordResp = await fetch(`/api/compras/v2/ordenes?page=1&per_page=50`, {
+                const ordResp = await fetch(`/api/compras/ordenes?page=1&per_page=50`, {
                     headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
                 });
                 const ordData = await ordResp.json();
@@ -802,7 +802,7 @@ async function cargarDatos() {
  */
 async function verEvidenciaOrden(ordenId) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenId}/evidencias`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenId}/evidencias`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -847,7 +847,7 @@ async function verEvidenciaOrden(ordenId) {
 async function verPDFRequisicion(requisicionId) {
     try {
         const token = localStorage.getItem('token');
-        const url = `/api/requisiciones/requisiciones/${requisicionId}/pdf?token=${token}`;
+        const url = `/api/requisiciones/requisiciones/${requisicionId}/exportar-pdf?token=${token}`;
         
         document.getElementById('tituloEvidencia').textContent = `PDF Requisición #${requisicionId}`;
         document.getElementById('btnDescargarEvidencia').href = url;
@@ -910,7 +910,7 @@ function mostrarExito(mensaje) {
     toastEl.innerHTML = `
         <div class="toast-header bg-success text-white">
             <i class="fas fa-check-circle me-2"></i>
-            <strong class="me-auto">Éxito</strong>
+            <strong class="me-auto">í‰xito</strong>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
         </div>
         <div class="toast-body">
@@ -1077,8 +1077,11 @@ function ocultarSeccionBalance() {
  */
 async function cargarBalanceFinanciero() {
     try {
-        const fechaInicio = document.getElementById('filtroFechaInicio').value;
-        const fechaFin = document.getElementById('filtroFechaFin').value;
+        const token = localStorage.getItem('token');
+        console.log('Token disponible:', !!token);
+        
+        const fechaInicio = document.getElementById('filtroFechaInicio')?.value || '';
+        const fechaFin = document.getElementById('filtroFechaFin')?.value || '';
         
         let url = '/api/reportes/balance-financiero';
         const params = [];
@@ -1086,35 +1089,52 @@ async function cargarBalanceFinanciero() {
         if (fechaFin) params.push(`fecha_fin=${fechaFin}`);
         if (params.length) url += '?' + params.join('&');
         
-        const response = await fetch(url, {
-            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-        const data = await response.json();
+        console.log('Llamando API:', url);
         
-        if (data.success) {
+        const response = await fetch(url, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        console.log('Respuesta status:', response.status);
+        
+        const data = await response.json();
+        console.log('Datos del API:', data);
+        
+        if (data.success || (data.entradas && data.salidas)) {
             // Actualizar tarjetas
+            const entradas = data.entradas.monto_total || 0;
+            const cantFacturas = data.entradas.cantidad || 0;
+            const salidas = data.salidas.monto_total || 0;
+            const cantReq = data.salidas.cantidad || 0;
+            const balance = data.balance?.monto || 0;
+            
+            console.log('Mostrando datos:', {entradas, cantFacturas, salidas, cantReq, balance});
+            
             document.getElementById('balanceEntradas').textContent = 
-                `$${formatearMoneda(data.entradas.monto_total)}`;
+                `$${formatearMoneda(entradas)}`;
             document.getElementById('balanceCantFacturas').textContent = 
-                `${data.entradas.cantidad} facturas`;
+                `${cantFacturas} facturas`;
             
             document.getElementById('balanceSalidas').textContent = 
-                `$${formatearMoneda(data.salidas.monto_total)}`;
+                `$${formatearMoneda(salidas)}`;
             document.getElementById('balanceCantReq').textContent = 
-                `${data.salidas.cantidad} requisiciones`;
+                `${cantReq} requisiciones`;
             
             const balanceEl = document.getElementById('balanceTotal');
-            balanceEl.textContent = `$${formatearMoneda(data.balance.monto)}`;
-            balanceEl.className = data.balance.tipo === 'positivo' ? 'text-success' : 'text-danger';
+            balanceEl.textContent = `$${formatearMoneda(balance)}`;
+            balanceEl.className = data.balance?.tipo === 'positivo' ? 'text-success' : 'text-danger';
             
-            document.getElementById('balanceDescripcion').textContent = data.balance.descripcion;
+            document.getElementById('balanceDescripcion').textContent = data.balance?.descripcion || 'Balance';
             
             // Cargar desglose
-            cargarDesgloseRequisiciones();
+            await cargarDesgloseRequisiciones();
+        } else {
+            console.error('Respuesta sin éxito:', data);
+            mostrarError('Error al cargar balance financiero');
         }
     } catch (error) {
         console.error('Error cargando balance:', error);
-        mostrarError('Error al cargar balance financiero');
+        mostrarError('Error al cargar balance financiero: ' + error.message);
     }
 }
 
@@ -1123,8 +1143,11 @@ async function cargarBalanceFinanciero() {
  */
 async function cargarDesgloseRequisiciones() {
     try {
-        const fechaInicio = document.getElementById('filtroFechaInicio').value;
-        const fechaFin = document.getElementById('filtroFechaFin').value;
+        const token = localStorage.getItem('token');
+        console.log('Token disponible para desglose:', !!token);
+        
+        const fechaInicio = document.getElementById('filtroFechaInicio')?.value || '';
+        const fechaFin = document.getElementById('filtroFechaFin')?.value || '';
         
         let url = '/api/reportes/requisiciones-desglosadas';
         const params = [];
@@ -1132,15 +1155,24 @@ async function cargarDesgloseRequisiciones() {
         if (fechaFin) params.push(`fecha_fin=${fechaFin}`);
         if (params.length) url += '?' + params.join('&');
         
-        const response = await fetch(url, {
-            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-        });
-        const data = await response.json();
+        console.log('Llamando API desglose:', url);
         
-        if (data.success) {
+        const response = await fetch(url, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        console.log('Respuesta desglose status:', response.status);
+        
+        const data = await response.json();
+        console.log('Datos desglose del API:', data);
+        
+        if (data.success || (data.tickets && Array.isArray(data.tickets))) {
             const tbody = document.getElementById('tbodyDesglose');
+            const tickets = data.tickets || [];
             
-            if (data.tickets.length === 0) {
+            console.log('Procesando', tickets.length, 'tickets');
+            
+            if (tickets.length === 0) {
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="7" class="text-center text-muted py-4">
@@ -1153,24 +1185,33 @@ async function cargarDesgloseRequisiciones() {
                 return;
             }
             
-            tbody.innerHTML = data.tickets.map(ticket => `
+            tbody.innerHTML = tickets.map(ticket => {
+                const cantItems = ticket.cantidad_items || ticket.items?.length || 0;
+                const subtotal = ticket.subtotal || 0;
+                console.log(`Ticket ${ticket.numero}: ${cantItems} items, subtotal: $${subtotal}`);
+                return `
                 <tr>
                     <td><strong>${ticket.numero}</strong></td>
                     <td>${ticket.fecha_entrega || '-'}</td>
                     <td>${ticket.solicitante}</td>
                     <td>${ticket.destino}</td>
-                    <td><span class="badge bg-secondary">${ticket.cantidad_items}</span></td>
-                    <td class="text-end"><strong>$${formatearMoneda(ticket.subtotal)}</strong></td>
+                    <td><span class="badge bg-secondary">${cantItems}</span></td>
+                    <td class="text-end"><strong>$${formatearMoneda(subtotal)}</strong></td>
                     <td>
                         <button class="btn btn-sm btn-outline-primary" onclick="verTicket(${ticket.id})" title="Ver ticket">
                             <i class="fas fa-receipt"></i>
                         </button>
                     </td>
                 </tr>
-            `).join('');
+            `}).join('');
+            
+            const totalGeneral = data.total_general || 0;
+            console.log('Total general:', totalGeneral);
             
             document.getElementById('totalDesgloseGeneral').textContent = 
-                `Total: $${formatearMoneda(data.total_general)}`;
+                `Total: $${formatearMoneda(totalGeneral)}`;
+        } else {
+            console.error('Respuesta desglose sin éxito:', data);
         }
     } catch (error) {
         console.error('Error cargando desglose:', error);
@@ -1203,7 +1244,7 @@ async function verTicket(requisicionId) {
             document.getElementById('ticketContent').innerHTML = `
                 <div class="ticket-container" style="font-family: monospace; background: #f8f9fa; padding: 20px; border-radius: 8px;">
                     <div class="text-center mb-3">
-                        <h4 class="mb-1"><i class="fas fa-warehouse me-2"></i>ALMACÉN PINFRA</h4>
+                        <h4 class="mb-1"><i class="fas fa-warehouse me-2"></i>ALMACí‰N PINFRA</h4>
                         <p class="text-muted mb-0">Ticket de Requisición</p>
                     </div>
                     

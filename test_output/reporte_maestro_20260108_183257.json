@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-01-08T18:32:21.624049",
+  "duracion_total": 35.81080770492554,
+  "pruebas": [
+    {
+      "nombre": "Pruebas E2E Básicas",
+      "archivo": "test_e2e_descargas.py",
+      "exitoso": true,
+      "duracion": 27.065921545028687,
+      "returncode": 0
+    },
+    {
+      "nombre": "Validación de Formatos",
+      "archivo": "test_validacion_formatos.py",
+      "exitoso": false,
+      "duracion": 0.5312819480895996,
+      "returncode": 1
+    },
+    {
+      "nombre": "Validación de Caracteres",
+      "archivo": "test_caracteres_especiales.py",
+      "exitoso": false,
+      "duracion": 0.4544947147369385,
+      "returncode": 1
+    },
+    {
+      "nombre": "Pruebas de Carga",
+      "archivo": "test_carga_completo.py",
+      "exitoso": false,
+      "duracion": 0.21103715896606445,
+      "returncode": 1
+    },
+    {
+      "nombre": "Pruebas de Seguridad",
+      "archivo": "test_seguridad.py",
+      "exitoso": false,
+      "duracion": 0.19327449798583984,
+      "returncode": 1
+    }
+  ]
+}

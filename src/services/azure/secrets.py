@@ -31,9 +31,9 @@ class AzureSecretsService:
                 vault_url=self.vault_url,
                 credential=credential
             )
-            logger.info(f"✓ Azure Key Vault initialized: {self.vault_url}")
+            logger.info(f"[OK] Azure Key Vault initialized: {self.vault_url}")
         except Exception as e:
-            logger.error(f"✗ Key Vault initialization failed: {str(e)}")
+            logger.error(f"[*] Key Vault initialization failed: {str(e)}")
             raise
 
     def get_secret(self, secret_name: str) -> Optional[str]:
@@ -52,10 +52,10 @@ class AzureSecretsService:
 
         try:
             secret = self.client.get_secret(secret_name)
-            logger.info(f"✓ Secret retrieved: {secret_name}")
+            logger.info(f"[OK] Secret retrieved: {secret_name}")
             return secret.value
         except Exception as e:
-            logger.error(f"✗ Get secret failed for {secret_name}: {str(e)}")
+            logger.error(f"[*] Get secret failed for {secret_name}: {str(e)}")
             return None
 
     def set_secret(self, secret_name: str, secret_value: str) -> bool:
@@ -75,10 +75,10 @@ class AzureSecretsService:
 
         try:
             self.client.set_secret(secret_name, secret_value)
-            logger.info(f"✓ Secret set: {secret_name}")
+            logger.info(f"[OK] Secret set: {secret_name}")
             return True
         except Exception as e:
-            logger.error(f"✗ Set secret failed for {secret_name}: {str(e)}")
+            logger.error(f"[*] Set secret failed for {secret_name}: {str(e)}")
             return False
 
     def delete_secret(self, secret_name: str) -> bool:
@@ -97,10 +97,10 @@ class AzureSecretsService:
 
         try:
             self.client.begin_delete_secret(secret_name).result()
-            logger.info(f"✓ Secret deleted: {secret_name}")
+            logger.info(f"[OK] Secret deleted: {secret_name}")
             return True
         except Exception as e:
-            logger.error(f"✗ Delete secret failed for {secret_name}: {str(e)}")
+            logger.error(f"[*] Delete secret failed for {secret_name}: {str(e)}")
             return False
 
     def list_secrets(self) -> list:
@@ -117,10 +117,10 @@ class AzureSecretsService:
         try:
             secrets = self.client.list_properties_of_secrets()
             secret_list = [secret.name for secret in secrets]
-            logger.info(f"✓ Listed {len(secret_list)} secrets")
+            logger.info(f"[OK] Listed {len(secret_list)} secrets")
             return secret_list
         except Exception as e:
-            logger.error(f"✗ List secrets failed: {str(e)}")
+            logger.error(f"[*] List secrets failed: {str(e)}")
             return []
 
     def is_available(self) -> bool:

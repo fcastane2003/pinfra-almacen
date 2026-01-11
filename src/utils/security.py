@@ -26,7 +26,9 @@ class RateLimiter:
         # {ip: {endpoint: [timestamps]}}
         self.requests = defaultdict(lambda: defaultdict(list))
 
-    def is_allowed(self, ip: str, endpoint: str, max_requests: int, window_seconds: int) -> bool:
+    def is_allowed(
+        self, ip: str, endpoint: str, max_requests: int, window_seconds: int
+    ) -> bool:
         """
         Verifica si se permite hacer una request
 
@@ -44,8 +46,7 @@ class RateLimiter:
 
         # Limpiar requests antiguas
         self.requests[ip][endpoint] = [
-            ts for ts in self.requests[ip][endpoint]
-            if ts > cutoff_time
+            ts for ts in self.requests[ip][endpoint] if ts > cutoff_time
         ]
 
         # Verificar límite
@@ -64,8 +65,7 @@ class RateLimiter:
         for ip in list(self.requests.keys()):
             for endpoint in list(self.requests[ip].keys()):
                 self.requests[ip][endpoint] = [
-                    ts for ts in self.requests[ip][endpoint]
-                    if ts > cutoff_time
+                    ts for ts in self.requests[ip][endpoint] if ts > cutoff_time
                 ]
                 if not self.requests[ip][endpoint]:
                     del self.requests[ip][endpoint]
@@ -104,11 +104,18 @@ def rate_limit(max_requests: int = 60, window_seconds: int = 60):
             endpoint = request.endpoint
 
             if not rate_limiter.is_allowed(ip, endpoint, max_requests, window_seconds):
-                logger.warning(f"Rate limit exceeded for IP {ip} on endpoint {endpoint}")
-                return jsonify({
-                    'error': 'Demasiadas solicitudes',
-                    'message': f'Máximo {max_requests} solicitudes por {window_seconds} segundos'
-                }), 429
+                logger.warning(
+                    f"Rate limit exceeded for IP {ip} on endpoint {endpoint}"
+                )
+                return (
+                    jsonify(
+                        {
+                            "error": "Demasiadas solicitudes",
+                            "message": f"Máximo {max_requests} solicitudes por {window_seconds} segundos",
+                        }
+                    ),
+                    429,
+                )
 
             return f(*args, **kwargs)
 
@@ -120,7 +127,8 @@ def rate_limit(max_requests: int = 60, window_seconds: int = 60):
 def validate_email(email: str) -> bool:
     """Validación básica de email"""
     import re
-    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
+    pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
     return re.match(pattern, email) is not None
 
 
@@ -170,9 +178,9 @@ def sanitize_input(input_string: str, max_length: int = 255) -> str:
     sanitized = input_string[:max_length]
 
     # Remover caracteres peligrosos
-    dangerous_chars = ['<', '>', '"', "'", '&', '%', '$', '#', '!', ';']
+    dangerous_chars = ["<", ">", '"', "'", "&", "%", "$", "#", "!", ";"]
     for char in dangerous_chars:
-        sanitized = sanitized.replace(char, '')
+        sanitized = sanitized.replace(char, "")
 
     return sanitized.strip()
 
@@ -188,7 +196,7 @@ def setup_csrf_token(app):
         from flask_wtf.csrf import CSRFProtect
 
         csrf = CSRFProtect(app)
-        logger.info("✓ CSRF Protection configurado correctamente")
+        logger.info("[OK] CSRF Protection configurado correctamente")
         return csrf
 
     except ImportError:
@@ -203,9 +211,9 @@ def get_client_ip(request):
     Returns:
         IP address string
     """
-    if request.headers.get('X-Forwarded-For'):
-        return request.headers.get('X-Forwarded-For').split(',')[0].strip()
-    elif request.headers.get('X-Real-IP'):
-        return request.headers.get('X-Real-IP')
+    if request.headers.get("X-Forwarded-For"):
+        return request.headers.get("X-Forwarded-For").split(",")[0].strip()
+    elif request.headers.get("X-Real-IP"):
+        return request.headers.get("X-Real-IP")
     else:
         return request.remote_addr

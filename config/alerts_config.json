@@ -1,0 +1,20 @@
+{
+  "level_1_warning": {
+    "threshold": 20,
+    "time_window": "5 minutes",
+    "action": "LOG_ALERT",
+    "message": "20+ intentos fallidos en 5 minutos - Posible ataque de fuerza bruta"
+  },
+  "level_2_warning": {
+    "threshold": 50,
+    "time_window": "1 minute",
+    "action": "BLOCK_IP",
+    "message": "50+ requests en 1 minuto - Posible ataque DoS"
+  },
+  "level_3_critical": {
+    "threshold": 100,
+    "time_window": "1 minute",
+    "action": "ALERT_SECURITY_TEAM",
+    "message": "100+ requests en 1 minuto - Ataque confirmado DoS"
+  }
+}

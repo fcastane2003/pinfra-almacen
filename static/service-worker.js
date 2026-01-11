@@ -4,9 +4,9 @@
  * Proporciona caché offline y mejora el rendimiento
  */
 
-const CACHE_NAME = 'almacen-pinfra-v1.0.0';
-const STATIC_CACHE = 'almacen-static-v1.0.0';
-const DYNAMIC_CACHE = 'almacen-dynamic-v1.0.0';
+const CACHE_NAME = 'almacen-pinfra-v1.0.1';
+const STATIC_CACHE = 'almacen-static-v1.0.1';
+const DYNAMIC_CACHE = 'almacen-dynamic-v1.0.1';
 
 // Archivos esenciales que siempre deben estar en caché
 const STATIC_ASSETS = [
@@ -88,14 +88,29 @@ self.addEventListener('fetch', (event) => {
     const { request } = event;
     const url = new URL(request.url);
 
-    // Ignorar peticiones POST (no se pueden cachear)
-    if (request.method === 'POST') {
-        return event.respondWith(fetch(request));
+    // Ignorar peticiones a otros orígenes
+    if (!url.origin.includes(self.location.origin)) {
+        return;
+    }
+
+    // Ignorar peticiones POST (no se pueden cachear) - pasar directamente a red
+    if (request.method !== 'GET') {
+        event.respondWith(
+            fetch(request).catch(err => {
+                console.error('❌ Error en petición:', err);
+                return new Response(JSON.stringify({ error: 'Error de red' }), {
+                    status: 503,
+                    headers: { 'Content-Type': 'application/json' }
+                });
+            })
+        );
+        return;
     }
 
     // No cachear peticiones de autenticación
     if (EXCLUDE_FROM_CACHE.some(path => url.pathname.includes(path))) {
-        return event.respondWith(fetch(request));
+        event.respondWith(fetch(request));
+        return;
     }
 
     // Estrategia: Network First para API, Cache First para estáticos

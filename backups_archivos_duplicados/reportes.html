@@ -1,0 +1,787 @@
+<!-- Módulo Reportes - Trazabilidad FIFO FASE 3 -->
+<!-- Página principal de reportes con vistas avanzadas de trazabilidad -->
+
+{% extends "base.html" %}
+
+{% block title %}Reportes - Trazabilidad FIFO{% endblock %}
+
+{% block content %}
+{% include "partials/navbar.html" %}
+
+<!-- Botón HOME - Diseño integrado v2 -->
+<div class="container-fluid py-4" style="background-color: #f5f7fa; min-height: calc(100vh - 80px);">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-0">📊 Reportes - Trazabilidad FIFO</h1>
+                    <p class="text-muted mt-2">Análisis detallado de movimientos de inventario con trazabilidad completa</p>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <button type="button" class="btn btn-outline-danger" id="btnHome-FIJO" title="Ir a inicio" style="display: inline-block !important; visibility: visible !important; opacity: 1 !important; z-index: 100;">
+                        <i class="fas fa-home"></i> HOME
+                    </button>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary" id="btnExportar" title="Exportar a Excel" onclick="exportarExcel()">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" id="btnImprimir" title="Imprimir reporte" onclick="imprimirReporte()">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                        <button type="button" class="btn btn-outline-info" id="btnRefrescar" title="Actualizar datos" onclick="cargarTodoNuevosEndpoints()">
+                            <i class="fas fa-sync-alt"></i> Refrescar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Filtros -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="fas fa-filter"></i> Filtros
+                <small class="float-end text-muted">
+                    <a href="#" id="toggleFiltros" class="text-decoration-none">
+                        <i class="fas fa-chevron-up"></i> Contraer
+                    </a>
+                </small>
+            </h5>
+        </div>
+        <div class="card-body" id="panelFiltros">
+            <div class="row g-3">
+                <!-- Rango de Fechas -->
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-calendar-alt"></i> Desde</label>
+                    <input type="date" class="form-control filtro-input" id="filtroFechaDesde">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-calendar-alt"></i> Hasta</label>
+                    <input type="date" class="form-control filtro-input" id="filtroFechaHasta">
+                </div>
+
+                <!-- Producto -->
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-box"></i> Producto</label>
+                    <select class="form-select filtro-input" id="filtroProducto">
+                        <option value="">Todos los productos</option>
+                    </select>
+                </div>
+
+                <!-- Lote -->
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-tag"></i> Lote</label>
+                    <input type="text" class="form-control filtro-input" id="filtroLote" placeholder="Ej: LOT-2025-001">
+                </div>
+
+                <!-- Usuario -->
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-user"></i> Usuario</label>
+                    <select class="form-select filtro-input" id="filtroUsuario">
+                        <option value="">Todos los usuarios</option>
+                    </select>
+                </div>
+
+                <!-- Estado -->
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-circle-notch"></i> Estado</label>
+                    <select class="form-select filtro-input" id="filtroEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="disponible">Disponible</option>
+                        <option value="parcial">Parcialmente distribuido</option>
+                        <option value="agotado">Agotado</option>
+                    </select>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" id="btnAplicarFiltros" onclick="cargarTodoNuevosEndpoints()">
+                        <i class="fas fa-check"></i> Aplicar filtros
+                    </button>
+                </div>
+
+                <div class="col-12">
+                    <button type="button" class="btn btn-sm btn-link text-secondary" id="btnLimpiarFiltros">
+                        <i class="fas fa-times"></i> Limpiar filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Indicadores KPI -->
+    <div class="row mb-4" id="indicadoresKPI">
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Total de lotes</p>
+                            <h3 class="mb-0" id="kpiTotalLotes">-</h3>
+                        </div>
+                        <i class="fas fa-boxes text-primary" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                    <small class="text-muted">Lotes registrados en período</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Cantidad total</p>
+                            <h3 class="mb-0" id="kpiCantidadTotal">-</h3>
+                        </div>
+                        <i class="fas fa-cubes text-success" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                    <small class="text-muted">Unidades en período</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Distribuido</p>
+                            <h3 class="mb-0" id="kpiDistribuido">-</h3>
+                        </div>
+                        <i class="fas fa-arrow-right text-warning" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                    <small class="text-muted">Unidades salidas</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Disponible</p>
+                            <h3 class="mb-0" id="kpiDisponible">-</h3>
+                        </div>
+                        <i class="fas fa-check-circle text-info" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                    <small class="text-muted">Stock sin distribuir</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs de vistas -->
+    <ul class="nav nav-tabs mb-3 flex-wrap" role="tablist" id="tabsReportes">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tabDatos-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabDatos" type="button" role="tab">
+                <i class="fas fa-table"></i> Datos detallados
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabGraficos-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabGraficos" type="button" role="tab">
+                <i class="fas fa-chart-bar"></i> Gráficos
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabTimeline-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabTimeline" type="button" role="tab">
+                <i class="fas fa-timeline"></i> Timeline
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabAuditoria-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabAuditoria" type="button" role="tab">
+                <i class="fas fa-shield-alt"></i> Auditoría
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabBalance-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabBalance" type="button" role="tab">
+                <i class="fas fa-chart-pie"></i> Balance Financiero
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabRequisiciones-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabRequisiciones" type="button" role="tab">
+                <i class="fas fa-list"></i> Requisiciones Entregadas
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tabKPIs-tab" data-bs-toggle="tab" 
+                    data-bs-target="#tabKPIs" type="button" role="tab">
+                <i class="fas fa-tachometer-alt"></i> KPIs
+            </button>
+        </li>
+    </ul>
+
+    <!-- Contenido de Tabs -->
+    <div class="tab-content">
+        <!-- TAB 1: Datos Detallados -->
+        <div class="tab-pane fade show active" id="tabDatos" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Tabla de Lotes FIFO</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Spinner de carga -->
+                    <div id="spinnerDatos" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="text-muted mt-2">Cargando datos...</p>
+                    </div>
+
+                    <!-- Tabla de lotes -->
+                    <div id="contenedorTablaDatos" style="display: none;">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-sm" id="tablaDatos">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 80px;">Lote #</th>
+                                        <th style="width: 120px;">Producto</th>
+                                        <th style="width: 100px;">Cantidad Total</th>
+                                        <th style="width: 100px;">Distribuida</th>
+                                        <th style="width: 100px;">Disponible</th>
+                                        <th style="width: 100px;">Fecha Entrada</th>
+                                        <th style="width: 80px;">Estado</th>
+                                        <th style="width: 100px;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bodyTablaDatos">
+                                    <!-- Datos dinámicos -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Paginación -->
+                        <nav aria-label="Paginación" id="paginacionDatos">
+                            <ul class="pagination justify-content-center">
+                                <!-- Dinámico -->
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <!-- Mensaje sin datos -->
+                    <div id="sinDatos" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                        <p class="text-muted mt-3">No hay datos que coincidan con los filtros aplicados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Gráficos -->
+        <div class="tab-pane fade" id="tabGraficos" role="tabpanel">
+            <div class="row">
+                <!-- Gráfico 1: Distribución por Lote -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Distribución por Lote</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="graficoDistribucion" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico 2: Cantidad por Producto -->
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Cantidad por Producto</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="graficoProductos" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico 3: Entradas vs Salidas -->
+                <div class="col-lg-12 mt-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Entradas vs Salidas por Día</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="graficoFlujo" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Timeline -->
+        <div class="tab-pane fade" id="tabTimeline" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Línea de Tiempo - Movimientos de Inventario</h5>
+                </div>
+                <div class="card-body">
+                    <div id="contenedorTimeline">
+                        <!-- Timeline dinámico -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Auditoría -->
+        <div class="tab-pane fade" id="tabAuditoria" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Registro de Auditoría</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm" id="tablaAuditoria">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha/Hora</th>
+                                    <th>Acción</th>
+                                    <th>Lote</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Usuario</th>
+                                    <th>Requisición/OC</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyTablaAuditoria">
+                                <!-- Datos dinámicos -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: Balance Financiero -->
+        <div class="tab-pane fade" id="tabBalance" role="tabpanel">
+            <div class="row">
+                <!-- Card: Total Facturas (Entradas) -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-left-primary">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-2">Total Facturas (Entradas)</h6>
+                                    <h3 class="text-primary mb-0" id="totalEntradas">$ 0.00</h3>
+                                    <small class="text-muted" id="countEntradas">(0 facturas)</small>
+                                </div>
+                                <div style="font-size: 2.5rem; color: #e3f2fd;">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Total Requisiciones (Salidas) -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-left-danger">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-2">Total Requisiciones (Salidas)</h6>
+                                    <h3 class="text-danger mb-0" id="totalSalidas">$ 0.00</h3>
+                                    <small class="text-muted" id="countSalidas">(0 requisiciones)</small>
+                                </div>
+                                <div style="font-size: 2.5rem; color: #ffebee;">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: IVA -->
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm border-left-warning">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-2">IVA (16%)</h6>
+                                    <h3 class="text-warning mb-0" id="ivaTotal">$ 0.00</h3>
+                                    <small class="text-muted">Sobre facturas</small>
+                                </div>
+                                <div style="font-size: 2.5rem; color: #fff8e1;">
+                                    <i class="fas fa-percent"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Total con IVA -->
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm border-left-info">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-2">Total Facturas + IVA</h6>
+                                    <h3 class="text-info mb-0" id="totalConIva">$ 0.00</h3>
+                                    <small class="text-muted">Valor total</small>
+                                </div>
+                                <div style="font-size: 2.5rem; color: #e1f5fe;">
+                                    <i class="fas fa-money-bill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Balance -->
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-sm border-left-success">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1">
+                                    <h6 class="text-muted mb-2">Balance Neto</h6>
+                                    <h3 class="text-success mb-0" id="balanceNeto">$ 0.00</h3>
+                                    <small class="text-muted" id="porcentajeBalance">0%</small>
+                                </div>
+                                <div style="font-size: 2.5rem; color: #f1f8e9;">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de detalle Balance -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Detalle de Balance por Producto</h5>
+                        <small class="text-muted" id="resumenProductosBalance">Cargando...</small>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="spinnerBalance" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="contenedorTablaBalance">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th style="text-align: right;">Facturas Entradas</th>
+                                    <th style="text-align: right;">Requisiciones Salidas</th>
+                                    <th style="text-align: right;">Balance Producto</th>
+                                    <th style="text-align: center;">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyTablaBalance">
+                                <!-- Datos dinámicos -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Controles de paginación se agregan aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: Requisiciones Desglosadas -->
+        <div class="tab-pane fade" id="tabRequisiciones" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Requisiciones Entregadas - Desglose Detallado</h5>
+                </div>
+                <div class="card-body">
+                    <div id="spinnerRequisiciones" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive" id="contenedorTablaRequisiciones">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 100px;">Requisición #</th>
+                                    <th style="width: 100px;">Fecha Entrega</th>
+                                    <th style="width: 120px;">Solicitante</th>
+                                    <th style="width: 120px;">Destino</th>
+                                    <th style="width: 200px;">Items Entregados</th>
+                                    <th style="width: 100px; text-align: right;">Valor Total</th>
+                                    <th style="width: 80px; text-align: center;">Lotes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyTablaRequisiciones">
+                                <!-- Datos dinámicos -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Resumen de Requisiciones -->
+                    <div class="row mt-4 pt-3 border-top">
+                        <div class="col-md-3">
+                            <p class="text-muted mb-1">Total Requisiciones:</p>
+                            <h5 id="totalRequisiciones" class="mb-0">0</h5>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="text-muted mb-1">Cantidad Total Entregada:</p>
+                            <h5 id="cantidadTotalEntregada" class="mb-0">0 unidades</h5>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="text-muted mb-1">Valor Total Entregado:</p>
+                            <h5 id="valorTotalEntregado" class="text-success mb-0">$ 0.00</h5>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="text-muted mb-1">Promedio por Requisición:</p>
+                            <h5 id="promedioRequisicion" class="mb-0">$ 0.00</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: KPIs Avanzados -->
+        <div class="tab-pane fade" id="tabKPIs" role="tabpanel">
+            <div class="row">
+                <!-- KPI 1: Precisión de Inventario -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1">Precisión de Inventario</p>
+                                    <h3 class="mb-0" id="kpiPrecision">0%</h3>
+                                </div>
+                                <div style="font-size: 2rem; color: #e8f5e9;">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">Productos coinciden con registros</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Tasa de Cumplimiento -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1">Cumplimiento Compras</p>
+                                    <h3 class="mb-0" id="kpiCumplimiento">0%</h3>
+                                </div>
+                                <div style="font-size: 2rem; color: #e3f2fd;">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">Órdenes entregadas a tiempo</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Stock Crítico -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1">Stock Crítico</p>
+                                    <h3 class="mb-0" id="kpiStockCritico">0</h3>
+                                </div>
+                                <div style="font-size: 2rem; color: #ffebee;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">Productos bajo mínimo</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Rotación Promedio -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1">Rotación Promedio</p>
+                                    <h3 class="mb-0" id="kpiRotacion">0.0</h3>
+                                </div>
+                                <div style="font-size: 2rem; color: #fff3e0;">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                            <small class="text-muted">Vueltas de inventario/año</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de KPIs Detallados por Producto -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Métricas Detalladas por Producto</h5>
+                </div>
+                <div class="card-body">
+                    <div id="spinnerKPIs" class="text-center py-5" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="contenedorTablaKPIs">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th style="text-align: right;">Stock Actual</th>
+                                    <th style="text-align: right;">Stock Mínimo</th>
+                                    <th style="text-align: right;">Rotación</th>
+                                    <th style="text-align: right;">Costo Promedio</th>
+                                    <th style="text-align: right;">Valor Stock</th>
+                                    <th style="text-align: center;">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bodyTablaKPIs">
+                                <!-- Datos dinámicos -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+<style>
+    /* Estilos para la página de reportes */
+    
+    #panelFiltros {
+        transition: max-height 0.3s ease-out;
+    }
+    
+    #panelFiltros.contraído {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 !important;
+    }
+    
+    .nav-tabs .nav-link {
+        color: #6c757d;
+        border-bottom: 2px solid transparent;
+    }
+    
+    .nav-tabs .nav-link:hover {
+        border-bottom-color: #0d6efd;
+        color: #0d6efd;
+    }
+    
+    .nav-tabs .nav-link.active {
+        color: #0d6efd;
+        border-bottom-color: #0d6efd;
+        background: transparent;
+    }
+
+    .card {
+        border: none;
+        border-top: 3px solid #f0f0f0;
+    }
+
+    .card-header {
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .badge-fifo {
+        font-size: 0.85rem;
+    }
+
+    /* Estilos para impresión */
+    @media print {
+        .btn-group, #toggleFiltros, #paginacionDatos {
+            display: none !important;
+        }
+
+        .card {
+            page-break-inside: avoid;
+            border: 1px solid #dee2e6;
+        }
+
+        body {
+            background: white;
+        }
+    }
+
+    /* Estilos para impresión */
+    @media print {
+        body {
+            margin: 0;
+            padding: 10px;
+            font-size: 11px;
+        }
+        
+        /* Ocultar elementos innecesarios en impresión */
+        .btn, button, .btn-group, .navbar, .sidebar,
+        #panelFiltros, #toggleFiltros, [onclick] {
+            display: none !important;
+        }
+        
+        /* Estilos de tabla para impresión */
+        .table {
+            font-size: 10px;
+            border-collapse: collapse;
+        }
+        
+        .table td, .table th {
+            padding: 4px;
+            border: 1px solid #ddd;
+        }
+        
+        /* Evitar saltos de página dentro de elementos */
+        .card, .chart-container, table, tr {
+            page-break-inside: avoid;
+        }
+        
+        /* Agregar saltos entre secciones grandes */
+        .card + .card {
+            margin-top: 20px;
+            page-break-before: auto;
+        }
+        
+        /* Colores en escala de grises para impresión */
+        .badge-success { background-color: #000; color: white; }
+        .badge-warning { background-color: #666; color: white; }
+        .badge-danger { background-color: #999; color: white; }
+        
+        /* Mejorar visibilidad de textos */
+        .text-muted {
+            color: #333 !important;
+        }
+    }
+</style>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+<script src="/static/js/reportes_nuevo.js?_v=2.0"></script>
+
+<!-- Evento del botón HOME -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Agregar event listener al botón HOME
+    const btnHome = document.getElementById('btnHome-FIJO');
+    if (btnHome) {
+        btnHome.addEventListener('click', function() {
+            window.location.href = '/dashboard';
+        });
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base_modulos.html" %}
 
-{% block title %}Requisiciones - Almacén PINFRA{% endblock %}
+{% block title %}Requisiciones - PINFRA{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/requisiciones.css') }}?v=4.0">
@@ -10,9 +10,9 @@
 <div class="content-header">
     <div class="d-flex justify-content-between align-items-center">
         <h1>Requisiciones</h1>
-        <button class="btn btn-primary" type="button" onclick="abrirModalNuevaRequisicion()" data-bs-toggle="modal" data-bs-target="#modalRequisicion">
-            <i class="fas fa-plus me-2"></i>Solicitud de Requisición
-        </button>
+        <a href="#" class="btn btn-primary" id="btnNuevaRequisicion" onclick="irANuevaRequisicion(event)">
+            <i class="fas fa-plus me-2"></i>Nueva Requisición
+        </a>
     </div>
 </div>
 
@@ -227,5 +227,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/requisiciones.js') }}?v=7.1"></script>
+<script src="{{ url_for('static', filename='js/requisiciones.js') }}?v=7.3"></script>
 {% endblock %}

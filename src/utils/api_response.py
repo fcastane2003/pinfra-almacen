@@ -38,7 +38,7 @@ class APIResponse:
         if meta:
             response['meta'] = meta
             
-        logger.info(f"✅ SUCCESS: {message} (status={status})")
+        logger.info(f"[OK] SUCCESS: {message} (status={status})")
         return jsonify(response), status
     
     @staticmethod
@@ -67,7 +67,7 @@ class APIResponse:
         if details:
             response['details'] = details
             
-        logger.error(f"❌ ERROR: {message} (status={status}, code={error_code})")
+        logger.error(f"[ERROR] ERROR: {message} (status={status}, code={error_code})")
         return jsonify(response), status
     
     @staticmethod
@@ -81,7 +81,7 @@ class APIResponse:
     @staticmethod
     def no_content() -> Tuple[dict, int]:
         """Respuesta para operaciones sin contenido (204)"""
-        logger.info("✅ NO CONTENT")
+        logger.info("[OK] NO CONTENT")
         return jsonify({}), 204
     
     @staticmethod

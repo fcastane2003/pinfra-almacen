@@ -52,7 +52,7 @@ def importar_usuarios(csv_path):
                 count += 1
         
         db.session.commit()
-        print(f"✓ {count} usuarios importados")
+        print(f"[OK] {count} usuarios importados")
 
 
 def importar_productos(csv_path):
@@ -90,7 +90,7 @@ def importar_productos(csv_path):
                 count += 1
         
         db.session.commit()
-        print(f"✓ {count} productos importados")
+        print(f"[OK] {count} productos importados")
 
 
 def importar_proveedores(csv_path):
@@ -113,7 +113,7 @@ def importar_proveedores(csv_path):
                 count += 1
         
         db.session.commit()
-        print(f"✓ {count} proveedores importados")
+        print(f"[OK] {count} proveedores importados")
 
 
 def main():

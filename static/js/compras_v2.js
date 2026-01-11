@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 async function cargarEstadisticas() {
     try {
-        const response = await fetch('/api/compras/v2/reportes/resumen', {
+        const response = await fetch('/api/compras/reportes/resumen', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -74,7 +74,7 @@ async function cargarEstadisticas() {
 
 async function cargarOrdenes(pagina = 1) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes?page=${pagina}&per_page=${porPaginaOrdenes}`, {
+        const response = await fetch(`/api/compras/ordenes?page=${pagina}&per_page=${porPaginaOrdenes}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -136,7 +136,7 @@ async function cargarOrdenes(pagina = 1) {
 
 async function verDetalleOrden(id) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${id}`, {
+        const response = await fetch(`/api/compras/ordenes/${id}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -221,7 +221,7 @@ async function guardarNuevaOrden(e) {
             return;
         }
         
-        const response = await fetch('/api/compras/v2/ordenes', {
+        const response = await fetch('/api/compras/ordenes', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -257,7 +257,7 @@ async function guardarNuevaOrden(e) {
 
 async function abrirEditarOrden(id) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${id}`, {
+        const response = await fetch(`/api/compras/ordenes/${id}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -323,7 +323,7 @@ async function guardarEditarOrden(e) {
         
         console.log('Enviando datos de actualización:', data);
         
-        const response = await fetch(`/api/compras/v2/ordenes/${editOrdenId.value}`, {
+        const response = await fetch(`/api/compras/ordenes/${editOrdenId.value}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -368,7 +368,7 @@ let ordenActualDetalles = null;
 async function abrirDetallesOrden(ordenId) {
     try {
         // Cargar orden
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenId}`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenId}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -394,7 +394,7 @@ async function abrirDetallesOrden(ordenId) {
 
 async function cargarDetallesOrden(ordenId) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenId}/detalles`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenId}/detalles`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -661,7 +661,7 @@ async function abrirFormEditarDetalle(detalleId) {
         
         // Cargar detalles de la orden actual para obtener el detalle específico
         const ordenId = ordenActualDetalles.id;
-        const detallesResponse = await fetch(`/api/compras/v2/ordenes/${ordenId}`, {
+        const detallesResponse = await fetch(`/api/compras/ordenes/${ordenId}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -776,7 +776,7 @@ async function guardarDetalle(e) {
             costo_unitario: costoRedondeado
         };
         
-        let url = `/api/compras/v2/ordenes/${ordenId}/detalles`;
+        let url = `/api/compras/ordenes/${ordenId}/detalles`;
         let method = 'POST';
         
         if (detalleId) {
@@ -822,7 +822,7 @@ async function eliminarDetalle(ordenId, detalleId) {
     if (!confirm('¿Eliminar este producto?')) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenId}/detalles/${detalleId}`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenId}/detalles/${detalleId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
@@ -844,7 +844,7 @@ async function eliminarDetalle(ordenId, detalleId) {
 
 async function cargarFacturas(pagina = 1) {
     try {
-        const response = await fetch(`/api/compras/v2/facturas?page=${pagina}&per_page=${porPaginaFacturas}`, {
+        const response = await fetch(`/api/compras/facturas?page=${pagina}&per_page=${porPaginaFacturas}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -892,7 +892,7 @@ async function cargarFacturas(pagina = 1) {
                                 <button class="btn btn-sm btn-warning table-action-btn" onclick="abrirEditarFactura(${factura.id})">
                                     <i class="fas fa-edit"></i> Editar
                                 </button>
-                                <button class="btn btn-sm btn-success table-action-btn" onclick="completarFactura(${factura.id})">
+                                <button class="btn btn-sm btn-success table-action-btn" onclick="completarFactura(${factura.id}, this)">
                                     <i class="fas fa-check"></i> Completar
                                 </button>
                                 <button class="btn btn-sm btn-danger table-action-btn" onclick="anularFactura(${factura.id})">
@@ -914,7 +914,7 @@ async function cargarFacturas(pagina = 1) {
 
 async function prepararFacturaDesdeOrden(id) {
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${id}`, {
+        const response = await fetch(`/api/compras/ordenes/${id}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -947,7 +947,7 @@ async function prepararFacturaDesdeOrden(id) {
 // Cargar número de factura sugerido
 async function sugerirNumeroFactura() {
     try {
-        const response = await fetch('/api/compras/v2/facturas/sugerir-numero', {
+        const response = await fetch('/api/compras/facturas/sugerir-numero', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1132,7 +1132,7 @@ async function guardarNuevaFactura(e) {
             return;
         }
         
-        const response = await fetch('/api/compras/v2/facturas', {
+        const response = await fetch('/api/compras/facturas', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -1188,23 +1188,30 @@ async function guardarNuevaFactura(e) {
     }
 }
 
-async function completarFactura(id) {
-    if (!confirm('¿Completar factura y procesar inventario?\n\nEsto actualizará automáticamente el stock de todos los productos')) return;
+async function completarFactura(id, btnElement) {
+    if (!confirm('¿Completar factura y procesar inventario?\n\nEsto actualizará automáticamente el stock de todos los productos RECIBIDOS O PARCIALES.\n\nLos items marcados como PENDIENTES NO se agregarán al inventario.')) return;
     
     try {
-        // Mostrar spinner de carga
-        const btnCompletar = event.target;
-        const originalHtml = btnCompletar.innerHTML;
-        btnCompletar.disabled = true;
-        btnCompletar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Procesando...';
+        // Usar el elemento del botón pasado, o intentar obtenerlo del evento
+        const btnCompletar = btnElement || (event && event.target) || document.querySelector('[onclick*="completarFactura"]');
+        const originalHtml = btnCompletar?.innerHTML || '';
         
-        const response = await fetch(`/api/compras/v2/facturas/${id}/completar`, {
+        if (btnCompletar) {
+            btnCompletar.disabled = true;
+            btnCompletar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Procesando...';
+        }
+        
+        const response = await fetch(`/api/compras/facturas/${id}/completar`, {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
         if (!response.ok) {
             const error = await response.json();
+            // Mostrar errores específicos de validación
+            if (error.items_sin_marcar) {
+                throw new Error(`${error.error}\n\nItems sin marcar:\n${error.items_sin_marcar.map(i => `- ${i.producto}`).join('\n')}`);
+            }
             throw new Error(error.error || 'Error al completar');
         }
         
@@ -1218,36 +1225,74 @@ async function completarFactura(id) {
         mostrarAlerta(error.message, 'danger');
     } finally {
         // Restaurar botón
-        if (event.target) {
-            event.target.disabled = false;
-            event.target.innerHTML = originalHtml;
+        const btnCompletar = btnElement || (event && event.target);
+        if (btnCompletar) {
+            btnCompletar.disabled = false;
+            btnCompletar.innerHTML = originalHtml;
         }
     }
 }
 
 function mostrarModalCompletacionFactura(datos) {
-    // Crear HTML con detalles de productos actualizados
-    let detallesHTML = '<div class="table-responsive"><table class="table table-sm table-striped">';
-    detallesHTML += '<thead class="table-success"><tr><th>Producto</th><th>Cantidad</th><th>Nuevo Stock</th><th>Costo Promedio Anterior</th><th>Costo Promedio Nuevo</th></tr></thead><tbody>';
+    // Separar detalles procesados (actualizados en inventario) de pendientes
+    const detallesActualizados = datos.detalles_procesados.filter(d => d.inventario_actualizado);
+    const detallesPendientes = datos.detalles_procesados.filter(d => !d.inventario_actualizado);
     
-    datos.detalles_procesados.forEach(detalle => {
-        const costoAnterior = parseFloat(detalle.costo_promedio_anterior).toFixed(2);
-        const costoNuevo = parseFloat(detalle.costo_promedio_nuevo).toFixed(2);
-        const variacion = (costoNuevo - costoAnterior).toFixed(2);
-        const variacionClass = variacion > 0 ? 'text-danger' : variacion < 0 ? 'text-success' : '';
+    // Crear HTML con detalles de productos ACTUALIZADOS
+    let detallesHTML = '';
+    if (detallesActualizados.length > 0) {
+        detallesHTML = '<div class="table-responsive"><table class="table table-sm table-striped">';
+        detallesHTML += '<thead class="table-success"><tr><th>Producto</th><th class="text-center">Estado</th><th class="text-center">Cantidad</th><th>Nuevo Stock</th><th>Costo Promedio Anterior</th><th>Costo Promedio Nuevo</th></tr></thead><tbody>';
         
-        detallesHTML += `
-            <tr>
-                <td><strong>${detalle.producto_nombre}</strong></td>
-                <td class="text-center"><badge class="bg-primary">${parseFloat(detalle.cantidad_ingresada).toFixed(2)}</badge></td>
-                <td class="text-center"><strong>${parseFloat(detalle.nuevo_stock).toFixed(2)}</strong></td>
-                <td>$${costoAnterior}</td>
-                <td><strong class="${variacionClass}">$${costoNuevo}</strong></td>
-            </tr>
-        `;
-    });
+        detallesActualizados.forEach(detalle => {
+            const costoAnterior = parseFloat(detalle.costo_promedio_anterior).toFixed(2);
+            const costoNuevo = parseFloat(detalle.costo_promedio_nuevo).toFixed(2);
+            const variacion = (costoNuevo - costoAnterior).toFixed(2);
+            const variacionClass = variacion > 0 ? 'text-danger' : variacion < 0 ? 'text-success' : '';
+            const estadoBadge = detalle.estado === 'Recibido' ? '<span class="badge bg-success">✓ Recibido</span>' : '<span class="badge bg-warning">⚠ Parcial</span>';
+            
+            detallesHTML += `
+                <tr>
+                    <td><strong>${detalle.producto_nombre}</strong></td>
+                    <td class="text-center">${estadoBadge}</td>
+                    <td class="text-center"><badge class="bg-primary">${parseFloat(detalle.cantidad_ingresada).toFixed(2)}</badge></td>
+                    <td class="text-center"><strong>${parseFloat(detalle.nuevo_stock).toFixed(2)}</strong></td>
+                    <td>$${costoAnterior}</td>
+                    <td><strong class="${variacionClass}">$${costoNuevo}</strong></td>
+                </tr>
+            `;
+        });
+        
+        detallesHTML += '</tbody></table></div>';
+    }
     
-    detallesHTML += '</tbody></table></div>';
+    // Crear HTML para detalles PENDIENTES (no procesados)
+    let detallesPendientesHTML = '';
+    if (detallesPendientes.length > 0) {
+        detallesPendientesHTML = `
+        <div class="alert alert-warning mt-3">
+            <strong><i class="fas fa-exclamation-circle me-2"></i>Productos Pendientes (${detallesPendientes.length})</strong>
+            <p class="mt-2 mb-0">Los siguientes productos NO han sido agregados al inventario:</p>
+            <div class="table-responsive mt-2">
+                <table class="table table-sm table-sm mb-0">
+                    <thead class="table-warning">
+                        <tr><th>Producto</th><th class="text-center">Estado</th><th class="text-center">Cantidad Solicitada</th><th>Razón</th></tr>
+                    </thead>
+                    <tbody>
+                        ${detallesPendientes.map(d => `
+                            <tr>
+                                <td><strong>${d.producto_nombre}</strong></td>
+                                <td class="text-center"><span class="badge bg-danger">✗ ${d.estado}</span></td>
+                                <td class="text-center">${parseFloat(d.cantidad_solicitada).toFixed(2)}</td>
+                                <td>${d.razon}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        `;
+    }
     
     // Crear modal
     const modalHTML = `
@@ -1256,7 +1301,7 @@ function mostrarModalCompletacionFactura(datos) {
                 <div class="modal-content border-success">
                     <div class="modal-header bg-success text-white">
                         <h5 class="modal-title">
-                            <i class="bi bi-check-circle-fill me-2"></i>Factura Completada Exitosamente
+                            <i class="fas fa-check-circle me-2"></i>Factura Completada Exitosamente
                         </h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
@@ -1265,16 +1310,20 @@ function mostrarModalCompletacionFactura(datos) {
                             <strong>Factura #${datos.numero_factura}</strong> ha sido completada y el inventario ha sido actualizado automáticamente.
                         </div>
                         
+                        ${detallesActualizados.length > 0 ? `
                         <h6 class="mb-3">
-                            <i class="bi bi-box2-heart me-2"></i>Productos Ingresados (${datos.cantidad_productos})
+                            <i class="fas fa-box me-2"></i>Productos Ingresados al Inventario (${datos.cantidad_productos})
                         </h6>
                         ${detallesHTML}
+                        ` : ''}
+                        
+                        ${detallesPendientesHTML}
                         
                         <div class="alert alert-info mt-3">
                             <small>
                                 <strong>Cambios realizados:</strong>
                                 <ul class="mb-0 mt-2">
-                                    <li>✓ Stock disponible actualizado en tiempo real</li>
+                                    <li>✓ Stock disponible actualizado en tiempo real (solo productos recibidos)</li>
                                     <li>✓ Costo promedio recalculado (ponderado)</li>
                                     <li>✓ Movimientos registrados para auditoría</li>
                                     <li>✓ Orden de compra marcada como completada</li>
@@ -1306,7 +1355,7 @@ async function anularFactura(id) {
     if (!confirm('¿Anular factura y revertir cambios?')) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${id}/anular`, {
+        const response = await fetch(`/api/compras/facturas/${id}/anular`, {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
@@ -1327,7 +1376,7 @@ async function anularFactura(id) {
 
 async function abrirEditarFactura(id) {
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${id}`, {
+        const response = await fetch(`/api/compras/facturas/${id}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1395,7 +1444,7 @@ async function guardarEditarFactura(e) {
         
         console.log('Enviando datos de actualización de factura:', data);
         
-        const response = await fetch(`/api/compras/v2/facturas/${editFacturaId.value}`, {
+        const response = await fetch(`/api/compras/facturas/${editFacturaId.value}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -1437,7 +1486,7 @@ async function guardarEditarFactura(e) {
 
 async function cargarProveedoresDropdown() {
     try {
-        const response = await fetch('/api/compras/v2/proveedores', {
+        const response = await fetch('/api/compras/proveedores', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1471,7 +1520,7 @@ async function cargarProveedoresDropdown() {
 
 async function cargarProveedores() {
     try {
-        const response = await fetch('/api/compras/v2/proveedores', {
+        const response = await fetch('/api/compras/proveedores', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1576,7 +1625,7 @@ async function subirEvidenciaOrden() {
     formData.append('archivo', fileInput.files[0]);
     
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenActualId}/evidencias`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenActualId}/evidencias`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -1605,7 +1654,7 @@ async function cargarEvidenciasOrden(ordenId) {
     if (!container) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenId}/evidencias`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenId}/evidencias`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1656,7 +1705,7 @@ async function eliminarEvidenciaOrden(evidenciaId) {
     if (!confirm('¿Eliminar esta evidencia?')) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/ordenes/${ordenActualId}/evidencias/${evidenciaId}`, {
+        const response = await fetch(`/api/compras/ordenes/${ordenActualId}/evidencias/${evidenciaId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
@@ -1709,7 +1758,7 @@ async function subirEvidenciaFactura() {
     formData.append('archivo', fileInput.files[0]);
     
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${facturaActualId}/evidencias`, {
+        const response = await fetch(`/api/compras/facturas/${facturaActualId}/evidencias`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -1738,7 +1787,7 @@ async function cargarEvidenciasFactura(facturaId) {
     if (!container) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${facturaId}/evidencias`, {
+        const response = await fetch(`/api/compras/facturas/${facturaId}/evidencias`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1789,7 +1838,7 @@ async function eliminarEvidenciaFactura(evidenciaId) {
     if (!confirm('¿Eliminar esta evidencia?')) return;
     
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${facturaActualId}/evidencias/${evidenciaId}`, {
+        const response = await fetch(`/api/compras/facturas/${facturaActualId}/evidencias/${evidenciaId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
@@ -1879,7 +1928,7 @@ function verImagenGrande(url, nombre) {
 
 async function verDetalleFactura(id) {
     try {
-        const response = await fetch(`/api/compras/v2/facturas/${id}`, {
+        const response = await fetch(`/api/compras/facturas/${id}`, {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
         
@@ -1983,10 +2032,233 @@ async function verDetalleFactura(id) {
         document.getElementById('detalleFacturaContent').innerHTML = content;
         cargarEvidenciasFactura(id);
         
+        // Mostrar modal
         new bootstrap.Modal(document.getElementById('modalDetalleFactura')).show();
+        
+        // Si está en Borrador, agregar sección de recepción después de mostrar modal
+        if (factura.estado === 'Borrador') {
+            setTimeout(() => {
+                agregarSeccionRecepcion(id, factura.detalles);
+            }, 100);
+        }
         
     } catch (error) {
         console.error('Error:', error);
         mostrarAlerta('Error al cargar factura', 'danger');
     }
 }
+
+// ============================================================================
+// FUNCIONES PARA RECEPCIÓN DE PRODUCTOS EN FACTURAS
+// ============================================================================
+
+/**
+ * Agregar sección de recepción al modal de factura
+ */
+function agregarSeccionRecepcion(facturaId, detalles) {
+    try {
+        const detalleFacturaContent = document.getElementById('detalleFacturaContent');
+        if (!detalleFacturaContent) return;
+        
+        // Crear la sección de recepción como elemento
+        const seccionRecepcion = document.createElement('div');
+        seccionRecepcion.innerHTML = `
+            <hr>
+            <div class="card border-0 bg-warning bg-opacity-10">
+                <div class="card-body">
+                    <h6 class="mb-3"><i class="fas fa-check-circle me-2 text-warning"></i>Recepción de Productos</h6>
+                    <p class="text-muted small mb-3">Marca cada producto como Recibido, Parcial o Pendiente antes de completar la factura.</p>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-warning">
+                                <tr>
+                                    <th>Producto</th>
+                                    <th class="text-center">Cantidad Esperada</th>
+                                    <th class="text-center">Estado</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaMarcacionRecepcion">
+                                <tr><td colspan="4" class="text-center text-muted">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3 d-flex gap-2">
+                        <button class="btn btn-warning btn-sm" onclick="validarRecepcionFactura(${facturaId})">
+                            <i class="fas fa-check-double me-1"></i>Validar Recepción
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="completarFactura(${facturaId}, this)">
+                            <i class="fas fa-check me-1"></i>Completar Factura
+                        </button>
+                    </div>
+                    <div id="avisoRecepcion" style="display:none;" class="alert alert-danger mt-3 mb-0" role="alert"></div>
+                </div>
+            </div>
+        `;
+        
+        // Buscar la sección de evidencias e insertar antes
+        const seccionEvidencias = detalleFacturaContent.querySelector('.card.border-0.bg-light');
+        if (seccionEvidencias) {
+            seccionEvidencias.parentNode.insertBefore(seccionRecepcion, seccionEvidencias);
+        } else {
+            detalleFacturaContent.appendChild(seccionRecepcion);
+        }
+        
+        // Cargar tabla
+        cargarTablaRecepcionProductos(facturaId, detalles);
+        
+    } catch (error) {
+        console.error('Error agregando sección de recepción:', error);
+    }
+}
+
+/**
+ * Carga la tabla de marcación de recepción de productos
+ */
+async function cargarTablaRecepcionProductos(facturaId, detalles) {
+    try {
+        const tbody = document.getElementById('tablaMarcacionRecepcion');
+        if (!tbody) return;
+        
+        let html = '';
+        
+        for (const detalle of detalles) {
+            const estadoActual = detalle.estado || 'Sin marcar';
+            const badgeClass = estadoActual === 'Recibido' ? 'bg-success' : 
+                              estadoActual === 'Parcial' ? 'bg-warning' : 
+                              estadoActual === 'Pendiente' ? 'bg-danger' : 'bg-secondary';
+            
+            html += `
+                <tr>
+                    <td>
+                        <strong>${detalle.producto || 'Producto sin nombre'}</strong>
+                        <br><small class="text-muted">ID: ${detalle.producto_id}</small>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge bg-primary">${parseFloat(detalle.cantidad || 0).toFixed(2)}</span>
+                    </td>
+                    <td class="text-center">
+                        <select class="form-select form-select-sm estado-recepcion" 
+                                data-detalle-id="${detalle.id}" 
+                                onchange="cambiarEstadoRecepcion(this, ${facturaId}, ${detalle.id})">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Recibido" ${estadoActual === 'Recibido' ? 'selected' : ''}>✓ Recibido</option>
+                            <option value="Parcial" ${estadoActual === 'Parcial' ? 'selected' : ''}>⚠ Parcial</option>
+                            <option value="Pendiente" ${estadoActual === 'Pendiente' ? 'selected' : ''}>✗ Pendiente</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" class="form-control form-control-sm obs-recepcion" 
+                               data-detalle-id="${detalle.id}"
+                               placeholder="Agregar observación..." 
+                               value="${detalle.observaciones || ''}"
+                               maxlength="200">
+                    </td>
+                </tr>
+            `;
+        }
+        
+        tbody.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Error cargando tabla de recepción:', error);
+    }
+}
+
+/**
+ * Cambiar estado de recepción de un item
+ */
+async function cambiarEstadoRecepcion(selectElement, facturaId, detalleId) {
+    try {
+        const nuevoEstado = selectElement.value;
+        
+        if (!nuevoEstado) {
+            selectElement.classList.remove('is-valid', 'is-invalid');
+            return;
+        }
+        
+        // Obtener observación del mismo row
+        const obsInput = selectElement.closest('tr').querySelector('.obs-recepcion');
+        const observacion = obsInput ? obsInput.value : '';
+        
+        // Enviar actualización al servidor
+        const response = await fetch(`/api/compras/facturas/${facturaId}/detalles/${detalleId}/marcar-recepcion`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            },
+            body: JSON.stringify({
+                estado: nuevoEstado,
+                observaciones: observacion
+            })
+        });
+        
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || 'Error al actualizar estado');
+        }
+        
+        // Marcar como actualizado
+        selectElement.classList.add('is-valid');
+        selectElement.classList.remove('is-invalid');
+        
+        console.log(`✓ Item ${detalleId} marcado como ${nuevoEstado}`);
+        
+    } catch (error) {
+        console.error('Error:', error);
+        selectElement.classList.add('is-invalid');
+        mostrarAlerta(error.message, 'danger');
+    }
+}
+
+/**
+ * Validar que todos los items estén marcados antes de completar
+ */
+async function validarRecepcionFactura(facturaId) {
+    try {
+        const response = await fetch(`/api/compras/facturas/${facturaId}/validar-recepcion`, {
+            headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        });
+        
+        if (!response.ok) {
+            throw new Error('Error al validar');
+        }
+        
+        const data = await response.json();
+        const avisoDiv = document.getElementById('avisoRecepcion');
+        
+        if (data.valida) {
+            // Ocultar aviso si todo está bien
+            avisoDiv.style.display = 'none';
+            
+            // Mostrar confirmación positiva
+            const tablaRecepcion = document.getElementById('tablaMarcacionRecepcion');
+            if (tablaRecepcion) {
+                tablaRecepcion.closest('.card').classList.add('border-success', 'border-2');
+            }
+            
+            mostrarAlerta(`✓ ${data.mensaje}`, 'success');
+            
+        } else {
+            // Mostrar aviso de items sin marcar
+            avisoDiv.style.display = 'block';
+            avisoDiv.innerHTML = `
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>${data.mensaje}</strong>
+                <br>
+                <small>Items sin marcar: ${data.detalles
+                    .filter(d => d.estado === 'Sin marcar')
+                    .map(d => d.producto)
+                    .join(', ')}</small>
+            `;
+            
+            mostrarAlerta('Por favor marca todos los items antes de completar', 'warning');
+        }
+        
+    } catch (error) {
+        console.error('Error:', error);
+        mostrarAlerta('Error al validar recepción', 'danger');
+    }
+}
+

@@ -2,6 +2,20 @@
  * Módulo Requisiciones - Funciones del Frontend
  */
 
+/**
+ * Navegar a la página de nueva requisición con token
+ */
+function irANuevaRequisicion(event) {
+    event.preventDefault();
+    const token = localStorage.getItem('token');
+    if (token) {
+        window.location.href = `/requisiciones/nueva?token=${token}`;
+    } else {
+        mostrarError('Sesión expirada. Por favor inicie sesión nuevamente.');
+        window.location.href = '/login';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     await cargarRequisiciones();
     await cargarEstadisticas();
@@ -32,8 +46,16 @@ async function cargarRequisiciones(pagina = 1) {
         const rolUsuario = getRolUsuario ? getRolUsuario() : 'Auxiliar';
         const rolesLimitados = ['Auxiliar de Intendencia', 'Mantenimiento', 'Auxiliar'];
         const esRolLimitado = rolesLimitados.includes(rolUsuario);
-        const puedeAprobarRechazar = !esRolLimitado;
-        const puedeEliminar = !esRolLimitado;
+        
+        // === CONTROL DE PERMISOS POR ROL ===
+        // Solo Coordinador puede aprobar/rechazar
+        const puedeAprobarRechazar = (rolUsuario === 'Coordinador' || rolUsuario === 'Administrador');
+        // Solo Almacén puede marcar como Entregada
+        const puedeEntregarProductos = (rolUsuario === 'Almacén' || rolUsuario === 'Administrador');
+        // Solo Admin puede eliminar (Supervisor NO puede)
+        const puedeEliminar = (rolUsuario === 'Administrador');
+        // Supervisor puede ver y editar, pero NO cambiar estado ni eliminar
+        const esSupervisor = (rolUsuario === 'Supervisor de Intendencia');
         // Obtener ID del usuario actual
         let usuarioActualId = null;
         try {
@@ -53,22 +75,38 @@ async function cargarRequisiciones(pagina = 1) {
             const esSuRequisicion = req.usuario_id === usuarioActualId;
             // Construir botones de acción según permisos
             let botonesAccion = '';
-            if (!esRolLimitado || esSuRequisicion) {
+            
+            // Ver detalles y Editar según permisos
+            // Roles limitados (Auxiliar de Intendencia, Mantenimiento, Auxiliar) SOLO pueden ver detalles
+            if (esRolLimitado) {
+                // Roles limitados: SOLO ver detalles, sin editar
+                botonesAccion += `
+                    <button class="btn btn-sm btn-link" type="button" title="Ver detalles" style="padding: 0; margin: 0 3px; font-size: 1.2em;" onclick="verRequisicion(${req.id})">🔍</button>
+                `;
+            } else if (esSupervisor || !esRolLimitado) {
+                // Supervisor y otros roles: ver detalles + editar
                 botonesAccion += `
                     <button class="btn btn-sm btn-link" type="button" title="Ver detalles" style="padding: 0; margin: 0 3px; font-size: 1.2em;" onclick="verRequisicion(${req.id})">🔍</button>
                     <button class="btn btn-sm btn-link" type="button" title="Editar" style="padding: 0; margin: 0 3px; font-size: 1.2em;" onclick="editarRequisicion(${req.id})">🖊</button>
                 `;
-            } else {
-                botonesAccion += `
-                    <button class="btn btn-sm btn-link" type="button" title="Ver detalles" style="padding: 0; margin: 0 3px; font-size: 1.2em;" onclick="verRequisicion(${req.id})">🔍</button>
-                `;
             }
+            
+            // Aprobar/Rechazar: SOLO Coordinador o Admin (NO Supervisor)
             if (req.estado === 'Pendiente' && puedeAprobarRechazar) {
                 botonesAccion += `
                     <button class="btn btn-sm btn-link" type="button" title="Aprobar" style="padding: 0; margin: 0 3px; font-size: 1.2em;" onclick="cambiarEstadoRequisicion(${req.id}, 'Aprobado')">✅</button>
                     <button class="btn btn-sm btn-link" type="button" title="Rechazar" style="padding: 0; margin: 0 3px; font-size: 1.2em; color: #dc3545;" onclick="cambiarEstadoRequisicion(${req.id}, 'Rechazado')">⛔</button>
                 `;
             }
+            
+            // Entregar: SOLO Almacén o Admin cuando está Aprobado
+            if (req.estado === 'Aprobado' && puedeEntregarProductos) {
+                botonesAccion += `
+                    <button class="btn btn-sm btn-link" type="button" title="Marcar como Entregada" style="padding: 0; margin: 0 3px; font-size: 1.2em; color: #28a745;" onclick="cambiarEstadoRequisicion(${req.id}, 'Entregada')">📦</button>
+                `;
+            }
+            
+            // Eliminar: SOLO Admin (NO Supervisor, NO otros roles)
             if (puedeEliminar) {
                 botonesAccion += `
                     <button class="btn btn-sm btn-link" type="button" title="Eliminar" style="padding: 0; margin: 0 3px; font-size: 1.2em; color: #dc3545;" onclick="eliminarRequisicion(${req.id})">🗑</button>
@@ -101,7 +139,7 @@ async function cargarRequisiciones(pagina = 1) {
         console.error('Error:', error);
         mostrarError('Error al cargar requisiciones');
     }
-// (Fin de renderizarPaginacion)
+}
 
 // Renderiza la barra de paginación Bootstrap
 function renderizarPaginacion(paginaActual, totalPaginas) {

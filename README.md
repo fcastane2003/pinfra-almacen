@@ -214,17 +214,36 @@ Cuando se surtea una requisición:
 
 ## 🛡️ Seguridad
 
+### Phase 2 Completado ✅
 - Contraseñas hasheadas con bcrypt (rounds=12)
+- Autenticación 2FA TOTP (Time-based One-Time Password)
 - Validación JWT en cada request
-- RBAC (Role-Based Access Control)
+- RBAC (Role-Based Access Control) con 6 roles
 - CORS habilitado
-- Auditoría de cambios
+- Auditoría de cambios con PII masking (14 field types)
 - Prevención de inyección SQL (SQLAlchemy)
+- Encriptación de datos sensibles (email, teléfono, cédula, firma digital)
+- Protección contra brute force (5 intentos = 1 hora de lockout)
+
+### Phase 3 - Advanced Rate Limiting ✅
+- **Rate Limiting Avanzado** por endpoint con ventanas deslizantes
+- **DDoS Protection** multi-capa:
+  - Detección de flood (>100 req/segundo)
+  - Detección de scanning (>20 endpoints en 10s)
+  - Detección de payload grande (>100MB)
+  - Bloqueo automático de IPs por 15-30 minutos
+- **Traffic Analysis** en tiempo real
+  - Tracking de tiempos de respuesta
+  - Detección de anomalías
+  - Error rate monitoring
+- **API Gateway** centralizado
+- **9 Endpoints de Administración** para monitoreo y control
 
 ## 📝 API Endpoints
 
 ### Autenticación
 - `POST /api/auth/login` - Iniciar sesión
+- `POST /api/auth/2fa-login-verify` - Verificar 2FA
 - `POST /api/auth/refresh` - Refrescar token
 - `POST /api/auth/logout` - Cerrar sesión
 - `GET /api/auth/me` - Obtener usuario actual
@@ -241,7 +260,16 @@ Cuando se surtea una requisición:
 - `PUT /api/requisiciones/{id}/aprobar` - Aprobar
 - `PUT /api/requisiciones/{id}/entregar` - Entregar
 
-(Más endpoints en desarrollo)
+### API Gateway (Admin) - Phase 3 ✅
+- `GET /api/gateway/health` - Health check (sin autenticación)
+- `GET /api/gateway/status` - Estado del gateway
+- `GET /api/gateway/rate-limit/endpoints` - Listar límites configurados
+- `POST /api/gateway/rate-limit/configure` - Configurar límites
+- `GET /api/gateway/ddos/blocked-ips` - Ver IPs bloqueadas
+- `POST /api/gateway/ddos/unblock-ip` - Desbloquear IP manual
+- `GET /api/gateway/traffic/stats` - Estadísticas de tráfico
+- `GET /api/gateway/traffic/anomalies` - Detectar anomalías
+- `GET /api/gateway/threat/level` - Nivel de amenaza por IP
 
 ## 🧪 Testing
 
@@ -271,15 +299,40 @@ Ver archivos en carpeta `docs/`:
 **Error: Puerto 5000 en uso**
 - Cambiar puerto en `app.py`: `app.run(port=5001)`
 
-## 🚀 Próximos Pasos (Sprint 2+)
+## 🚀 Roadmap
 
-- [ ] CRUD completo de productos
-- [ ] Workflow de requisiciones funcional
-- [ ] Reportes PDF con ReportLab
-- [ ] Dashboard con gráficos
-- [ ] Gestión de compras y facturas
-- [ ] Sistema de auditoría
-- [ ] Tests unitarios e integración
+### ✅ Phase 1 - Completado
+- Sistema base con login/logout
+- Gestión de inventario (CRUD)
+- Workflow de requisiciones
+- Reportes básicos
+
+### ✅ Phase 2 - Completado
+- Autenticación 2FA TOTP
+- Encriptación de datos sensibles
+- Auditoría con PII masking
+- Suite de tests (10/10 pasando)
+
+### ✅ Phase 3 Option 1 - Completado
+- Advanced Rate Limiting por endpoint
+- DDoS Protection multi-capa
+- Traffic Analysis y anomaly detection
+- API Gateway con middlewares
+- Admin management endpoints (9 total)
+- Test suite (14/14 pasando)
+
+### ⏳ Phase 3 Options 2-4 (Pendientes)
+- [ ] **Option 2**: Monitoring & Real-time Alerts (30-40 min)
+- [ ] **Option 3**: Compliance & Audit Reports (25-35 min)
+- [ ] **Option 4**: Encryption at Rest (30-45 min)
+
+### ⏳ Phase 4+ (Futuros)
+- [ ] Dashboard en tiempo real con WebSockets
+- [ ] Machine Learning para detección de anomalías
+- [ ] Redis backend para distribuir rate limiting
+- [ ] Integración con sistemas de alertas externos
+- [ ] Tests de carga y performance
+- [ ] Documentación API con Swagger
 
 ## 📞 Soporte
 

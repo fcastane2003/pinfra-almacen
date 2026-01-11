@@ -41,7 +41,7 @@ def register_error_handlers(app):
     @app.errorhandler(500)
     def internal_error(error):
         # Log del error para debugging
-        logger.error(f'❌ ERROR 500: {str(error)}', exc_info=True)
+        logger.error(f'[ERROR] ERROR 500: {str(error)}', exc_info=True)
         return jsonify({
             'error': 'Error interno',
             'message': 'Hubo un error procesando su solicitud'

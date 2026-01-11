@@ -29,9 +29,9 @@ class AzureServiceBusService:
             self.client = ServiceBusClient.from_connection_string(
                 self.connection_string
             )
-            logger.info(f"✓ Azure Service Bus initialized: {self.queue_name}")
+            logger.info(f"[OK] Azure Service Bus initialized: {self.queue_name}")
         except Exception as e:
-            logger.error(f"✗ Service Bus initialization failed: {str(e)}")
+            logger.error(f"[*] Service Bus initialization failed: {str(e)}")
             raise
 
     def send_message(
@@ -59,10 +59,10 @@ class AzureServiceBusService:
             with self.client.get_queue_sender(queue_name) as sender:
                 message = ServiceBusMessage(message_body)
                 sender.send_messages(message)
-                logger.info(f"✓ Message sent to {queue_name}")
+                logger.info(f"[OK] Message sent to {queue_name}")
                 return True
         except Exception as e:
-            logger.error(f"✗ Send message failed: {str(e)}")
+            logger.error(f"[*] Send message failed: {str(e)}")
             return False
 
     def receive_message(
@@ -96,11 +96,11 @@ class AzureServiceBusService:
                     message = messages[0]
                     message_body = str(message)
                     receiver.complete_message(message)
-                    logger.info(f"✓ Message received from {queue_name}")
+                    logger.info(f"[OK] Message received from {queue_name}")
                     return message_body
                 return None
         except Exception as e:
-            logger.error(f"✗ Receive message failed: {str(e)}")
+            logger.error(f"[*] Receive message failed: {str(e)}")
             return None
 
     def receive_batch(
@@ -136,10 +136,10 @@ class AzureServiceBusService:
                 for message in messages:
                     message_list.append(str(message))
                     receiver.complete_message(message)
-                logger.info(f"✓ Received {len(message_list)} messages")
+                logger.info(f"[OK] Received {len(message_list)} messages")
                 return message_list
         except Exception as e:
-            logger.error(f"✗ Receive batch failed: {str(e)}")
+            logger.error(f"[*] Receive batch failed: {str(e)}")
             return []
 
     def is_available(self) -> bool:

@@ -98,7 +98,7 @@ def validar_cambios_permisos(usuario, permisos_nuevos, permisos_actuales):
                 criticos = PERMISOS_CRITICOS.get('Administrador', {})
                 if modulo in criticos and accion in criticos[modulo] and not permitido:
                     errores.append(
-                        f"❌ No se puede quitar el permiso '{accion}' en '{modulo}' del Administrador. "
+                        f"[ERROR] No se puede quitar el permiso '{accion}' en '{modulo}' del Administrador. "
                         f"Es un permiso crítico del sistema."
                     )
             
@@ -110,14 +110,14 @@ def validar_cambios_permisos(usuario, permisos_nuevos, permisos_actuales):
                 )
                 if tiene_otros:
                     errores.append(
-                        f"⚠️ No se puede quitar 'leer' de '{modulo}' si tiene otros permisos. "
+                        f"[WARN] No se puede quitar 'leer' de '{modulo}' si tiene otros permisos. "
                         f"Quita primero los otros permisos."
                     )
             
             # VALIDACIÓN 3: Advertencia si Admin se bloquea a sí mismo
             if int(admin_actual) == usuario.id and rol_nombre == 'Administrador' and not permitido:
                 advertencias.append(
-                    f"⚠️ ADVERTENCIA: Estás removiendo tu propio permiso '{accion}' en '{modulo}'. "
+                    f"[WARN] ADVERTENCIA: Estás removiendo tu propio permiso '{accion}' en '{modulo}'. "
                     f"¡Podrías quedar bloqueado!"
                 )
             
@@ -130,7 +130,7 @@ def validar_cambios_permisos(usuario, permisos_nuevos, permisos_actuales):
                 
                 if otros_con_permiso == 0:
                     advertencias.append(
-                        f"⚠️ CRÍTICO: Serías el último usuario que puede aprobar requisiciones. "
+                        f"[WARN] CRÍTICO: Serías el último usuario que puede aprobar requisiciones. "
                         f"El sistema podría quedar bloqueado."
                     )
     

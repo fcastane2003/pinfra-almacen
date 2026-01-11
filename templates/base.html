@@ -17,7 +17,7 @@
     <meta name="msapplication-TileImage" content="{{ url_for('static', filename='icons/icon-144x144.png') }}">
     
     <!-- PWA Manifest -->
-    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="manifest" href="/manifest.json">
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icono.png') }}">
@@ -54,69 +54,8 @@
         <span class="pwa-banner-text">Instalar <b>Almacén PINFRA</b></span>
         <button id="pwa-install-btn" class="pwa-banner-btn">Instalar</button>
         <button id="pwa-close-banner" class="pwa-banner-close" title="Cerrar">×</button>
-        <script>
-            // Registro del Service Worker para PWA (diagnóstico avanzado)
-            (function() {
-                try {
-                    if ('serviceWorker' in navigator) {
-                        window.addEventListener('load', function() {
-                            navigator.serviceWorker.register('/static/service-worker.js')
-                                .then(function(registration) {
-                                    console.log('✅ Service Worker registrado:', registration.scope);
-                                })
-                                .catch(function(error) {
-                                    console.error('❌ Error al registrar Service Worker:', error);
-                                    alert('Error al registrar Service Worker: ' + error.message);
-                                });
-                        });
-                    } else {
-                        console.error('Service Worker no soportado en este navegador (detected by JS).');
-                        alert('Service Worker no soportado en este navegador.');
-                    }
-                } catch (e) {
-                    console.error('❌ Excepción al intentar registrar Service Worker:', e);
-                    alert('Excepción al intentar registrar Service Worker: ' + e.message);
-                }
-            })();
-        </script>
-            }
-            window.__pwaDeferredPrompt = null;
-        }
-    };
-    document.getElementById('pwa-close-banner').onclick = function() {
-        document.getElementById('pwa-install-banner').style.display = 'none';
-    };
-    // Ocultar banner si ya está instalada
-    window.addEventListener('appinstalled', () => {
-        document.getElementById('pwa-install-banner').style.display = 'none';
-    });
-    </script>
-    <!-- Service Worker Registration (siempre al final) -->
-    <script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/static/service-worker.js')
-                .then((registration) => {
-                    console.log('✅ Service Worker registrado:', registration.scope);
-                    registration.addEventListener('updatefound', () => {
-                        const newWorker = registration.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                if (confirm('Nueva versión disponible. ¿Desea actualizar?')) {
-                                    window.location.reload();
-                                }
-                            }
-                        });
-                    });
-                })
-                .catch((error) => {
-                    console.error('❌ Error registrando Service Worker:', error);
-                });
-        });
-    } else {
-        console.warn('Service Worker no soportado en este navegador.');
-    }
-    </script>
+    </div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
@@ -127,7 +66,7 @@
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     
     <!-- Control de Módulos por Rol -->
-    <script src="{{ url_for('static', filename='js/modulos-control.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modulos-control.js') }}?v=4.1"></script>
     
     <!-- CSRF Token para todas las requests -->
     <script>
@@ -208,32 +147,43 @@
         // Manejar evento de instalación PWA
         let deferredPrompt;
         window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('🎯 beforeinstallprompt detectado');
             e.preventDefault();
             deferredPrompt = e;
             // Mostrar el banner flotante
             const banner = document.getElementById('pwa-install-banner');
             const installBtn = document.getElementById('pwa-install-btn');
+            console.log('📦 Banner encontrado:', !!banner, 'Botón encontrado:', !!installBtn);
             if (banner && installBtn) {
                 banner.style.display = 'flex';
-                installBtn.style.display = 'block';
+                console.log('✅ Banner PWA mostrado');
                 // Evitar múltiples listeners
                 installBtn.onclick = async () => {
+                    console.log('🚀 Usuario hizo clic en Instalar');
                     deferredPrompt.prompt();
                     const { outcome } = await deferredPrompt.userChoice;
-                    console.log('📱 Instalación PWA:', outcome);
+                    console.log('📱 Resultado instalación:', outcome);
                     deferredPrompt = null;
                     banner.style.display = 'none';
                 };
+            } else {
+                console.warn('⚠️ No se encontró el banner o botón PWA');
             }
         });
+        
         // Cerrar banner al dar click en la X
-        const closeBannerBtn = document.getElementById('pwa-close-banner');
-        if (closeBannerBtn) {
-            closeBannerBtn.onclick = function() {
-                const banner = document.getElementById('pwa-install-banner');
-                if (banner) banner.style.display = 'none';
-            };
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const closeBannerBtn = document.getElementById('pwa-close-banner');
+            if (closeBannerBtn) {
+                closeBannerBtn.onclick = function() {
+                    const banner = document.getElementById('pwa-install-banner');
+                    if (banner) {
+                        banner.style.display = 'none';
+                        console.log('❌ Banner cerrado por usuario');
+                    }
+                };
+            }
+        });
     </script>
     
     {% block extra_js %}{% endblock %}

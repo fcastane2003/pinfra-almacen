@@ -1,0 +1,191 @@
+{
+  "fecha": "2026-01-08T17:23:32.809541",
+  "total_productos": 104,
+  "productos_corregidos": 30,
+  "productos_sin_cambios": 31,
+  "productos_sin_facturas": 43,
+  "cambios_realizados": [
+    {
+      "id": 3,
+      "nombre": "Ajax amonia (g)",
+      "sku": "PROD-003",
+      "costo_anterior": 10.02,
+      "costo_nuevo": 24.0,
+      "diferencia": 13.98,
+      "facturas": 2
+    },
+    {
+      "id": 8,
+      "nombre": "Bolsa Alta 50r 60x60",
+      "sku": "PROD-008",
+      "costo_anterior": 2.15,
+      "costo_nuevo": 2.54,
+      "diferencia": 0.39,
+      "facturas": 3
+    },
+    {
+      "id": 12,
+      "nombre": "Bomba destapacaños",
+      "sku": "PROD-012",
+      "costo_anterior": 6.57,
+      "costo_nuevo": 14.0,
+      "diferencia": 7.43,
+      "facturas": 1
+    },
+    {
+      "id": 17,
+      "nombre": "Escoba plástico Hechicera",
+      "sku": "PROD-017",
+      "costo_anterior": 9.75,
+      "costo_nuevo": 37.74,
+      "diferencia": 27.99,
+      "facturas": 1
+    },
+    {
+      "id": 18,
+      "nombre": "Cloralex",
+      "sku": "PROD-018",
+      "costo_anterior": 6.25,
+      "costo_nuevo": 12.15,
+      "diferencia": 5.9,
+      "facturas": 2
+    },
+    {
+      "id": 26,
+      "nombre": "Escoba de mijo",
+      "sku": "PROD-026",
+      "costo_anterior": 13.16,
+      "costo_nuevo": 56.92,
+      "diferencia": 43.76,
+      "facturas": 1
+    },
+    {
+      "id": 28,
+      "nombre": "Fabuloso",
+      "sku": "PROD-028",
+      "costo_anterior": 16.38,
+      "costo_nuevo": 26.0,
+      "diferencia": 9.62,
+      "facturas": 2
+    },
+    {
+      "id": 29,
+      "nombre": "Fibra Blanca",
+      "sku": "PROD-029",
+      "costo_anterior": 5.68,
+      "costo_nuevo": 8.88,
+      "diferencia": 3.2,
+      "facturas": 3
+    },
+    {
+      "id": 30,
+      "nombre": "Fibra Negra",
+      "sku": "PROD-030",
+      "costo_anterior": 9.26,
+      "costo_nuevo": 13.79,
+      "diferencia": 4.53,
+      "facturas": 3
+    },
+    {
+      "id": 31,
+      "nombre": "Fibra Verde",
+      "sku": "PROD-031",
+      "costo_anterior": 6.48,
+      "costo_nuevo": 9.92,
+      "diferencia": 3.44,
+      "facturas": 3
+    },
+    {
+      "id": 32,
+      "nombre": "Franela Blanca",
+      "sku": "PROD-032",
+      "costo_anterior": 7.73,
+      "costo_nuevo": 11.77,
+      "diferencia": 4.04,
+      "facturas": 1
+    },
+    {
+      "id": 33,
+      "nombre": "Guantes Amarillo 7",
+      "sku": "PROD-033",
+      "costo_anterior": 5.09,
+      "costo_nuevo": 23.92,
+      "diferencia": 18.83,
+      "facturas": 1
+    },
+    {
+      "id": 34,
+      "nombre": "Guantes Amarillo 8",
+      "sku": "PROD-034",
+      "costo_anterior": 3.55,
+      "costo_nuevo": 23.92,
+      "diferencia": 20.37,
+      "facturas": 1
+    },
+    {
+      "id": 36,
+      "nombre": "Guantes Rojo 7",
+      "sku": "PROD-036",
+      "costo_anterior": 9.19,
+      "costo_nuevo": 23.92,
+      "diferencia": 14.73,
+      "facturas": 1
+    },
+    {
+      "id": 37,
+      "nombre": "Guantes Rojo 8",
+      "sku": "PROD-037",
+      "costo_anterior": 9.18,
+      "costo_nuevo": 23.92,
+      "diferencia": 14.74,
+      "facturas": 2
+    },
+    {
+      "id": 38,
+      "nombre": "Hipoclorito al 10%",
+      "sku": "PROD-038",
+      "costo_anterior": 9.68,
+      "costo_nuevo": 16.95,
+      "diferencia": 7.27,
+      "facturas": 3
+    },
+    {
+      "id": 40,
+      "nombre": "Jabon con cloro (g)",
+      "sku": "PROD-040",
+      "costo_anterior": 26.18,
+      "costo_nuevo": 36.0,
+      "diferencia": 9.82,
+      "facturas": 3
+    },
+    {
+      "id": 43,
+      "nombre": "Jabon para trastes (g)",
+      "sku": "PROD-043",
+      "costo_anterior": 29.0,
+      "costo_nuevo": 36.0,
+      "diferencia": 7.0,
+      "facturas": 3
+    },
+    {
+      "id": 49,
+      "nombre": "Limpiador para madera - Pledge",
+      "sku": "PROD-049",
+      "costo_anterior": 37.0,
+      "costo_nuevo": 64.0,
+      "diferencia": 27.0,
+      "facturas": 2
+    },
+    {
+      "id": 56,
+      "nombre": "Mechudo",
+      "sku": "PROD-056",
+      "costo_anterior": 5.8,
+      "costo_nuevo": 33.0,
+      "diferencia": 27.2,
+      "facturas": 1
+    }
+  ],
+  "total_cambios_completo": 30,
+  "resultado": "EXITOSA"
+}

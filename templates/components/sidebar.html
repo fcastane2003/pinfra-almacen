@@ -23,6 +23,13 @@
             </a>
         </li>
         
+        <li class="sidebar-item" data-modulo="captura-requisiciones" style="display:none;">
+            <a href="/captura-requisiciones" class="sidebar-link">
+                <i class="fas fa-bolt"></i>
+                <span>Captura Requisiciones</span>
+            </a>
+        </li>
+        
         <li class="sidebar-item" data-modulo="compras" style="display:none;">
             <a href="/compras" class="sidebar-link">
                 <i class="fas fa-shopping-cart"></i>
@@ -289,12 +296,12 @@
         // ===== CONTROL DE MÓDULOS POR ROL =====
         // Mapeo de módulos permitidos por rol
         const MODULOS_POR_ROL = {
-            'Administrador': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
-            'Coordinador': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
+            'Administrador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
+            'Coordinador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
             'Almacén': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'alertas'],
-            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'reportes'],
-            'Auxiliar de Intendencia': ['requisiciones'],
-            'Mantenimiento': ['requisiciones'],
+            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'captura-requisiciones'],
+            'Auxiliar de Intendencia': ['requisiciones', 'captura-requisiciones'],
+            'Mantenimiento': ['requisiciones', 'captura-requisiciones'],
             'Compras': ['inventario', 'compras', 'proveedores', 'reportes']
         };
         

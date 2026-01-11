@@ -9,23 +9,23 @@
 const MODULOS_POR_ROL = {
     // ===== ROLES ACTUALES DEL SISTEMA =====
     'Administrador': [
-        'inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 
+        'inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 
         'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'
     ],
     'Coordinador': [
-        'inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'
     ],
     'Almacén': [
         'inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'alertas'
     ],
     'Supervisor de Intendencia': [
-        'inventario', 'requisiciones', 'reportes'
+        'inventario', 'requisiciones', 'captura-requisiciones'
     ],
     'Auxiliar de Intendencia': [
-        'requisiciones'
+        'requisiciones', 'captura-requisiciones'
     ],
     'Mantenimiento': [
-        'requisiciones'
+        'requisiciones', 'captura-requisiciones'
     ],
     'Compras': [
         'inventario', 'compras', 'proveedores', 'reportes'
@@ -33,32 +33,32 @@ const MODULOS_POR_ROL = {
     
     // ===== ALIAS Y COMPATIBILIDAD =====
     'Administrador del Sistema': [
-        'inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 
+        'inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 
         'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'
     ],
     'Coordinador de Compras': [
-        'inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'
     ],
     'Supervisor de Almacén': [
-        'inventario', 'requisiciones', 'reportes', 'ia', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'reportes', 'ia', 'alertas'
     ],
     'Responsable de Almacén': [
-        'inventario', 'requisiciones', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'alertas'
     ],
     'Técnico de Mantenimiento': [
-        'inventario', 'requisiciones'
+        'inventario', 'requisiciones', 'captura-requisiciones'
     ],
     'Auxiliar Administrativo': [
-        'inventario', 'requisiciones'
+        'inventario', 'requisiciones', 'captura-requisiciones'
     ],
     'Supervisor': [
-        'inventario', 'requisiciones', 'reportes', 'ia', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'reportes', 'ia', 'alertas'
     ],
     'Almacenero': [
-        'inventario', 'requisiciones', 'alertas'
+        'inventario', 'requisiciones', 'captura-requisiciones', 'alertas'
     ],
     'Auxiliar': [
-        'requisiciones'
+        'requisiciones', 'captura-requisiciones'
     ]
 };
 
@@ -113,6 +113,25 @@ function getPrimerModuloPermitido() {
 }
 
 /**
+ * Procesar elementos de módulos (mostrar/ocultar según permisos)
+ */
+function procesarModulos(moduloElements, modulosPermitidos) {
+    moduloElements.forEach(element => {
+        const moduloId = element.getAttribute('data-modulo');
+        if (modulosPermitidos.includes(moduloId)) {
+            // Usar setProperty con 'important' para sobrescribir CSS !important
+            element.style.setProperty('display', 'block', 'important');
+            element.classList.add('modulo-visible');
+            console.log(`✅ ${moduloId}: Visible`);
+        } else {
+            element.style.setProperty('display', 'none', 'important');
+            element.classList.remove('modulo-visible');
+            console.log(`🔒 ${moduloId}: Oculto`);
+        }
+    });
+}
+
+/**
  * Filtrar módulos en el sidebar y dashboard
  * Los módulos están ocultos por defecto (CSS: display:none !important)
  * Esta función usa setProperty con 'important' para sobrescribir el CSS
@@ -128,19 +147,21 @@ function filtrarModulosPorRol() {
     const moduloElements = document.querySelectorAll('[data-modulo]');
     console.log(`📊 Encontrados ${moduloElements.length} elementos con data-modulo`);
     
-    moduloElements.forEach(element => {
-        const moduloId = element.getAttribute('data-modulo');
-        if (modulosPermitidos.includes(moduloId)) {
-            // Usar setProperty con 'important' para sobrescribir CSS !important
-            element.style.setProperty('display', 'block', 'important');
-            element.classList.add('modulo-visible');
-            console.log(`✅ ${moduloId}: Visible`);
-        } else {
-            element.style.setProperty('display', 'none', 'important');
-            element.classList.remove('modulo-visible');
-            console.log(`🔒 ${moduloId}: Oculto`);
-        }
-    });
+    if (moduloElements.length === 0) {
+        console.warn('⚠️ No se encontraron elementos data-modulo. Reintentando...');
+        // Reintentar después de un tiempo
+        setTimeout(() => {
+            console.log('🔄 Reintentando búsqueda de elementos data-modulo...');
+            const moduloElementsRetry = document.querySelectorAll('[data-modulo]');
+            console.log(`📊 Segundo intento: ${moduloElementsRetry.length} elementos encontrados`);
+            if (moduloElementsRetry.length > 0) {
+                procesarModulos(moduloElementsRetry, modulosPermitidos);
+            }
+        }, 200);
+        return;
+    }
+    
+    procesarModulos(moduloElements, modulosPermitidos);
     
     // También buscar en modulesContainer si existe (dashboard)
     const modulesContainer = document.getElementById('modulesContainer');
@@ -203,21 +224,20 @@ function verificarAccesoActual() {
     const ruta = window.location.pathname;
     const moduloId = ruta.substring(1); // Quitar el /
     
-    // Casos especiales para rutas
+    // Casos especiales para rutas (incluyendo rutas con subrutas)
     const rutasEspeciales = {
         'dashboard': 'dashboard',  // Dashboard es especial, redirige según rol
         'alertas-recomendaciones': 'alertas',
-        'reportes-avanzado': 'reportes'
+        'reportes-avanzado': 'reportes',
+        'reportes/avanzados': 'reportes',  // Ruta de reportes avanzados
+        'reportes/mejorados': 'reportes',  // Alias de reportes mejorados
     };
     
     const moduloVerificar = rutasEspeciales[moduloId] || moduloId;
     
-    // Si estamos en dashboard, redirigir al primer módulo permitido
+    // El dashboard es accesible para todos los usuarios - NO redirigir
     if (moduloVerificar === 'dashboard') {
-        const primerModulo = getPrimerModuloPermitido();
-        console.log(`📍 Dashboard detectado, redirigiendo a: ${primerModulo}`);
-        const token = localStorage.getItem('token');
-        window.location.href = `/${primerModulo}?token=${token}`;
+        console.log(`📍 Dashboard - permitido para todos los usuarios`);
         return;
     }
     
@@ -236,11 +256,24 @@ function verificarAccesoActual() {
 document.addEventListener('DOMContentLoaded', function() {
     console.log('🔐 Inicializando control de módulos por rol...');
     
+    // PRIMERO: Guardar token de URL si existe
+    const urlParams = new URLSearchParams(window.location.search);
+    const tokenFromUrl = urlParams.get('token');
+    if (tokenFromUrl) {
+        localStorage.setItem('token', tokenFromUrl);
+        console.log('💾 Token guardado desde URL');
+        // Limpiar la URL del token por seguridad
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    
     // Actualizar información del usuario
     actualizarInfoUsuario();
     
-    // Filtrar módulos
-    filtrarModulosPorRol();
+    // Filtrar módulos - esperar a que los elementos estén listos
+    setTimeout(() => {
+        console.log('⏳ Esperando elementos data-modulo...');
+        filtrarModulosPorRol();
+    }, 100);
     
     // Verificar acceso a la ruta actual
     verificarAccesoActual();
@@ -258,7 +291,12 @@ function agregarTokenAEnlacesModulos() {
     const token = localStorage.getItem('token');
     
     if (!token) {
-        console.warn('⚠️ Token no encontrado en localStorage');
+        // Solo advertir si estamos en una página que requiere autenticación
+        const rutaActual = window.location.pathname;
+        const rutasPublicas = ['/', '/login', '/register'];
+        if (!rutasPublicas.includes(rutaActual)) {
+            console.log('ℹ️ Token no disponible aún en localStorage');
+        }
         return;
     }
     

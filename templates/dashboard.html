@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - Almacén PINFRA{% endblock %}
+{% block title %}Almacén PINFRA{% endblock %}
 
 {% block content %}
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" style="border-bottom: 3px solid #0066CC;">
@@ -288,6 +288,15 @@ html {
 </style>
 
 <script>
+// Si viene token en la URL, guardarlo en localStorage
+const urlParams = new URLSearchParams(window.location.search);
+const tokenFromUrl = urlParams.get('token');
+if (tokenFromUrl) {
+    localStorage.setItem('token', tokenFromUrl);
+    // Limpiar la URL del token por seguridad
+    window.history.replaceState({}, document.title, window.location.pathname);
+}
+
 // Cargar datos del usuario
 const usuario = JSON.parse(localStorage.getItem('usuario'));
 if (usuario) {
@@ -301,6 +310,29 @@ if (usuario) {
 } else {
     window.location.href = '/';
 }
+
+// Agregar token a todos los enlaces de módulos
+function agregarTokenAEnlaces() {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    
+    const enlaces = document.querySelectorAll('a[href^="/"]');
+    enlaces.forEach(enlace => {
+        const href = enlace.getAttribute('href');
+        // Evitar agregar token a rutas públicas
+        if (href === '/' || href === '/login') return;
+        // Evitar agregar token si ya tiene
+        if (href.includes('token=')) return;
+        
+        const nuevoHref = href.includes('?') 
+            ? `${href}&token=${token}`
+            : `${href}?token=${token}`;
+        enlace.setAttribute('href', nuevoHref);
+    });
+}
+
+// Ejecutar al cargar
+agregarTokenAEnlaces();
 
 // Función para obtener saludo según la hora del día
 function obtenerSaludoSegunHora() {

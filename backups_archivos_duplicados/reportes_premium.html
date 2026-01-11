@@ -1,0 +1,467 @@
+<!-- PINFRA REPORTES PREMIUM - Template Mejorado -->
+<!-- Identidad Visual Corporativa Completa -->
+
+{% extends "base.html" %}
+
+{% block title %}Reportes Premium - Almacén PINFRA{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pinfra-branding.css') }}">
+<style>
+    /* Estilos específicos para reportes premium */
+    .report-header {
+        background: linear-gradient(135deg, #003366 0%, #0066CC 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 51, 102, 0.15);
+    }
+    
+    .report-logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .report-logo img {
+        height: 50px;
+        width: auto;
+    }
+    
+    .report-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+    
+    .report-subtitle {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0.5rem 0 0 0;
+    }
+    
+    .report-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .report-info-item {
+        text-align: center;
+    }
+    
+    .report-info-label {
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
+    
+    .report-info-value {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 0.25rem;
+    }
+    
+    /* Estadísticas Premium */
+    .stat-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 51, 102, 0.08);
+        border-left: 4px solid #003366;
+        transition: all 300ms ease-in-out;
+    }
+    
+    .stat-card:hover {
+        box-shadow: 0 8px 24px rgba(0, 51, 102, 0.15);
+        transform: translateY(-4px);
+    }
+    
+    .stat-card.success {
+        border-left-color: #00A651;
+    }
+    
+    .stat-card.warning {
+        border-left-color: #FDB913;
+    }
+    
+    .stat-card.danger {
+        border-left-color: #E53935;
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #003366;
+        margin-top: 0.5rem;
+    }
+    
+    .stat-change {
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        color: #666;
+    }
+    
+    .stat-change.positive {
+        color: #00A651;
+    }
+    
+    .stat-change.negative {
+        color: #E53935;
+    }
+    
+    /* Sección de filtros mejorada */
+    .filter-section {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 4px rgba(0, 51, 102, 0.08);
+    }
+    
+    .filter-section h5 {
+        color: #003366;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* Tabla Premium */
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 51, 102, 0.08);
+    }
+    
+    .report-table thead {
+        background: linear-gradient(135deg, #003366 0%, #0066CC 100%);
+        color: white;
+    }
+    
+    .report-table thead th {
+        padding: 1rem 0.75rem;
+        font-weight: 700;
+        text-align: left;
+        border-bottom: 2px solid #0066CC;
+    }
+    
+    .report-table tbody td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #E0E0E0;
+    }
+    
+    .report-table tbody tr:hover {
+        background-color: #F5F5F5;
+    }
+    
+    .report-table tbody tr:nth-child(even) {
+        background-color: #FAFAFA;
+    }
+    
+    /* Gráficos */
+    .chart-container {
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 4px rgba(0, 51, 102, 0.08);
+    }
+    
+    .chart-container h5 {
+        margin-bottom: 1rem;
+        color: #003366;
+    }
+    
+    /* Botones de acción */
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 2rem;
+    }
+    
+    .btn-export-pdf {
+        background: linear-gradient(135deg, #E53935 0%, #F44336 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 300ms ease-in-out;
+    }
+    
+    .btn-export-pdf:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(229, 57, 53, 0.3);
+    }
+    
+    .btn-export-excel {
+        background: linear-gradient(135deg, #00A651 0%, #00C853 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 300ms ease-in-out;
+    }
+    
+    .btn-export-excel:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 166, 81, 0.3);
+    }
+    
+    .btn-print {
+        background: linear-gradient(135deg, #003366 0%, #0066CC 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 300ms ease-in-out;
+    }
+    
+    .btn-print:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 51, 102, 0.3);
+    }
+    
+    /* Footer de reporte */
+    .report-footer {
+        background: linear-gradient(135deg, #F5F5F5 0%, #FAFAFA 100%);
+        border-top: 2px solid #E0E0E0;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        border-radius: 8px;
+        text-align: center;
+        color: #666;
+        font-size: 0.85rem;
+    }
+    
+    .report-footer .pinfra-logo {
+        height: 30px;
+        opacity: 0.6;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Estilos de impresión */
+    @media print {
+        .filter-section, .action-buttons {
+            display: none;
+        }
+        
+        .report-header {
+            page-break-after: avoid;
+        }
+        
+        .chart-container, .report-table {
+            page-break-inside: avoid;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Principal -->
+    <div class="report-header">
+        <div class="report-logo">
+            <img src="{{ url_for('static', filename='images/pinfra-logo.svg') }}" alt="PINFRA">
+            <div>
+                <h1 class="report-title">ALMACÉN PINFRA</h1>
+                <p class="report-subtitle">Sistema de Reportes Avanzados</p>
+            </div>
+        </div>
+        
+        <div class="report-info">
+            <div class="report-info-item">
+                <div class="report-info-label">Reporte Generado</div>
+                <div class="report-info-value" id="fechaReporte">-</div>
+            </div>
+            <div class="report-info-item">
+                <div class="report-info-label">Usuario</div>
+                <div class="report-info-value" id="usuarioReporte">-</div>
+            </div>
+            <div class="report-info-item">
+                <div class="report-info-label">Período</div>
+                <div class="report-info-value" id="periodoReporte">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas Principales -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-label">Productos</div>
+                <div class="stat-value" id="totalProductos">0</div>
+                <div class="stat-change">Total en inventario</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card success">
+                <div class="stat-icon">✅</div>
+                <div class="stat-label">Stock Disponible</div>
+                <div class="stat-value" id="stockDisponible">0</div>
+                <div class="stat-change">Unidades listas</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-label">Stock Bajo</div>
+                <div class="stat-value" id="stockBajo">0</div>
+                <div class="stat-change">Requieren orden</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card danger">
+                <div class="stat-icon">💰</div>
+                <div class="stat-label">Valor Total</div>
+                <div class="stat-value" id="valorTotal">$0</div>
+                <div class="stat-change">En almacén</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filter-section">
+        <h5><i class="fas fa-filter"></i> Filtros Avanzados</h5>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Desde</label>
+                <input type="date" class="form-control filtro-input" id="filtroFechaDesde">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Hasta</label>
+                <input type="date" class="form-control filtro-input" id="filtroFechaHasta">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Producto</label>
+                <select class="form-select filtro-input" id="filtroProducto">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Estado</label>
+                <select class="form-select filtro-input" id="filtroEstado">
+                    <option value="">Todos</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Agotado">Agotado</option>
+                    <option value="Bajo">Bajo Stock</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Reportes -->
+    <div style="overflow-x: auto;">
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Stock Actual</th>
+                    <th>Stock Mínimo</th>
+                    <th>Estado</th>
+                    <th>Costo Unitario</th>
+                    <th>Valor Total</th>
+                    <th>Última Actualización</th>
+                </tr>
+            </thead>
+            <tbody id="tablaReportes">
+                <tr>
+                    <td colspan="9" class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h5>Distribución de Stock</h5>
+                <canvas id="chartDistribucion"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <h5>Valor del Inventario</h5>
+                <canvas id="chartValor"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones de Acción -->
+    <div class="action-buttons">
+        <button class="btn-export-excel" onclick="exportarExcel()">
+            <i class="fas fa-file-excel"></i> Descargar Excel
+        </button>
+        <button class="btn-export-pdf" onclick="exportarPDF()">
+            <i class="fas fa-file-pdf"></i> Descargar PDF
+        </button>
+        <button class="btn-print" onclick="window.print()">
+            <i class="fas fa-print"></i> Imprimir
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="report-footer">
+        <img src="{{ url_for('static', filename='images/pinfra-logo.svg') }}" alt="PINFRA" class="pinfra-logo">
+        <p>Almacén Digital PINFRA v2.0 - Sistema de Gestión de Inventario</p>
+        <p>{{ "now"|strftime('%d de %B de %Y') }} - Reporte Confidencial</p>
+    </div>
+</div>
+
+<script>
+    // Placeholder para funciones de carga de datos
+    function cargarDatos() {
+        console.log('Cargando datos para reportes premium...');
+        // TODO: Implementar carga de datos
+    }
+    
+    function exportarExcel() {
+        alert('Exportar a Excel - Función disponible próximamente');
+    }
+    
+    function exportarPDF() {
+        alert('Exportar a PDF - Función disponible próximamente');
+    }
+    
+    // Inicializar al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+        cargarDatos();
+    });
+</script>
+{% endblock %}

@@ -13,6 +13,7 @@ from src.models.compras import OrdenCompra, OrdenCompraDetalle
 from src.models.requisiciones import Requisicion, RequisicionDetalle
 from src.models.usuarios import Usuario
 from src.utils.auth_decorators import require_role, require_permission, require_auth
+from random import uniform
 
 alertas_bp = Blueprint('alertas', __name__, url_prefix='/api/alertas')
 
@@ -453,7 +454,6 @@ def calcular_rotacion_promedio(productos, requisiciones):
 def generar_predicciones_demanda():
     """Generar predicciones de demanda para las próximas 4 semanas"""
     try:
-        from random import uniform, choice
         
         # Limpiar predicciones antiguas
         PrediccionDemanda.query.filter(
@@ -611,7 +611,6 @@ def inicializar_sistema_alertas():
         db.session.commit()
         
         # Generar predicciones
-        from random import uniform
         predicciones_creadas = 0
         productos = Producto.query.filter(Producto.activo == True).limit(20).all()
         

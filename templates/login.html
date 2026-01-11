@@ -201,15 +201,15 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
         const data = await response.json();
         
         if (response.ok) {
-            localStorage.setItem('token', data.token);
+            // El backend devuelve access_token, lo guardamos como 'token'
+            localStorage.setItem('token', data.access_token);
             localStorage.setItem('refresh_token', data.refresh_token);
             localStorage.setItem('usuario', JSON.stringify(data.usuario));
             
-            // Redirigir según el rol del usuario
+            // Redirigir al dashboard principal
             const rol = data.usuario.rol || 'Auxiliar';
-            const primerModulo = getPrimerModuloPorRol(rol);
-            console.log(`👤 Usuario: ${data.usuario.username}, Rol: ${rol}, Redirigiendo a: ${primerModulo}`);
-            window.location.href = `/${primerModulo}?token=${data.token}`;
+            console.log(`👤 Usuario: ${data.usuario.username}, Rol: ${rol}, Redirigiendo al dashboard`);
+            window.location.href = `/dashboard?token=${data.access_token}`;
         } else {
             alert(data.error || 'Error en la autenticación');
             submitBtn.disabled = false;

@@ -79,13 +79,25 @@ def actualizar_configuracion(key):
 
 
 @configuracion_bp.route('/respaldo', methods=['POST'])
+@jwt_required()
+@require_role('Administrador')
 def descargar_respaldo():
-    """Generar y descargar respaldo de base de datos"""
+    """Generar y descargar respaldo de base de datos - SOLO ADMIN"""
     try:
-        # Validar token manualmente si es necesario
-        auth_header = request.headers.get('Authorization', '')
-        if not auth_header.startswith('Bearer '):
-            # Permitir sin token si no hay header
+        from flask_jwt_extended import get_jwt_identity
+        usuario_id = get_jwt_identity()
+        
+        # Registrar descarga en auditoría
+        try:
+            audit = Auditoria(
+                tabla_afectada='configuracion',
+                tipo_accion='DESCARGA_BACKUP',
+                usuario_id=usuario_id,
+                observaciones='Descarga de respaldo de BD'
+            )
+            db.session.add(audit)
+            db.session.commit()
+        except:
             pass
         
         from src.models import db as database
@@ -158,15 +170,37 @@ def respaldar():
 
 
 @configuracion_bp.route('/restaurar', methods=['POST'])
+@jwt_required()
 @require_role('Administrador')
 def restaurar():
-    """Restaurar desde respaldo"""
+    """Restaurar desde respaldo - SOLO ADMIN"""
     try:
-        data = request.get_json()
-        backup_file = data.get('archivo_respaldo')
+        from flask_jwt_extended import get_jwt_identity
+        usuario_id = get_jwt_identity()
         
-        if not backup_file:
+        data = request.get_json()
+        backup_filename = data.get('archivo_respaldo')
+        
+        if not backup_filename:
             return jsonify({'error': 'archivo_respaldo requerido'}), 400
+        
+        # ✅ VALIDAR CONTRA PATH TRAVERSAL
+        if '..' in backup_filename or '/' in backup_filename or '\\' in backup_filename:
+            return jsonify({'error': 'Nombre de archivo inválido - path traversal detectado'}), 400
+        
+        # ✅ CONSTRUIR RUTA SEGURA
+        from src.models import db as database
+        db_path = database.engine.url.database
+        backup_dir = os.path.join(os.path.dirname(db_path), 'backups')
+        
+        backup_file = os.path.join(backup_dir, backup_filename)
+        
+        # ✅ VERIFICAR QUE ESTÁ EN DIRECTORIO PERMITIDO
+        backup_dir_abs = os.path.abspath(backup_dir)
+        backup_file_abs = os.path.abspath(backup_file)
+        
+        if not backup_file_abs.startswith(backup_dir_abs):
+            return jsonify({'error': 'Acceso denegado - archivo fuera del directorio permitido'}), 403
         
         if not os.path.exists(backup_file):
             return jsonify({'error': 'Archivo de respaldo no encontrado'}), 404
@@ -199,8 +233,11 @@ def restaurar():
 
 
 @configuracion_bp.route('/logs', methods=['GET', 'DELETE'])
+@jwt_required()
 def get_logs():
-    """Obtener logs del sistema o limpiar logs antiguos"""
+    """Obtener logs del sistema o limpiar logs antiguos - SOLO AUTENTICADOS"""
+    from flask_jwt_extended import get_jwt_identity
+    usuario_id = get_jwt_identity()
     try:
         # Si es DELETE, limpiar logs
         if request.method == 'DELETE':
@@ -348,8 +385,12 @@ def get_integraciones():
 # ===========================================================================
 
 @configuracion_bp.route('/cache', methods=['DELETE'])
+@jwt_required()
+@require_role('Administrador')
 def limpiar_cache():
-    """Limpiar caché del sistema"""
+    """Limpiar caché del sistema - SOLO ADMIN"""
+    from flask_jwt_extended import get_jwt_identity
+    usuario_id = get_jwt_identity()
     try:
         # Intentar limpiar caché si está disponible
         try:
@@ -377,8 +418,12 @@ def limpiar_cache():
 
 
 @configuracion_bp.route('/optimizar', methods=['POST'])
+@jwt_required()
+@require_role('Administrador')
 def optimizar_base_datos():
-    """Optimizar la base de datos"""
+    """Optimizar la base de datos - SOLO ADMIN"""
+    from flask_jwt_extended import get_jwt_identity
+    usuario_id = get_jwt_identity()
     try:
         from sqlalchemy import text
         
@@ -405,8 +450,12 @@ def optimizar_base_datos():
 
 
 @configuracion_bp.route('/indices', methods=['POST'])
+@jwt_required()
+@require_role('Administrador')
 def regenerar_indices():
-    """Regenerar índices de la base de datos"""
+    """Regenerar índices de la base de datos - SOLO ADMIN"""
+    from flask_jwt_extended import get_jwt_identity
+    usuario_id = get_jwt_identity()
     try:
         from sqlalchemy import text, inspect
         
