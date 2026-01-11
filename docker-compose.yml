@@ -1,7 +1,7 @@
 version: '3.9'
 
 services:
-  # Aplicación Flask
+  # Aplicaciï¿½n Flask
   api:
     build:
       context: .
@@ -147,7 +147,7 @@ services:
         max-size: "10m"
         max-file: "2"
 
-  # Grafana para visualización
+  # Grafana para visualizaciï¿½n
   grafana:
     image: grafana/grafana:latest
     container_name: pinfra-grafana-prod
