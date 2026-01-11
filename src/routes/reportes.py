@@ -1,4 +1,4 @@
-﻿"""
+"""
 API Routes para Módulo de Reportes
 """
 

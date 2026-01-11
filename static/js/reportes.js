@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Módulo Reportes - Gráficos y Exportación
  */
 

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Módulo Reportes Avanzado
  * Análisis PEPS/FIFO, Flujos, Ciclo de Vida y KPIs Gerenciales
  */
