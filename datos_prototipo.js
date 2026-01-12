@@ -23,7 +23,7 @@ const DATOS_SISTEMA = {
       "id": 3,
       "sku": "PROD-003",
       "nombre": "Ajax amonia (g)",
-      "stock": "49.00",
+      "stock": "43.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -65,7 +65,7 @@ const DATOS_SISTEMA = {
       "id": 9,
       "sku": "PROD-009",
       "nombre": "Bolsa chica 20r 24x24",
-      "stock": "12000.00",
+      "stock": "13867.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -121,14 +121,14 @@ const DATOS_SISTEMA = {
       "id": 17,
       "sku": "PROD-017",
       "nombre": "Escoba plástico Hechicera",
-      "stock": "14.00",
+      "stock": "17.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 18,
       "sku": "PROD-018",
       "nombre": "Cloralex",
-      "stock": "43.00",
+      "stock": "54.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -198,42 +198,42 @@ const DATOS_SISTEMA = {
       "id": 28,
       "sku": "PROD-028",
       "nombre": "Fabuloso",
-      "stock": "30.00",
+      "stock": "41.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 29,
       "sku": "PROD-029",
       "nombre": "Fibra Blanca",
-      "stock": "83.00",
+      "stock": "95.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 30,
       "sku": "PROD-030",
       "nombre": "Fibra Negra",
-      "stock": "83.00",
+      "stock": "95.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 31,
       "sku": "PROD-031",
       "nombre": "Fibra Verde",
-      "stock": "69.00",
+      "stock": "80.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 32,
       "sku": "PROD-032",
       "nombre": "Franela Blanca",
-      "stock": "35.00",
+      "stock": "60.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 33,
       "sku": "PROD-033",
       "nombre": "Guantes Amarillo 7",
-      "stock": "54.00",
+      "stock": "59.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -254,7 +254,7 @@ const DATOS_SISTEMA = {
       "id": 36,
       "sku": "PROD-036",
       "nombre": "Guantes Rojo 7",
-      "stock": "3.00",
+      "stock": "8.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -268,7 +268,7 @@ const DATOS_SISTEMA = {
       "id": 38,
       "sku": "PROD-038",
       "nombre": "Hipoclorito al 10%",
-      "stock": "77.00",
+      "stock": "72.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -282,7 +282,7 @@ const DATOS_SISTEMA = {
       "id": 40,
       "sku": "PROD-040",
       "nombre": "Jabon con cloro (g)",
-      "stock": "45.00",
+      "stock": "43.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -303,7 +303,7 @@ const DATOS_SISTEMA = {
       "id": 43,
       "sku": "PROD-043",
       "nombre": "Jabon para trastes (g)",
-      "stock": "32.00",
+      "stock": "30.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -331,7 +331,7 @@ const DATOS_SISTEMA = {
       "id": 47,
       "sku": "PROD-047",
       "nombre": "Limpiador multiusos (fabuloso g)",
-      "stock": "10.00",
+      "stock": "4.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -394,7 +394,7 @@ const DATOS_SISTEMA = {
       "id": 56,
       "sku": "PROD-056",
       "nombre": "Mechudo",
-      "stock": "17.00",
+      "stock": "20.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -408,7 +408,7 @@ const DATOS_SISTEMA = {
       "id": 58,
       "sku": "PROD-058",
       "nombre": "Micro Fibra Amarilla",
-      "stock": "40.00",
+      "stock": "50.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -422,7 +422,7 @@ const DATOS_SISTEMA = {
       "id": 60,
       "sku": "PROD-060",
       "nombre": "Micro Fibra Azul",
-      "stock": "33.00",
+      "stock": "43.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -443,7 +443,7 @@ const DATOS_SISTEMA = {
       "id": 63,
       "sku": "PROD-063",
       "nombre": "Micro Fibra Verde",
-      "stock": "24.00",
+      "stock": "34.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -457,35 +457,35 @@ const DATOS_SISTEMA = {
       "id": 65,
       "sku": "PROD-065",
       "nombre": "Papel Higienico (Rollo) Dalia",
-      "stock": "93.00",
+      "stock": "297.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 66,
       "sku": "PROD-066",
       "nombre": "Papel Higienico Petalo (colchón)",
-      "stock": "294.00",
+      "stock": "390.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 67,
       "sku": "PROD-067",
       "nombre": "Pastillas media luna sanitisantes",
-      "stock": "61.00",
+      "stock": "142.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 68,
       "sku": "PROD-068",
       "nombre": "Pino del Bosque",
-      "stock": "9.00",
+      "stock": "4.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 69,
       "sku": "PROD-069",
       "nombre": "Pinol",
-      "stock": "27.00",
+      "stock": "39.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -513,28 +513,28 @@ const DATOS_SISTEMA = {
       "id": 73,
       "sku": "PROD-073",
       "nombre": "Tapete anti salpicadura",
-      "stock": "20.00",
+      "stock": "42.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 74,
       "sku": "PROD-074",
       "nombre": "Toalla (Rollo) PETALO",
-      "stock": "148.00",
+      "stock": "250.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 75,
       "sku": "PROD-075",
       "nombre": "Bolsa Alta 50r 60x60",
-      "stock": "1625.00",
+      "stock": "2544.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 76,
       "sku": "PROD-076",
       "nombre": "Jabón Líquido para manos Rojo (g)",
-      "stock": "60.00",
+      "stock": "50.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -555,7 +555,7 @@ const DATOS_SISTEMA = {
       "id": 79,
       "sku": "PROD-079",
       "nombre": "Jerga Carpe",
-      "stock": "40.00",
+      "stock": "65.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -639,14 +639,14 @@ const DATOS_SISTEMA = {
       "id": 91,
       "sku": "PROD-091",
       "nombre": "Atomizador 1/2 lt",
-      "stock": "9.00",
+      "stock": "19.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 92,
       "sku": "PROD-092",
       "nombre": "Disco de piso Canela 19",
-      "stock": "4.00",
+      "stock": "9.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -660,14 +660,14 @@ const DATOS_SISTEMA = {
       "id": 94,
       "sku": "PROD-094",
       "nombre": "Limpiador para vidrios Windex",
-      "stock": "2.00",
+      "stock": "12.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 95,
       "sku": "PROD-095",
       "nombre": "Fibra para Trastes Verde con Amarillo",
-      "stock": "8.00",
+      "stock": "20.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -1266,6 +1266,20 @@ const DATOS_SISTEMA = {
       "id": 10,
       "numero": "OC-INICIAL",
       "proveedor": 5,
+      "estado": "Completada",
+      "evidencia": null
+    },
+    {
+      "id": 11,
+      "numero": "OC-927",
+      "proveedor": 3,
+      "estado": "Completada",
+      "evidencia": null
+    },
+    {
+      "id": 12,
+      "numero": "OC-926",
+      "proveedor": 1,
       "estado": "Completada",
       "evidencia": null
     }
