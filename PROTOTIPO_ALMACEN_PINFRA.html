@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almacén PINFRA - Prototipo de Navegación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #003366;
+            --color-primary-light: #0066CC;
+            --color-primary-lighter: #3399FF;
+            --color-success: #27ae60;
+            --color-warning: #f39c12;
+            --color-danger: #dc3545;
+            --color-info: #17a2b8;
+            --color-light: #ecf0f1;
+            --color-dark: #2c3e50;
+            --color-gold: #d4a574;
+            --color-gray: #95a5a6;
+            --color-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--color-dark);
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: var(--color-white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding-top: 100px;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 99;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--color-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: var(--color-primary-light);
+            padding-left: 2rem;
+        }
+
+        .sidebar-menu a.active {
+            background-color: var(--color-primary-light);
+            border-left: 4px solid var(--color-gold);
+            padding-left: 1.2rem;
+        }
+
+        .sidebar-menu .icon {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 280px;
+            margin-top: 70px;
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--color-primary-light);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--color-success);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--color-warning);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--color-danger);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        /* ===== SECCIONES CON TÍTULOS ===== */
+        .section {
+            background-color: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        table thead {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* ===== BADGES/ESTADOS ===== */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #d4edda;
+            color: var(--color-success);
+        }
+
+        .badge-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background-color: #f8d7da;
+            color: var(--color-danger);
+        }
+
+        .badge-info {
+            background-color: #d1ecf1;
+            color: var(--color-info);
+        }
+
+        .badge-primary {
+            background-color: #cfe2ff;
+            color: var(--color-primary);
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.3);
+        }
+
+        .btn-success {
+            background-color: var(--color-success);
+            color: var(--color-white);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-warning {
+            background-color: var(--color-warning);
+            color: var(--color-white);
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger {
+            background-color: var(--color-danger);
+            color: var(--color-white);
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-gray);
+            color: var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* ===== MODALES ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--color-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-gray);
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--color-danger);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 5px rgba(0, 51, 102, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* ===== BÚSQUEDA Y FILTROS ===== */
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding-top: 0;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+                margin-top: 0;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            <span>Almacén PINFRA</span>
+        </div>
+        <div class="user-info">
+            <span id="userDisplay">Juan García - Gerente</span>
+            <div class="user-avatar">JG</div>
+        </div>
+    </div>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li>
+                    <a class="menu-link active" data-page="dashboard">
+                        <span class="icon">📊</span>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-link" data-page="inventario">
+                        <span class="icon">📦</span>Inventario
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-link" data-page="requisiciones">
+                        <span class="icon">📋</span>Requisiciones
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-link" data-page="compras">
+                        <span class="icon">🛒</span>Compras
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-link" data-page="usuarios">
+                        <span class="icon">👥</span>Usuarios
+                    </a>
+                </li>
+                <li>
+                    <a class="menu-link" data-page="reportes">
+                        <span class="icon">📈</span>Reportes
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content">
+            <!-- ===== DASHBOARD ===== -->
+            <div id="dashboard" class="page active">
+                <h1 class="dashboard-title">Dashboard</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card success">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-label">Productos en Stock</div>
+                        <div class="stat-value">1,245</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-label">Stock Bajo</div>
+                        <div class="stat-value">47</div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-label">Requisiciones Pendientes</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-label">Sin Stock</div>
+                        <div class="stat-value">8</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        Últimas Requisiciones
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Solicitante</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#REQ-2026-001</td>
+                                    <td>Carlos Mendoza</td>
+                                    <td>2026-01-11</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                    <td><button class="btn btn-primary btn-sm">Ver</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#REQ-2026-002</td>
+                                    <td>María García</td>
+                                    <td>2026-01-11</td>
+                                    <td><span class="badge badge-warning">Pendiente</span></td>
+                                    <td><button class="btn btn-primary btn-sm">Ver</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#REQ-2026-003</td>
+                                    <td>Juan López</td>
+                                    <td>2026-01-10</td>
+                                    <td><span class="badge badge-info">Aprobada</span></td>
+                                    <td><button class="btn btn-primary btn-sm">Ver</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== INVENTARIO ===== -->
+            <div id="inventario" class="page">
+                <h1 class="dashboard-title">Gestión de Inventario</h1>
+                
+                <div class="section">
+                    <div class="section-title">
+                        Productos en Stock
+                        <button class="btn btn-primary" onclick="openModal('modalProducto')">+ Nuevo Producto</button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" id="searchProducto" placeholder="Buscar producto por nombre o SKU...">
+                        <button class="btn btn-secondary">Buscar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Stock Actual</th>
+                                    <th>Stock Mínimo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PROD-001</td>
+                                    <td>Tornillo Acero M10</td>
+                                    <td>Tornillería</td>
+                                    <td>450</td>
+                                    <td>100</td>
+                                    <td><span class="badge badge-success">OK</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalProducto')">Editar</button>
+                                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PROD-002</td>
+                                    <td>Tuerca Acero M10</td>
+                                    <td>Tornillería</td>
+                                    <td>85</td>
+                                    <td>100</td>
+                                    <td><span class="badge badge-warning">Bajo</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalProducto')">Editar</button>
+                                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PROD-003</td>
+                                    <td>Cable Eléctrico 2.5mm</td>
+                                    <td>Eléctricos</td>
+                                    <td>0</td>
+                                    <td>50</td>
+                                    <td><span class="badge badge-danger">Sin Stock</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalProducto')">Editar</button>
+                                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PROD-004</td>
+                                    <td>Pintura Industrial 20L</td>
+                                    <td>Pintura</td>
+                                    <td>23</td>
+                                    <td>10</td>
+                                    <td><span class="badge badge-success">OK</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalProducto')">Editar</button>
+                                            <button class="btn btn-danger btn-sm">Eliminar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== REQUISICIONES ===== -->
+            <div id="requisiciones" class="page">
+                <h1 class="dashboard-title">Gestión de Requisiciones</h1>
+                
+                <div class="section">
+                    <div class="section-title">
+                        Solicitudes de Requisiciones
+                        <button class="btn btn-primary" onclick="openModal('modalRequisicion')">+ Nueva Requisición</button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar requisición...">
+                        <select style="flex: 0 0 150px;">
+                            <option>Todos los Estados</option>
+                            <option>Pendiente</option>
+                            <option>Aprobada</option>
+                            <option>Completada</option>
+                            <option>Rechazada</option>
+                        </select>
+                        <button class="btn btn-secondary">Filtrar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Solicitante</th>
+                                    <th>Departamento</th>
+                                    <th>Fecha Solicitud</th>
+                                    <th>Cantidad Ítems</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#REQ-2026-001</td>
+                                    <td>Carlos Mendoza</td>
+                                    <td>Producción</td>
+                                    <td>2026-01-11</td>
+                                    <td>5</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalRequisicion')">Ver</button>
+                                            <button class="btn btn-secondary btn-sm">Imprimir</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#REQ-2026-002</td>
+                                    <td>María García</td>
+                                    <td>Mantenimiento</td>
+                                    <td>2026-01-11</td>
+                                    <td>3</td>
+                                    <td><span class="badge badge-warning">Pendiente</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalRequisicion')">Ver</button>
+                                            <button class="btn btn-success btn-sm">Aprobar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#REQ-2026-003</td>
+                                    <td>Juan López</td>
+                                    <td>Almacén</td>
+                                    <td>2026-01-10</td>
+                                    <td>8</td>
+                                    <td><span class="badge badge-info">Aprobada</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalRequisicion')">Ver</button>
+                                            <button class="btn btn-secondary btn-sm">Imprimir</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== COMPRAS ===== -->
+            <div id="compras" class="page">
+                <h1 class="dashboard-title">Gestión de Compras</h1>
+                
+                <div class="section">
+                    <div class="section-title">
+                        Órdenes de Compra
+                        <button class="btn btn-primary" onclick="openModal('modalCompra')">+ Nueva Orden</button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar orden de compra...">
+                        <select style="flex: 0 0 150px;">
+                            <option>Todos los Estados</option>
+                            <option>Borrador</option>
+                            <option>Pendiente</option>
+                            <option>Completada</option>
+                            <option>Anulada</option>
+                        </select>
+                        <button class="btn btn-secondary">Filtrar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Número OC</th>
+                                    <th>Proveedor</th>
+                                    <th>Fecha Orden</th>
+                                    <th>Monto Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#OC-2026-0045</td>
+                                    <td>Distribuidora ABC S.A.</td>
+                                    <td>2026-01-11</td>
+                                    <td>$5,250.00</td>
+                                    <td><span class="badge badge-success">Completada</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalCompra')">Ver</button>
+                                            <button class="btn btn-secondary btn-sm">Recibir</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#OC-2026-0046</td>
+                                    <td>Proveedora Industrial XYZ</td>
+                                    <td>2026-01-10</td>
+                                    <td>$8,750.00</td>
+                                    <td><span class="badge badge-warning">Pendiente</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalCompra')">Ver</button>
+                                            <button class="btn btn-warning btn-sm">Editar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#OC-2026-0044</td>
+                                    <td>Ferretería del Centro</td>
+                                    <td>2026-01-09</td>
+                                    <td>$3,125.00</td>
+                                    <td><span class="badge badge-primary">Borrador</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalCompra')">Ver</button>
+                                            <button class="btn btn-success btn-sm">Enviar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== USUARIOS ===== -->
+            <div id="usuarios" class="page">
+                <h1 class="dashboard-title">Gestión de Usuarios</h1>
+                
+                <div class="section">
+                    <div class="section-title">
+                        Usuarios del Sistema
+                        <button class="btn btn-primary" onclick="openModal('modalUsuario')">+ Nuevo Usuario</button>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar usuario por nombre o email...">
+                        <select style="flex: 0 0 150px;">
+                            <option>Todos los Roles</option>
+                            <option>Administrador</option>
+                            <option>Gerente</option>
+                            <option>Almacenero</option>
+                            <option>Usuario</option>
+                        </select>
+                        <button class="btn btn-secondary">Filtrar</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Departamento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Juan García</td>
+                                    <td>j.garcia@pinfra.com</td>
+                                    <td><span class="badge badge-primary">Administrador</span></td>
+                                    <td>Dirección</td>
+                                    <td><span class="badge badge-success">Activo</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalUsuario')">Editar</button>
+                                            <button class="btn btn-secondary btn-sm">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Carlos Mendoza</td>
+                                    <td>c.mendoza@pinfra.com</td>
+                                    <td><span class="badge badge-info">Gerente</span></td>
+                                    <td>Producción</td>
+                                    <td><span class="badge badge-success">Activo</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalUsuario')">Editar</button>
+                                            <button class="btn btn-secondary btn-sm">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>María García</td>
+                                    <td>m.garcia@pinfra.com</td>
+                                    <td><span class="badge badge-warning">Almacenero</span></td>
+                                    <td>Almacén</td>
+                                    <td><span class="badge badge-success">Activo</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalUsuario')">Editar</button>
+                                            <button class="btn btn-secondary btn-sm">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Juan López</td>
+                                    <td>j.lopez@pinfra.com</td>
+                                    <td><span class="badge badge-primary">Administrador</span></td>
+                                    <td>TI</td>
+                                    <td><span class="badge badge-success">Activo</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-primary btn-sm" onclick="openModal('modalUsuario')">Editar</button>
+                                            <button class="btn btn-secondary btn-sm">Desactivar</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== REPORTES ===== -->
+            <div id="reportes" class="page">
+                <h1 class="dashboard-title">Reportes y Análisis</h1>
+                
+                <div class="section">
+                    <div class="section-title">Reportes Disponibles</div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                        <div style="background: linear-gradient(135deg, var(--color-success) 0%, #20c997 100%); color: white; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Movimientos de Stock</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">Análisis de entradas y salidas</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%); color: white; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📈</div>
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Requisiciones</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">Histórico y estado actual</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, var(--color-warning) 0%, #fd7e14 100%); color: white; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💰</div>
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Compras</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">Órdenes por período</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, var(--color-info) 0%, #5dcdda 100%); color: white; padding: 1.5rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Inventario Final</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">Valoración de stock</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Exportar Reportes</div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="alert('Descargando reporte en PDF...')">📄 Descargar PDF</button>
+                        <button class="btn btn-success" onclick="alert('Descargando reporte en Excel...')">📊 Descargar Excel</button>
+                        <button class="btn btn-warning" onclick="alert('Enviando reporte por email...')">📧 Enviar por Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALES ===== -->
+
+    <!-- Modal Producto -->
+    <div id="modalProducto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo/Editar Producto</h2>
+                <button class="close-btn" onclick="closeModal('modalProducto')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" placeholder="Ej: PROD-001">
+            </div>
+            <div class="form-group">
+                <label>Nombre del Producto</label>
+                <input type="text" placeholder="Nombre completo del producto">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select>
+                        <option>Tornillería</option>
+                        <option>Eléctricos</option>
+                        <option>Pintura</option>
+                        <option>Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Unidad de Medida</label>
+                    <select>
+                        <option>Unidad</option>
+                        <option>Kg</option>
+                        <option>Litro</option>
+                        <option>Metro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Stock Actual</label>
+                    <input type="number" placeholder="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Stock Mínimo</label>
+                    <input type="number" placeholder="0" value="0">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Costo Unitario</label>
+                    <input type="number" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Precio Venta</label>
+                    <input type="number" placeholder="0.00" step="0.01">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalProducto')">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Producto guardado exitosamente!'); closeModal('modalProducto')">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Requisición -->
+    <div id="modalRequisicion" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nueva/Editar Requisición</h2>
+                <button class="close-btn" onclick="closeModal('modalRequisicion')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Número de Requisición</label>
+                <input type="text" placeholder="Auto-generado" disabled value="#REQ-2026-004">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Solicitante</label>
+                    <input type="text" placeholder="Nombre del solicitante">
+                </div>
+                <div class="form-group">
+                    <label>Departamento</label>
+                    <select>
+                        <option>Producción</option>
+                        <option>Mantenimiento</option>
+                        <option>Almacén</option>
+                        <option>Oficina</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Descripción de Ítems</label>
+                <textarea placeholder="Detalle los productos solicitados..." rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Fecha Requerida</label>
+                <input type="date">
+            </div>
+            <div class="form-group">
+                <label>Observaciones</label>
+                <textarea placeholder="Observaciones adicionales..." rows="3"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalRequisicion')">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Requisición creada exitosamente!'); closeModal('modalRequisicion')">Crear Requisición</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Compra -->
+    <div id="modalCompra" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nueva/Editar Orden de Compra</h2>
+                <button class="close-btn" onclick="closeModal('modalCompra')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Número OC</label>
+                <input type="text" placeholder="Auto-generado" disabled value="#OC-2026-0047">
+            </div>
+            <div class="form-group">
+                <label>Proveedor</label>
+                <select>
+                    <option>Distribuidora ABC S.A.</option>
+                    <option>Proveedora Industrial XYZ</option>
+                    <option>Ferretería del Centro</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Detalle de Productos</label>
+                <textarea placeholder="Productos a comprar con cantidades..." rows="4"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Monto Total Estimado</label>
+                    <input type="number" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Condición de Pago</label>
+                    <select>
+                        <option>Contado</option>
+                        <option>Crédito 30 días</option>
+                        <option>Crédito 60 días</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Observaciones</label>
+                <textarea placeholder="Observaciones especiales..." rows="3"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalCompra')">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Orden de compra creada exitosamente!'); closeModal('modalCompra')">Crear Orden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Usuario -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nuevo/Editar Usuario</h2>
+                <button class="close-btn" onclick="closeModal('modalUsuario')">&times;</button>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" placeholder="Nombre completo">
+                </div>
+                <div class="form-group">
+                    <label>Apellido</label>
+                    <input type="text" placeholder="Apellido">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="usuario@pinfra.com">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" placeholder="nombre.apellido">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="text" placeholder="Generar contraseña">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select>
+                        <option>Administrador</option>
+                        <option>Gerente</option>
+                        <option>Almacenero</option>
+                        <option>Usuario</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Departamento</label>
+                    <select>
+                        <option>Dirección</option>
+                        <option>Producción</option>
+                        <option>Almacén</option>
+                        <option>TI</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" placeholder="+56 9 1234 5678">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modalUsuario')">Cancelar</button>
+                <button class="btn btn-primary" onclick="alert('Usuario creado/actualizado exitosamente!'); closeModal('modalUsuario')">Guardar Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegación entre páginas
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remover clase active de todos los enlaces
+                document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Ocultar todas las páginas
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                
+                // Mostrar página seleccionada
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+
+        // Manejo de modales
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+            }
+        });
+
+        // Búsqueda en tablas
+        document.getElementById('searchProducto')?.addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const tableRows = document.querySelectorAll('#inventario table tbody tr');
+            
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Animación al cargar
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
