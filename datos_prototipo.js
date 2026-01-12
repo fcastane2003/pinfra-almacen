@@ -9,7 +9,7 @@ const DATOS_SISTEMA = {
       "id": 1,
       "sku": "PROD-001",
       "nombre": "Aceite lustrador para madera atomizador",
-      "stock": "2.50",
+      "stock": "5.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -23,7 +23,7 @@ const DATOS_SISTEMA = {
       "id": 3,
       "sku": "PROD-003",
       "nombre": "Ajax amonia (g)",
-      "stock": "43.00",
+      "stock": "49.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -65,7 +65,7 @@ const DATOS_SISTEMA = {
       "id": 9,
       "sku": "PROD-009",
       "nombre": "Bolsa chica 20r 24x24",
-      "stock": "11867.00",
+      "stock": "12000.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -128,7 +128,7 @@ const DATOS_SISTEMA = {
       "id": 18,
       "sku": "PROD-018",
       "nombre": "Cloralex",
-      "stock": "42.00",
+      "stock": "43.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -198,7 +198,7 @@ const DATOS_SISTEMA = {
       "id": 28,
       "sku": "PROD-028",
       "nombre": "Fabuloso",
-      "stock": "29.00",
+      "stock": "30.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -219,7 +219,7 @@ const DATOS_SISTEMA = {
       "id": 31,
       "sku": "PROD-031",
       "nombre": "Fibra Verde",
-      "stock": "68.00",
+      "stock": "69.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -268,7 +268,7 @@ const DATOS_SISTEMA = {
       "id": 38,
       "sku": "PROD-038",
       "nombre": "Hipoclorito al 10%",
-      "stock": "72.00",
+      "stock": "77.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -282,7 +282,7 @@ const DATOS_SISTEMA = {
       "id": 40,
       "sku": "PROD-040",
       "nombre": "Jabon con cloro (g)",
-      "stock": "43.00",
+      "stock": "45.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -303,7 +303,7 @@ const DATOS_SISTEMA = {
       "id": 43,
       "sku": "PROD-043",
       "nombre": "Jabon para trastes (g)",
-      "stock": "30.00",
+      "stock": "32.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -331,7 +331,7 @@ const DATOS_SISTEMA = {
       "id": 47,
       "sku": "PROD-047",
       "nombre": "Limpiador multiusos (fabuloso g)",
-      "stock": "4.00",
+      "stock": "10.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -457,7 +457,7 @@ const DATOS_SISTEMA = {
       "id": 65,
       "sku": "PROD-065",
       "nombre": "Papel Higienico (Rollo) Dalia",
-      "stock": "33.00",
+      "stock": "93.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -471,14 +471,14 @@ const DATOS_SISTEMA = {
       "id": 67,
       "sku": "PROD-067",
       "nombre": "Pastillas media luna sanitisantes",
-      "stock": "42.00",
+      "stock": "61.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 68,
       "sku": "PROD-068",
       "nombre": "Pino del Bosque",
-      "stock": "4.00",
+      "stock": "9.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
@@ -513,28 +513,28 @@ const DATOS_SISTEMA = {
       "id": 73,
       "sku": "PROD-073",
       "nombre": "Tapete anti salpicadura",
-      "stock": "12.00",
+      "stock": "20.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 74,
       "sku": "PROD-074",
       "nombre": "Toalla (Rollo) PETALO",
-      "stock": "118.00",
+      "stock": "148.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 75,
       "sku": "PROD-075",
       "nombre": "Bolsa Alta 50r 60x60",
-      "stock": "1544.00",
+      "stock": "1625.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
       "id": 76,
       "sku": "PROD-076",
       "nombre": "Jabón Líquido para manos Rojo (g)",
-      "stock": "50.00",
+      "stock": "60.00",
       "categoria": "<CategoriaProducto 1>"
     },
     {
