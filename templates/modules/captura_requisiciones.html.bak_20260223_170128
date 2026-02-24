@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Captura de Requisiciones - PINFRA</title>
+
+    <!-- Favicon -->
+
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+
+    <link rel="apple-touch-icon" href="/static/images/logo.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+
+        :root {
+
+            --primary: #003366;
+
+            --primary-light: #0066CC;
+
+            --primary-dark: #002244;
+
+            --success: #28a745;
+
+            --warning: #ffc107;
+
+            --danger: #dc3545;
+
+            --gray-light: #f8f9fa;
+
+            --shadow: 0 4px 15px rgba(0,51,102,0.15);
+
+        }
+
+
+
+        * {
+
+            box-sizing: border-box;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Segoe UI', system-ui, sans-serif;
+
+            background: linear-gradient(135deg, #f0f4f8 0%, #e1e8f0 100%);
+
+            min-height: 100vh;
+
+            padding: 0;
+
+            margin: 0;
+
+        }
+
+
+
+        /* ===== HEADER CORPORATIVO PINFRA ===== */
+
+        .header-requisicion {
+
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+
+            color: white;
+
+            padding: 12px 20px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            box-shadow: 0 4px 20px rgba(0,51,102,0.3);
+
+            border-bottom: 3px solid var(--primary-dark);
+
+        }
+
+
+
+        .header-requisicion .logo-container {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+
+        .header-requisicion .logo-img {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 10px;
+
+            background: white;
+
+            padding: 3px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+
+        }
+
+
+
+        .header-requisicion .brand-text {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+
+        .header-requisicion .brand-name {
+
+            font-size: 1.1rem;
+
+            font-weight: 700;
+
+            letter-spacing: 0.5px;
+
+            margin: 0;
+
+        }
+
+
+
+        .header-requisicion .brand-subtitle {
+
+            font-size: 0.7rem;
+
+            opacity: 0.85;
+
+            font-weight: 500;
+
+        }
+
+
+
+        .header-requisicion h1 {
+
+            font-size: 1.3rem;
+
+            margin: 0;
+
+            font-weight: 600;
+
+        }
+
+
+
+        .header-requisicion .badge {
+
+            font-size: 0.75rem;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+        }
+
+
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+
+        .main-container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 15px;
+
+        }
+
+
+
+        /* ===== SECCIÓN INFO RÁPIDA ===== */
+
+        .info-rapida {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: var(--shadow);
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+        }
+
+
+
+        .info-rapida .campo {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+
+        .info-rapida label {
+
+            font-size: 0.7rem;
+
+            color: #666;
+
+            text-transform: uppercase;
+
+            font-weight: 600;
+
+            margin-bottom: 3px;
+
+        }
+
+
+
+        .info-rapida select,
+
+        .info-rapida input {
+
+            border: 2px solid #e0e0e0;
+
+            border-radius: 8px;
+
+            padding: 10px 12px;
+
+            font-size: 1rem;
+
+            font-weight: 500;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .info-rapida select:focus,
+
+        .info-rapida input:focus {
+
+            border-color: var(--primary-light);
+
+            outline: none;
+
+            box-shadow: 0 0 0 3px rgba(0,102,204,0.2);
+
+        }
+
+
+
+        /* ===== BUSCADOR DE PRODUCTOS (ESTRELLA) ===== */
+
+        .buscador-container {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+
+        .buscador-titulo {
+
+            font-size: 0.8rem;
+
+            color: var(--primary);
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+
+        .buscador-input-wrapper {
+
+            position: relative;
+
+        }
+
+
+
+        .buscador-input {
+
+            width: 100%;
+
+            padding: 15px 50px 15px 20px;
+
+            font-size: 1.1rem;
+
+            border: 3px solid var(--primary);
+
+            border-radius: 50px;
+
+            background: var(--gray-light);
+
+            transition: all 0.3s;
+
+        }
+
+
+
+        .buscador-input:focus {
+
+            outline: none;
+
+            box-shadow: 0 0 0 4px rgba(0,51,102,0.2);
+
+            background: white;
+
+        }
+
+
+
+        .buscador-input::placeholder {
+
+            color: #999;
+
+        }
+
+
+
+        .buscador-icon {
+
+            position: absolute;
+
+            right: 18px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: var(--primary);
+
+            font-size: 1.3rem;
+
+        }
+
+
+
+        .buscador-limpiar {
+
+            position: absolute;
+
+            right: 50px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: none;
+
+            border: none;
+
+            color: #999;
+
+            font-size: 1.2rem;
+
+            cursor: pointer;
+
+            display: none;
+
+        }
+
+
+
+        .buscador-limpiar.visible {
+
+            display: block;
+
+        }
+
+
+
+        /* ===== RESULTADOS DE BÚSQUEDA ===== */
+
+        .resultados-busqueda {
+
+            max-height: 300px;
+
+            overflow-y: auto;
+
+            margin-top: 10px;
+
+            border-radius: 12px;
+
+            display: none;
+
+        }
+
+
+
+        .resultados-busqueda.activo {
+
+            display: block;
+
+        }
+
+
+
+        .producto-resultado {
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 12px 15px;
+
+            background: var(--gray-light);
+
+            border-bottom: 1px solid #e0e0e0;
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+            gap: 12px;
+
+        }
+
+
+
+        .producto-resultado:first-child {
+
+            border-radius: 12px 12px 0 0;
+
+        }
+
+
+
+        .producto-resultado:last-child {
+
+            border-radius: 0 0 12px 12px;
+
+            border-bottom: none;
+
+        }
+
+
+
+        .producto-resultado:hover,
+
+        .producto-resultado:active {
+
+            background: #e3f2fd;
+
+            transform: scale(1.01);
+
+        }
+
+
+
+        .producto-resultado .icono-add {
+
+            width: 40px;
+
+            height: 40px;
+
+            background: var(--success);
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 1.2rem;
+
+            flex-shrink: 0;
+
+        }
+
+
+
+        .producto-resultado .info {
+
+            flex: 1;
+
+            min-width: 0;
+
+        }
+
+
+
+        .producto-resultado .sku {
+
+            font-size: 0.7rem;
+
+            color: var(--primary);
+
+            font-weight: 700;
+
+            background: rgba(0,51,102,0.1);
+
+            padding: 2px 6px;
+
+            border-radius: 4px;
+
+            display: inline-block;
+
+        }
+
+
+
+        .producto-resultado .nombre {
+
+            font-weight: 600;
+
+            font-size: 0.95rem;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+
+        .producto-resultado .stock {
+
+            font-size: 0.75rem;
+
+            color: #666;
+
+        }
+
+
+
+        .producto-resultado .stock.bajo {
+
+            color: var(--danger);
+
+        }
+
+
+
+        /* ===== ACCESO RÁPIDO POR CATEGORÍAS ===== */
+
+        .categorias-rapidas {
+
+            display: flex;
+
+            gap: 8px;
+
+            overflow-x: auto;
+
+            padding: 10px 0;
+
+            -webkit-overflow-scrolling: touch;
+
+            scrollbar-width: none;
+
+        }
+
+
+
+        .categorias-rapidas::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+
+
+        .categoria-chip {
+
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+
+            color: white;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+            border: none;
+
+        }
+
+
+
+        .categoria-chip:hover,
+
+        .categoria-chip.activo {
+
+            transform: scale(1.05);
+
+            box-shadow: 0 4px 12px rgba(0,51,102,0.3);
+
+        }
+
+
+
+        .categoria-chip i {
+
+            margin-right: 5px;
+
+        }
+
+
+
+        /* ===== PRODUCTOS SELECCIONADOS ===== */
+
+        .productos-seleccionados {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+
+        .productos-titulo {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+
+        .productos-titulo h3 {
+
+            font-size: 0.85rem;
+
+            color: var(--primary);
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            margin: 0;
+
+        }
+
+
+
+        .contador-productos {
+
+            background: var(--primary);
+
+            color: white;
+
+            padding: 4px 12px;
+
+            border-radius: 20px;
+
+            font-size: 0.8rem;
+
+            font-weight: 600;
+
+        }
+
+
+
+        .lista-productos {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+        }
+
+
+
+        .producto-card {
+
+            background: linear-gradient(to right, #f8f9fa 0%, white 100%);
+
+            border: 1px solid #e0e0e0;
+
+            border-radius: 12px;
+
+            padding: 12px;
+
+            display: grid;
+
+            grid-template-columns: 1fr auto auto;
+
+            gap: 10px;
+
+            align-items: center;
+
+            transition: all 0.3s;
+
+            animation: slideIn 0.3s ease;
+
+        }
+
+
+
+        @keyframes slideIn {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateX(-20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateX(0);
+
+            }
+
+        }
+
+
+
+        .producto-card:hover {
+
+            border-color: var(--primary-light);
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+        }
+
+
+
+        .producto-card .info-producto {
+
+            min-width: 0;
+
+        }
+
+
+
+        .producto-card .sku-badge {
+
+            font-size: 0.65rem;
+
+            background: rgba(0,51,102,0.1);
+
+            color: var(--primary);
+
+            padding: 2px 6px;
+
+            border-radius: 4px;
+
+            font-weight: 700;
+
+        }
+
+
+
+        .producto-card .nombre-producto {
+
+            font-weight: 600;
+
+            font-size: 0.9rem;
+
+            margin-top: 2px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+        }
+
+
+
+        .producto-card .unidad-producto {
+
+            font-size: 0.75rem;
+
+            color: #666;
+
+        }
+
+
+
+        /* Control de cantidad estilo moderno */
+
+        .cantidad-control {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0;
+
+            background: var(--gray-light);
+
+            border-radius: 25px;
+
+            padding: 4px;
+
+        }
+
+
+
+        .cantidad-btn {
+
+            width: 36px;
+
+            height: 36px;
+
+            border: none;
+
+            background: var(--primary);
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 1.2rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .cantidad-btn:hover {
+
+            background: var(--primary-light);
+
+            transform: scale(1.1);
+
+        }
+
+
+
+        .cantidad-btn:active {
+
+            transform: scale(0.95);
+
+        }
+
+
+
+        .cantidad-btn.menos {
+
+            background: #6c757d;
+
+        }
+
+
+
+        .cantidad-input {
+
+            width: 50px;
+
+            text-align: center;
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 1.1rem;
+
+            font-weight: 700;
+
+            color: var(--primary);
+
+        }
+
+
+
+        .cantidad-input:focus {
+
+            outline: none;
+
+        }
+
+
+
+        .btn-eliminar {
+
+            width: 36px;
+
+            height: 36px;
+
+            border: none;
+
+            background: rgba(220,53,69,0.1);
+
+            color: var(--danger);
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .btn-eliminar:hover {
+
+            background: var(--danger);
+
+            color: white;
+
+            transform: scale(1.1);
+
+        }
+
+
+
+        /* Estado vacío */
+
+        .estado-vacio {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #999;
+
+        }
+
+
+
+        .estado-vacio i {
+
+            font-size: 3rem;
+
+            margin-bottom: 10px;
+
+            opacity: 0.5;
+
+        }
+
+
+
+        .estado-vacio p {
+
+            margin: 0;
+
+            font-size: 0.9rem;
+
+        }
+
+
+
+        /* ===== OBSERVACIONES ===== */
+
+        .observaciones-container {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-bottom: 80px;
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+
+        .observaciones-container label {
+
+            font-size: 0.8rem;
+
+            color: var(--primary);
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            display: block;
+
+            margin-bottom: 8px;
+
+        }
+
+
+
+        .observaciones-container textarea {
+
+            width: 100%;
+
+            border: 2px solid #e0e0e0;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            font-size: 0.95rem;
+
+            resize: none;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .observaciones-container textarea:focus {
+
+            border-color: var(--primary-light);
+
+            outline: none;
+
+        }
+
+
+
+        /* ===== FOOTER FIJO CON ACCIONES ===== */
+
+        .footer-acciones {
+
+            position: fixed;
+
+            bottom: 0;
+
+            left: 0;
+
+            right: 0;
+
+            background: white;
+
+            padding: 12px 20px;
+
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+
+            display: flex;
+
+            gap: 10px;
+
+            z-index: 100;
+
+        }
+
+
+
+        .btn-cancelar-footer {
+
+            flex: 1;
+
+            padding: 14px;
+
+            background: #f8f9fa;
+
+            border: 2px solid #dee2e6;
+
+            border-radius: 10px;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            color: #666;
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .btn-cancelar-footer:hover {
+
+            background: #e9ecef;
+
+        }
+
+
+
+        .btn-guardar-footer {
+
+            flex: 2;
+
+            padding: 14px;
+
+            background: linear-gradient(135deg, var(--success) 0%, #218838 100%);
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+        }
+
+
+
+        .btn-guardar-footer:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+
+        }
+
+
+
+        .btn-guardar-footer:active {
+
+            transform: translateY(0);
+
+        }
+
+
+
+        .btn-guardar-footer:disabled {
+
+            background: #ccc;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+            box-shadow: none;
+
+        }
+
+
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (min-width: 768px) {
+
+            .info-rapida {
+
+                grid-template-columns: repeat(4, 1fr);
+
+            }
+
+
+
+            .producto-card {
+
+                grid-template-columns: 2fr 1fr auto auto;
+
+            }
+
+
+
+            .main-container {
+
+                padding: 20px;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 480px) {
+
+            .producto-card {
+
+                grid-template-columns: 1fr;
+
+                gap: 8px;
+
+            }
+
+
+
+            .producto-card .acciones-producto {
+
+                display: flex;
+
+                justify-content: space-between;
+
+                width: 100%;
+
+            }
+
+
+
+            .cantidad-control {
+
+                flex: 1;
+
+            }
+
+
+
+            .header-requisicion h1 {
+
+                font-size: 1.1rem;
+
+            }
+
+        }
+
+
+
+        /* ===== ANIMACIONES ===== */
+
+        .shake {
+
+            animation: shake 0.5s ease;
+
+        }
+
+
+
+        @keyframes shake {
+
+            0%, 100% { transform: translateX(0); }
+
+            25% { transform: translateX(-5px); }
+
+            75% { transform: translateX(5px); }
+
+        }
+
+
+
+        .pulse {
+
+            animation: pulse 0.3s ease;
+
+        }
+
+
+
+        @keyframes pulse {
+
+            0% { transform: scale(1); }
+
+            50% { transform: scale(1.05); }
+
+            100% { transform: scale(1); }
+
+        }
+
+
+
+        /* ===== TOAST NOTIFICACIONES ===== */
+
+        .toast-custom {
+
+            position: fixed;
+
+            bottom: 90px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            background: var(--primary);
+
+            color: white;
+
+            padding: 12px 24px;
+
+            border-radius: 25px;
+
+            font-size: 0.9rem;
+
+            font-weight: 500;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+            z-index: 200;
+
+            opacity: 0;
+
+            transition: all 0.3s;
+
+        }
+
+
+
+        .toast-custom.mostrar {
+
+            opacity: 1;
+
+            bottom: 100px;
+
+        }
+
+
+
+        .toast-custom.success {
+
+            background: var(--success);
+
+        }
+
+
+
+        .toast-custom.error {
+
+            background: var(--danger);
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header Corporativo PINFRA -->
+
+    <header class="header-requisicion">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div class="logo-container">
+
+                <button onclick="volverAlListado()" class="btn btn-outline-light btn-sm me-2" title="Volver al listado">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                </button>
+
+                <img src="/static/images/logo.png" alt="PINFRA" class="logo-img">
+
+                <div class="brand-text">
+
+                    <span class="brand-name">REQUISICIÓN</span>
+
+                    <span class="brand-subtitle" id="nombreUsuario">Cargando...</span>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+
+                <span class="badge bg-warning text-dark">
+
+                    <i class="fas fa-calendar me-1"></i>
+
+                    <span id="fechaHoy">23/12/2025</span>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="main-container">
+
+        <!-- Info Rápida -->
+
+        <div class="info-rapida">
+
+            <div class="campo">
+
+                <label><i class="fas fa-sun me-1"></i>Turno</label>
+
+                <select id="turno">
+
+                    <option value="">Seleccionar...</option>
+
+                    <option value="Matutino">☀️ Matutino</option>
+
+                    <option value="Vespertino">🌅 Vespertino</option>
+
+                    <option value="Nocturno">🌙 Nocturno</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label><i class="fas fa-map-marker-alt me-1"></i>Destino</label>
+
+                <input type="text" id="destino" placeholder="Ej: P1, E1, PB">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Buscador de Productos -->
+
+        <div class="buscador-container">
+
+            <!-- Categorías rápidas - deshabilitadas temporalmente
+
+            <div class="categorias-rapidas">
+
+            </div>
+
+            -->
+
+            
+
+            <div class="buscador-input-wrapper">
+
+                <input type="text" 
+
+                       id="buscadorProducto" 
+
+                       class="buscador-input" 
+
+                       placeholder="Escribe SKU o nombre del producto..."
+
+                       autocomplete="off">
+
+                <button class="buscador-limpiar" onclick="limpiarBusqueda()">
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+                <i class="fas fa-search buscador-icon"></i>
+
+            </div>
+
+
+
+            <!-- Resultados -->
+
+            <div id="resultadosBusqueda" class="resultados-busqueda">
+
+                <!-- Se llena dinámicamente -->
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Productos Seleccionados -->
+
+        <div class="productos-seleccionados">
+
+            <div class="productos-titulo">
+
+                <h3><i class="fas fa-shopping-cart me-2"></i>Productos Solicitados</h3>
+
+                <span class="contador-productos" id="contadorProductos">0 items</span>
+
+            </div>
+
+
+
+            <div id="listaProductos" class="lista-productos">
+
+                <div class="estado-vacio" id="estadoVacio">
+
+                    <i class="fas fa-box-open"></i>
+
+                    <p>Busca y agrega productos arriba</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Observaciones -->
+
+        <div class="observaciones-container">
+
+            <label><i class="fas fa-sticky-note me-1"></i>Observaciones (Opcional)</label>
+
+            <textarea id="observaciones" rows="2" placeholder="Notas adicionales..."></textarea>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Footer con acciones -->
+
+    <div class="footer-acciones">
+
+        <button class="btn-cancelar-footer" onclick="cancelarRequisicion()">
+
+            <i class="fas fa-times me-1"></i>Cancelar
+
+        </button>
+
+        <button class="btn-guardar-footer" id="btnGuardar" onclick="guardarRequisicion()" disabled>
+
+            <i class="fas fa-paper-plane"></i>
+
+            <span>Enviar Requisición</span>
+
+        </button>
+
+    </div>
+
+
+
+    <!-- Toast -->
+
+    <div id="toast" class="toast-custom"></div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // ===== CONFIGURACIÓN API =====
+
+        const API_BASE = '/api';
+
+        let productosInventario = [];
+
+        let productosSeleccionados = [];
+
+        let categoriaActual = 'todos';
+
+        let categoriasDisponibles = [];
+
+        let debounceTimer = null;
+
+
+
+        // Productos que permiten cantidades decimales (a granel)
+
+        const UNIDADES_GRANEL = ['Lt', 'Litro', 'Kg', 'Kilogramo', 'ml', 'Mililitro', 'Mt', 'Metro', 'Galon', 'Galón'];
+
+        const SKUS_GRANEL = ['PROD-040']; // Jabón con Cloro específicamente
+
+
+
+        // ===== FUNCIÓN PARA VOLVER AL LISTADO =====
+
+        function volverAlListado() {
+
+            const token = localStorage.getItem('token');
+
+            if (token) {
+
+                window.location.href = `/requisiciones?token=${token}`;
+
+            } else {
+
+                window.location.href = '/login';
+
+            }
+
+        }
+
+        // Exponer globalmente
+
+        window.volverAlListado = volverAlListado;
+
+
+
+        // ===== INICIALIZACIÓN =====
+
+        document.addEventListener('DOMContentLoaded', async () => {
+
+            // Cargar nombre de usuario desde localStorage
+
+            try {
+
+                const usuarioData = localStorage.getItem('usuario');
+
+                if (usuarioData) {
+
+                    const usuario = JSON.parse(usuarioData);
+
+                    const nombreUsuario = usuario.nombre || usuario.username || 'Usuario';
+
+                    document.getElementById('nombreUsuario').textContent = nombreUsuario;
+
+                } else {
+
+                    document.getElementById('nombreUsuario').textContent = 'Usuario';
+
+                }
+
+            } catch (e) {
+
+                document.getElementById('nombreUsuario').textContent = 'Usuario';
+
+            }
+
+            
+
+            // Fecha de hoy
+
+            const hoy = new Date();
+
+            document.getElementById('fechaHoy').textContent = hoy.toLocaleDateString('es-MX');
+
+
+
+            // Cargar datos desde API
+
+            await Promise.all([
+
+                cargarTurnos(),
+
+                cargarCategorias(),
+
+                cargarProductos()
+
+            ]);
+
+
+
+            // Event listeners
+
+            const buscador = document.getElementById('buscadorProducto');
+            console.log('📝 Event listener configurado en buscador:', buscador ? 'OK' : 'ERROR');
+            
+            buscador.addEventListener('input', () => {
+                console.log('⌨️ INPUT EVENT - valor:', buscador.value);
+
+                clearTimeout(debounceTimer);
+
+                const termino = buscador.value.trim();
+
+                
+
+                if (termino.length >= 2) {
+                    console.log('  → Programando búsqueda en 300ms...');
+
+                    debounceTimer = setTimeout(() => buscarProductos(), 300);
+
+                } else {
+
+                    document.getElementById('resultadosBusqueda').classList.remove('activo');
+
+                }
+
+                
+
+                document.querySelector('.buscador-limpiar').classList.toggle('visible', termino.length > 0);
+
+            });
+
+            
+
+            buscador.addEventListener('focus', () => {
+
+                if (buscador.value.length >= 2) {
+
+                    buscarProductos();
+
+                }
+
+            });
+
+
+
+            // Cerrar resultados al hacer clic fuera
+
+            document.addEventListener('click', (e) => {
+
+                if (!e.target.closest('.buscador-container')) {
+
+                    document.getElementById('resultadosBusqueda').classList.remove('activo');
+
+                }
+
+            });
+
+        });
+
+
+
+        // ===== CARGAR DATOS DESDE API =====
+
+        async function cargarTurnos() {
+
+            try {
+
+                const token = localStorage.getItem('token');
+
+                const response = await fetch(`${API_BASE}/auth/turnos`, {
+
+                    headers: { 'Authorization': `Bearer ${token}` }
+
+                });
+
+                
+
+                if (response.ok) {
+
+                    const data = await response.json();
+
+                    const turnos = data.turnos || data;
+
+                    
+
+                    const select = document.getElementById('turno');
+
+                    select.innerHTML = '<option value="">Seleccionar...</option>';
+
+                    turnos.forEach(t => {
+
+                        const icon = t.nombre.includes('Matutino') ? '☀️' : 
+
+                                     t.nombre.includes('Vespertino') ? '🌅' : '🌙';
+
+                        select.innerHTML += `<option value="${t.id}">${icon} ${t.nombre}</option>`;
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                console.error('Error cargando turnos:', error);
+
+            }
+
+        }
+
+
+
+        async function cargarCategorias() {
+
+            try {
+
+                const token = localStorage.getItem('token');
+
+                const response = await fetch(`${API_BASE}/inventario/categorias`, {
+
+                    headers: { 'Authorization': `Bearer ${token}` }
+
+                });
+
+                
+
+                if (response.ok) {
+
+                    const data = await response.json();
+
+                    // La API devuelve {data: [...categorias]}
+
+                    categoriasDisponibles = data.data || data.categorias || [];
+
+                    if (!Array.isArray(categoriasDisponibles)) categoriasDisponibles = [];
+
+                    
+
+                    const container = document.querySelector('.categorias-rapidas');
+
+                    // Si el contenedor de categorías no existe, solo guardamos los datos
+
+                    if (!container) {
+
+                        console.log(`📂 ${categoriasDisponibles.length} categorías cargadas (UI deshabilitada)`);
+
+                        return;
+
+                    }
+
+                    
+
+                    const iconos = {
+
+                        'Limpieza': 'fa-broom',
+
+                        'Mantenimiento': 'fa-tools',
+
+                        'Oficina': 'fa-paperclip',
+
+                        'Seguridad': 'fa-hard-hat',
+
+                        'Herramientas': 'fa-wrench',
+
+                        'Electricos': 'fa-bolt'
+
+                    };
+
+                    
+
+                    // Mantener el botón "Todos" y agregar las categorías reales
+
+                    container.innerHTML = `
+
+                        <button class="categoria-chip activo" onclick="filtrarCategoria('todos', this)">
+
+                            <i class="fas fa-th"></i>Todos
+
+                        </button>
+
+                    `;
+
+                    
+
+                    categoriasDisponibles.forEach(cat => {
+
+                        const icono = iconos[cat.nombre] || 'fa-tag';
+
+                        container.innerHTML += `
+
+                            <button class="categoria-chip" onclick="filtrarCategoria('${cat.id}', this)">
+
+                                <i class="fas ${icono}"></i>${cat.nombre}
+
+                            </button>
+
+                        `;
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                console.error('Error cargando categorías:', error);
+
+            }
+
+        }
+
+
+
+        async function cargarProductos() {
+
+            try {
+
+                const token = localStorage.getItem('token');
+
+                const response = await fetch(`${API_BASE}/inventario/productos?per_page=500`, {
+
+                    headers: { 'Authorization': `Bearer ${token}` }
+
+                });
+
+                
+
+                if (response.ok) {
+
+                    const data = await response.json();
+
+                    // La API devuelve {data: [...productos], total: N, pages: N, current_page: N}
+
+                    productosInventario = data.data || data.productos || data.items || [];
+
+                    if (!Array.isArray(productosInventario)) productosInventario = [];
+
+                    console.log(`✅ ${productosInventario.length} productos cargados desde API`);
+
+                }
+
+            } catch (error) {
+
+                console.error('Error cargando productos:', error);
+
+            }
+
+        }
+
+
+
+        // ===== VERIFICAR SI ES PRODUCTO A GRANEL =====
+
+        function esProductoGranel(producto) {
+
+            if (SKUS_GRANEL.includes(producto.sku)) return true;
+
+            const unidad = producto.unidad_medida?.nombre || producto.unidad_medida?.codigo || producto.unidad || '';
+
+            return UNIDADES_GRANEL.some(u => unidad.toLowerCase().includes(u.toLowerCase()));
+
+        }
+
+
+
+        // ===== BÚSQUEDA DE PRODUCTOS =====
+
+        function buscarProductos() {
+
+            const termino = document.getElementById('buscadorProducto').value.toLowerCase().trim();
+
+            const resultadosDiv = document.getElementById('resultadosBusqueda');
+
+            const btnLimpiar = document.querySelector('.buscador-limpiar');
+
+            
+            // DEBUG: Log búsqueda
+            console.log('🔍 BUSCAR PRODUCTOS:');
+            console.log('  - Término:', termino);
+            console.log('  - Total productos inventario:', productosInventario.length);
+            console.log('  - Productos seleccionados:', productosSeleccionados.length, productosSeleccionados.map(p => p.sku));
+
+            btnLimpiar.classList.toggle('visible', termino.length > 0);
+
+
+
+            if (termino.length < 2) {
+
+                resultadosDiv.classList.remove('activo');
+
+                return;
+
+            }
+
+
+
+            // Filtrar productos
+
+            let resultados = productosInventario.filter(p => {
+
+                const coincide = (p.sku && p.sku.toLowerCase().includes(termino)) || 
+
+                                (p.nombre && p.nombre.toLowerCase().includes(termino));
+
+                const enCategoria = categoriaActual === 'todos' || 
+
+                                   p.categoria_id == categoriaActual;
+
+                const noSeleccionado = !productosSeleccionados.find(ps => ps.id === p.id);
+                
+                // DEBUG: Mostrar filtrado de cada producto que coincide
+                if (coincide) {
+                    console.log(`  - ${p.sku}: coincide=${coincide}, enCategoria=${enCategoria}, noSeleccionado=${noSeleccionado}`);
+                }
+
+                return coincide && enCategoria && noSeleccionado;
+
+            }).slice(0, 12);
+            
+            console.log('  - Resultados finales:', resultados.length);
+
+
+
+            // Mostrar resultados
+
+            if (resultados.length > 0) {
+
+                resultadosDiv.innerHTML = resultados.map(p => {
+
+                    const esGranel = esProductoGranel(p);
+
+                    const unidad = p.unidad_medida?.nombre || p.unidad || 'Pza';
+
+                    const stock = p.stock_actual || p.stock || 0;
+
+                    const stockMin = p.stock_minimo || 5;
+
+                    
+
+                    return `
+
+                        <div class="producto-resultado" onclick="agregarProducto(${p.id})">
+
+                            <div class="icono-add">
+
+                                <i class="fas fa-plus"></i>
+
+                            </div>
+
+                            <div class="info">
+
+                                <span class="sku">${p.sku}</span>
+
+                                ${esGranel ? '<span style="background:#ffc107;color:#333;font-size:0.65rem;padding:2px 6px;border-radius:4px;margin-left:5px;font-weight:700;">GRANEL</span>' : ''}
+
+                                <div class="nombre">${p.nombre}</div>
+
+                                <div class="stock ${stock <= stockMin ? 'bajo' : ''}">
+
+                                    📦 Stock: ${stock} ${unidad}${stock <= stockMin ? ' ⚠️' : ''}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }).join('');
+
+                resultadosDiv.classList.add('activo');
+
+            } else {
+
+                resultadosDiv.innerHTML = `
+
+                    <div class="producto-resultado" style="cursor: default; background: #fff3cd;">
+
+                        <div class="info" style="text-align: center; width: 100%;">
+
+                            <i class="fas fa-search" style="color: #856404; font-size: 1.5rem;"></i>
+
+                            <div class="nombre" style="color: #856404;">No se encontraron productos</div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                resultadosDiv.classList.add('activo');
+
+            }
+
+        }
+
+
+
+        function limpiarBusqueda() {
+            document.getElementById('buscadorProducto').value = '';
+            document.getElementById('resultadosBusqueda').classList.remove('activo');
+            document.querySelector('.buscador-limpiar').classList.remove('visible');
+        }
+
+
+
+        function filtrarCategoria(categoria, element) {
+
+            categoriaActual = categoria;
+
+            
+
+            // Actualizar chips activos
+
+            document.querySelectorAll('.categoria-chip').forEach(chip => {
+
+                chip.classList.remove('activo');
+
+            });
+
+            if (element) element.classList.add('activo');
+
+
+
+            // Re-buscar si hay texto
+
+            if (document.getElementById('buscadorProducto').value.length >= 2) {
+
+                buscarProductos();
+
+            }
+
+
+
+            const nombreCategoria = categoria === 'todos' ? 'Todas' : 
+
+                                   categoriasDisponibles.find(c => c.id == categoria)?.nombre || categoria;
+
+            mostrarToast(`Categoría: ${nombreCategoria}`);
+
+        }
+
+
+
+        // ===== AGREGAR PRODUCTO =====
+
+        function agregarProducto(id) {
+            console.log('➕ AGREGAR PRODUCTO:');
+            console.log('  - ID recibido:', id);
+            console.log('  - Productos en inventario:', productosInventario.length);
+
+            const producto = productosInventario.find(p => p.id === id);
+            console.log('  - Producto encontrado:', producto ? producto.sku : 'NO ENCONTRADO');
+            
+            if (!producto) {
+                console.error('  ❌ Producto no encontrado en inventario');
+                return;
+            }
+
+
+
+            const esGranel = esProductoGranel(producto);
+
+            
+
+            // Agregar a seleccionados con información de granel
+
+            productosSeleccionados.push({
+
+                ...producto,
+
+                cantidad: esGranel ? 1.0 : 1,
+
+                esGranel: esGranel,
+
+                unidad: producto.unidad_medida?.nombre || producto.unidad || 'Pza',
+
+                stock: producto.stock_actual || producto.stock || 0
+
+            });
+            
+            console.log('  - Total seleccionados ahora:', productosSeleccionados.length);
+            console.log('  - SKUs seleccionados:', productosSeleccionados.map(p => p.sku));
+
+
+
+            // Actualizar UI
+
+            renderizarProductosSeleccionados();
+
+            limpiarBusqueda();
+
+            document.getElementById('buscadorProducto').focus();
+            
+            console.log('  ✅ Producto agregado exitosamente');
+
+
+
+            // Feedback
+
+            const msg = esGranel ? 
+
+                `✅ ${producto.nombre} agregado (permite decimales)` : 
+
+                `✅ ${producto.nombre} agregado`;
+
+            mostrarToast(msg, 'success');
+
+        }
+
+
+
+        // ===== RENDERIZAR PRODUCTOS SELECCIONADOS =====
+
+        function renderizarProductosSeleccionados() {
+
+            const lista = document.getElementById('listaProductos');
+
+            const contador = document.getElementById('contadorProductos');
+
+            const btnGuardar = document.getElementById('btnGuardar');
+
+
+
+            if (productosSeleccionados.length === 0) {
+
+                lista.innerHTML = `
+
+                    <div class="estado-vacio">
+
+                        <i class="fas fa-box-open"></i>
+
+                        <p>Busca y agrega productos arriba</p>
+
+                    </div>
+
+                `;
+
+                contador.textContent = '0 items';
+
+                btnGuardar.disabled = true;
+
+                return;
+
+            }
+
+
+
+            lista.innerHTML = productosSeleccionados.map((p, index) => {
+
+                const stepValue = p.esGranel ? '0.1' : '1';
+
+                const minValue = p.esGranel ? '0.1' : '1';
+
+                const cantidadDisplay = p.esGranel ? p.cantidad.toFixed(1) : p.cantidad;
+
+                const granelClass = p.esGranel ? 'granel' : '';
+
+                const granelStyle = p.esGranel ? 'border-color: #ffc107; background: linear-gradient(to right, #fffbf0 0%, white 100%);' : '';
+
+                
+
+                return `
+
+                    <div class="producto-card" id="producto-${p.id}" style="${granelStyle}">
+
+                        <div class="info-producto">
+
+                            <span class="sku-badge">${p.sku}</span>
+
+                            ${p.esGranel ? '<span style="background:#ffc107;color:#333;font-size:0.6rem;padding:2px 5px;border-radius:4px;margin-left:5px;font-weight:700;">GRANEL</span>' : ''}
+
+                            <div class="nombre-producto">${p.nombre}</div>
+
+                            <div class="unidad-producto">
+
+                                📦 ${p.unidad} • Stock: ${p.stock}
+
+                                ${p.esGranel ? ' • <span style="color:#ff9800;">Permite decimales</span>' : ''}
+
+                            </div>
+
+                        </div>
+
+                        <div class="cantidad-control">
+
+                            <button class="cantidad-btn menos" onclick="cambiarCantidad(${p.id}, ${p.esGranel ? -0.5 : -1})">−</button>
+
+                            <input type="number" 
+
+                                   class="cantidad-input" 
+
+                                   value="${cantidadDisplay}" 
+
+                                   onchange="setCantidad(${p.id}, this.value)" 
+
+                                   step="${stepValue}"
+
+                                   min="${minValue}" 
+
+                                   max="${p.stock}"
+
+                                   style="${p.esGranel ? 'width: 60px;' : ''}">
+
+                            <button class="cantidad-btn" onclick="cambiarCantidad(${p.id}, ${p.esGranel ? 0.5 : 1})">+</button>
+
+                        </div>
+
+                        <button class="btn-eliminar" onclick="eliminarProducto(${p.id})">
+
+                            <i class="fas fa-trash"></i>
+
+                        </button>
+
+                    </div>
+
+                `;
+
+            }).join('');
+
+
+
+            const totalItems = productosSeleccionados.reduce((sum, p) => sum + p.cantidad, 0);
+
+            const totalDisplay = Number.isInteger(totalItems) ? totalItems : totalItems.toFixed(1);
+
+            contador.textContent = `${productosSeleccionados.length} producto${productosSeleccionados.length > 1 ? 's' : ''} (${totalDisplay} unidades)`;
+
+            btnGuardar.disabled = false;
+
+        }
+
+
+
+        // ===== CONTROL DE CANTIDAD =====
+
+        function cambiarCantidad(id, delta) {
+
+            const producto = productosSeleccionados.find(p => p.id === id);
+
+            if (!producto) return;
+
+
+
+            const minimo = producto.esGranel ? 0.1 : 1;
+
+            let nuevaCantidad = producto.cantidad + delta;
+
+            
+
+            // Redondear a 1 decimal para granel
+
+            if (producto.esGranel) {
+
+                nuevaCantidad = Math.round(nuevaCantidad * 10) / 10;
+
+            }
+
+            
+
+            if (nuevaCantidad < minimo) {
+
+                eliminarProducto(id);
+
+                return;
+
+            }
+
+
+
+            if (nuevaCantidad > producto.stock) {
+
+                document.getElementById(`producto-${id}`).classList.add('shake');
+
+                setTimeout(() => {
+
+                    document.getElementById(`producto-${id}`).classList.remove('shake');
+
+                }, 500);
+
+                mostrarToast(`⚠️ Stock máximo: ${producto.stock}`, 'error');
+
+                return;
+
+            }
+
+
+
+            producto.cantidad = nuevaCantidad;
+
+            renderizarProductosSeleccionados();
+
+        }
+
+
+
+        function setCantidad(id, valor) {
+
+            const producto = productosSeleccionados.find(p => p.id === id);
+
+            if (!producto) return;
+
+
+
+            let cantidad = parseFloat(valor) || (producto.esGranel ? 0.1 : 1);
+
+            const minimo = producto.esGranel ? 0.1 : 1;
+
+            
+
+            cantidad = Math.max(minimo, Math.min(cantidad, producto.stock));
+
+            
+
+            // Redondear según tipo
+
+            if (producto.esGranel) {
+
+                cantidad = Math.round(cantidad * 10) / 10;
+
+            } else {
+
+                cantidad = Math.round(cantidad);
+
+            }
+
+            
+
+            producto.cantidad = cantidad;
+
+            renderizarProductosSeleccionados();
+
+        }
+
+
+
+        function eliminarProducto(id) {
+
+            const producto = productosSeleccionados.find(p => p.id === id);
+
+            productosSeleccionados = productosSeleccionados.filter(p => p.id !== id);
+
+            renderizarProductosSeleccionados();
+
+            mostrarToast(`🗑️ ${producto?.nombre} eliminado`);
+
+        }
+
+
+
+        // ===== ACCIONES PRINCIPALES =====
+
+        async function guardarRequisicion() {
+
+            const turno = document.getElementById('turno').value;
+
+            const destino = document.getElementById('destino').value.trim();
+
+            const observaciones = document.getElementById('observaciones').value.trim();
+
+
+
+            if (!turno) {
+
+                mostrarToast('⚠️ Selecciona un turno', 'error');
+
+                document.getElementById('turno').focus();
+
+                return;
+
+            }
+
+
+
+            if (!destino) {
+
+                mostrarToast('⚠️ Ingresa el destino', 'error');
+
+                document.getElementById('destino').focus();
+
+                return;
+
+            }
+
+
+
+            if (productosSeleccionados.length === 0) {
+
+                mostrarToast('⚠️ Agrega al menos un producto', 'error');
+
+                return;
+
+            }
+
+
+
+            // Preparar datos para API
+
+            const requisicion = {
+
+                turno_id: parseInt(turno),
+
+                destino: destino,
+
+                prioridad: 'normal',
+
+                observaciones: observaciones,
+
+                detalles: productosSeleccionados.map(p => ({
+
+                    producto_id: p.id,
+
+                    cantidad_solicitada: p.cantidad
+
+                }))
+
+            };
+
+
+
+            // Deshabilitar botón
+
+            const btnGuardar = document.getElementById('btnGuardar');
+
+            btnGuardar.disabled = true;
+
+            btnGuardar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+
+
+            try {
+
+                const token = localStorage.getItem('token');
+
+                const response = await fetch(`${API_BASE}/requisiciones/requisiciones`, {
+
+                    method: 'POST',
+
+                    headers: {
+
+                        'Authorization': `Bearer ${token}`,
+
+                        'Content-Type': 'application/json'
+
+                    },
+
+                    body: JSON.stringify(requisicion)
+
+                });
+
+
+
+                if (response.ok) {
+
+                    const data = await response.json();
+
+                    mostrarToast('✅ Requisición enviada correctamente', 'success');
+
+
+
+                    // Limpiar después de 2 segundos
+
+                    setTimeout(() => {
+
+                        productosSeleccionados = [];
+
+                        renderizarProductosSeleccionados();
+
+                        document.getElementById('turno').value = '';
+
+                        document.getElementById('destino').value = '';
+
+                        document.getElementById('observaciones').value = '';
+
+                        btnGuardar.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Requisición';
+
+                    }, 2000);
+
+                } else {
+
+                    const error = await response.json();
+
+                    throw new Error(error.message || 'Error al guardar');
+
+                }
+
+            } catch (error) {
+
+                console.error('Error:', error);
+
+                mostrarToast(`❌ ${error.message}`, 'error');
+
+                btnGuardar.disabled = false;
+
+                btnGuardar.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Requisición';
+
+            }
+
+        }
+
+
+
+        function cancelarRequisicion() {
+
+            if (productosSeleccionados.length > 0) {
+
+                if (!confirm('¿Deseas cancelar? Se perderán los productos agregados.')) {
+
+                    return;
+
+                }
+
+            }
+
+            productosSeleccionados = [];
+
+            renderizarProductosSeleccionados();
+
+            mostrarToast('Requisición cancelada');
+
+        }
+
+
+
+        // ===== TOAST =====
+
+        function mostrarToast(mensaje, tipo = '') {
+
+            const toast = document.getElementById('toast');
+
+            toast.textContent = mensaje;
+
+            toast.className = 'toast-custom ' + tipo;
+
+            toast.classList.add('mostrar');
+
+
+
+            setTimeout(() => {
+
+                toast.classList.remove('mostrar');
+
+            }, 2500);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+

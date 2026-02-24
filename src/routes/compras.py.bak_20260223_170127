@@ -1,0 +1,57 @@
+"""
+Blueprint de compras para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from src.models.compras import OrdenCompra, Proveedor
+from src.models.base import db
+
+compras_bp = Blueprint("compras", __name__)
+
+
+@compras_bp.route("/compras")
+def listar_compras():
+    compras = OrdenCompra.query.all()
+    return render_template("compras/listar.html", compras=compras)
+
+
+@compras_bp.route("/compras/agregar", methods=["GET", "POST"])
+def agregar_compra():
+    if request.method == "POST":
+        folio = request.form.get("folio")
+        proveedor_id = request.form.get("proveedor_id")
+        monto_total = request.form.get("monto_total")
+        compra = OrdenCompra(
+            folio=folio, proveedor_id=proveedor_id, monto_total=monto_total
+        )
+        db.session.add(compra)
+        db.session.commit()
+        flash("Compra agregada", "success")
+        return redirect(url_for("compras.listar_compras"))
+    proveedores = Proveedor.query.all()
+    return render_template("compras/agregar.html", proveedores=proveedores)
+
+
+@compras_bp.route("/compras/editar/<int:id>", methods=["GET", "POST"])
+def editar_compra(id):
+    compra = OrdenCompra.query.get_or_404(id)
+    if request.method == "POST":
+        compra.folio = request.form.get("folio")
+        compra.proveedor_id = request.form.get("proveedor_id")
+        compra.monto_total = request.form.get("monto_total")
+        db.session.commit()
+        flash("Compra actualizada", "info")
+        return redirect(url_for("compras.listar_compras"))
+    proveedores = Proveedor.query.all()
+    return render_template(
+        "compras/editar.html", compra=compra, proveedores=proveedores
+    )
+
+
+@compras_bp.route("/compras/eliminar/<int:id>", methods=["POST"])
+def eliminar_compra(id):
+    compra = OrdenCompra.query.get_or_404(id)
+    db.session.delete(compra)
+    db.session.commit()
+    flash("Compra eliminada", "warning")
+    return redirect(url_for("compras.listar_compras"))

@@ -1,0 +1,321 @@
+{% extends "base_modulos.html" %}
+
+{% block title %}IA - Recomendaciones y Alertas{% endblock %}
+
+{% block page_content %}
+<div class="content-main">
+    <!-- Header -->
+    <div class="content-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-0">Recomendaciones y Alertas</h1>
+                <p class="text-muted small mt-1">Sistema inteligente de notificaciones y sugerencias</p>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-success btn-sm" onclick="inicializarSistemaAlertas()" title="Generar alertas y predicciones">
+                    <i class="fas fa-magic"></i> Generar Datos
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="cargarTodo()">
+                    <i class="fas fa-sync"></i> Actualizar
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="filtrarAlertas('')">
+                    <i class="fas fa-filter"></i> Filtros
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas de Alertas -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stats-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted d-block">Alertas Críticas</small>
+                            <h4 class="mb-0" id="alertas-criticas">0</h4>
+                        </div>
+                        <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted d-block">Alertas Activas</small>
+                            <h4 class="mb-0" id="alertas-activas">0</h4>
+                        </div>
+                        <i class="fas fa-bell fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted d-block">Recomendaciones</small>
+                            <h4 class="mb-0" id="recomendaciones-count">0</h4>
+                        </div>
+                        <i class="fas fa-lightbulb fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stats-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <small class="text-muted d-block">Resueltas Hoy</small>
+                            <h4 class="mb-0" id="alertas-resueltas">0</h4>
+                        </div>
+                        <i class="fas fa-check-circle fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs de Alertas -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" id="tab-alertas" data-bs-toggle="tab" href="#alertas" role="tab">
+                <i class="fas fa-bell"></i> Alertas Activas
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="tab-recomendaciones" data-bs-toggle="tab" href="#recomendaciones" role="tab">
+                <i class="fas fa-lightbulb"></i> Recomendaciones
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="tab-predicciones" data-bs-toggle="tab" href="#predicciones" role="tab">
+                <i class="fas fa-chart-line"></i> Predicciones
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="tab-historial" data-bs-toggle="tab" href="#historial" role="tab">
+                <i class="fas fa-history"></i> Historial
+            </a>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Alertas Activas -->
+        <div class="tab-pane fade show active" id="alertas" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Alertas Activas del Sistema</h6>
+                </div>
+                <div class="card-body">
+                    <div id="alertas-container" class="alertas-list">
+                        <div class="text-center py-5">
+                            <i class="fas fa-spinner fa-spin text-muted"></i>
+                            <p class="text-muted mt-2">Cargando alertas...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendaciones -->
+        <div class="tab-pane fade" id="recomendaciones" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Recomendaciones Inteligentes</h6>
+                </div>
+                <div class="card-body">
+                    <div id="recomendaciones-container" class="recomendaciones-list">
+                        <div class="text-center py-5">
+                            <i class="fas fa-spinner fa-spin text-muted"></i>
+                            <p class="text-muted mt-2">Cargando recomendaciones...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Predicciones de Demanda -->
+        <div class="tab-pane fade" id="predicciones" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Predicciones de Demanda (4 Semanas)</h6>
+                </div>
+                <div class="card-body">
+                    <div id="predicciones-container" class="predicciones-list">
+                        <div class="text-center py-5">
+                            <i class="fas fa-spinner fa-spin text-muted"></i>
+                            <p class="text-muted mt-2">Cargando predicciones...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial -->
+        <div class="tab-pane fade" id="historial" role="tabpanel">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Historial de Alertas Resueltas</h6>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-hover" id="tabla-historial">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Alerta</th>
+                                <th>Tipo</th>
+                                <th>Prioridad</th>
+                                <th>Resuelto Por</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historial-tbody">
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <i class="fas fa-spinner fa-spin text-muted"></i>
+                                    <p class="text-muted mt-2">Cargando historial...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Resolver Alerta -->
+<div class="modal fade" id="modalResolverAlerta" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Resolver Alerta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info small" id="alerta-detalles"></div>
+                <div class="mb-3">
+                    <label class="form-label">Observaciones (Opcional):</label>
+                    <textarea class="form-control form-control-sm" id="observaciones-resolver" rows="3" placeholder="Notas sobre cómo se resolvió..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="resolverAlerta()">Resolver</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Implementar Recomendación -->
+<div class="modal fade" id="modalImplementarRecomendacion" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Implementar Recomendación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info small" id="recomendacion-detalles"></div>
+                <div class="mb-3">
+                    <label class="form-label">Acción a Tomar:</label>
+                    <select class="form-select form-select-sm" id="accion-implementar">
+                        <option value="">Seleccionar acción...</option>
+                        <option value="crear_orden">Crear Orden de Compra</option>
+                        <option value="crear_requisicion">Crear Requisición</option>
+                        <option value="crear_movimiento">Crear Movimiento</option>
+                        <option value="postponer">Postponer (4 horas)</option>
+                        <option value="ignorar">Ignorar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="implementarRecomendacion()">Implementar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stats-card {
+    border-left: 4px solid #007bff;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.alertas-list, .recomendaciones-list, .predicciones-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alerta-item, .recomendacion-item, .prediccion-item {
+    padding: 12px;
+    border-radius: 6px;
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+    transition: all 0.2s ease;
+}
+
+.alerta-item:hover, .recomendacion-item:hover, .prediccion-item:hover {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alerta-item.critica {
+    border-left-color: #dc3545;
+    background: #fff5f5;
+}
+
+.alerta-item.alta {
+    border-left-color: #fd7e14;
+    background: #fffaf5;
+}
+
+.alerta-item.media {
+    border-left-color: #ffc107;
+    background: #fffff5;
+}
+
+.alerta-item.baja {
+    border-left-color: #28a745;
+    background: #f5fff5;
+}
+
+.badge-prioridad {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.badge-critica {
+    background-color: #dc3545;
+}
+
+.badge-alta {
+    background-color: #fd7e14;
+}
+
+.badge-media {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-baja {
+    background-color: #28a745;
+}
+</style>
+
+<script src="{{ url_for('static', filename='js/alertas_recomendaciones.js') }}?v=4.1"></script>
+{% endblock %}

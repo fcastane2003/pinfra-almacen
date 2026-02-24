@@ -1,0 +1,5 @@
+table,column,model_attribute,model_python_name,files,notes
+productos,costo_unitario,precio_unitario,precio_unitario,"src/models/inventario.py;src/routes/inventario.py;verificar_datos_recuperados.py;validar_peps_simple.py;validar_peps_fifo.py;validar_correccion.py;validar_balance.py;test_result.txt","Model maps python attribute `precio_unitario` to DB column `costo_unitario`; model also exposes `costo_unitario` property alias for compatibility."
+productos,costo_promedio,costo_promedio,costo_promedio,"src/models/inventario.py;validar_balance.py;test_result.txt","Present in model as `costo_promedio` (DB column 'costo_promedio')."
+requisiciones_detalle,precio_unitario,,,"validar_balance_db.py","Note: `requisiciones_detalle` appears NOT to have a `precio_unitario` column per validation script; some code expects it — needs review."
+unidades_medida,codigo,codigo,codigo,"src/models/inventario.py","`UnidadMedida.codigo` exists in the model; earlier AttributeError suggests older model mismatch—verify usages elsewhere."

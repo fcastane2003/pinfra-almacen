@@ -1,0 +1,165 @@
+{
+  "modulo": "Alertas",
+  "fecha_auditoria": "2026-02-11T13:25:47.191192",
+  "estado_general": "REQUIERE_ATENCION",
+  "detalles": {
+    "estructuras_tablas": {
+      "tablas_encontradas": 1,
+      "tablas_esperadas": 5,
+      "estructuras": {
+        "alertas": [
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "not_null": true,
+            "default": null,
+            "pk": true
+          },
+          {
+            "nombre": "tipo",
+            "tipo": "VARCHAR(50)",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "titulo",
+            "tipo": "VARCHAR(255)",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "descripcion",
+            "tipo": "TEXT",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "prioridad",
+            "tipo": "VARCHAR(20)",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "estado",
+            "tipo": "VARCHAR(20)",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "producto_id",
+            "tipo": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "datos_adicionales",
+            "tipo": "JSON",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "fecha_creacion",
+            "tipo": "DATETIME",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "fecha_resolucion",
+            "tipo": "DATETIME",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "nombre": "usuario_id",
+            "tipo": "INTEGER",
+            "not_null": false,
+            "default": null,
+            "pk": false
+          }
+        ]
+      }
+    },
+    "configuracion": {},
+    "historial": {},
+    "integraciones": {
+      "productos_con_alertas": 15
+    },
+    "tipos_alertas": {},
+    "archivos": {
+      "esperados": 5,
+      "encontrados": 2,
+      "lista_archivos": [
+        "src/routes/alertas.py",
+        "src/models/alertas.py"
+      ]
+    }
+  },
+  "problemas": [
+    "Tabla faltante: alertas_configuracion",
+    "Tabla faltante: alertas_historial",
+    "Tabla faltante: alertas_tipos",
+    "Tabla faltante: alertas_notificaciones",
+    "Error analizando datos: no such column: tipo_alerta",
+    "Archivo faltante: src/services/alertas_service.py",
+    "Archivo faltante: templates/alertas.html",
+    "Archivo faltante: static/js/alertas.js"
+  ],
+  "recomendaciones": [
+    {
+      "categoria": "Base de Datos",
+      "prioridad": "Alta",
+      "descripcion": "Completar la estructura de tablas de alertas faltantes"
+    },
+    {
+      "categoria": "Configuración",
+      "prioridad": "Alta",
+      "descripcion": "Configurar alertas activas para monitoreo del sistema"
+    },
+    {
+      "categoria": "Datos",
+      "prioridad": "Media",
+      "descripcion": "Poblar datos de alertas para testing y validación"
+    },
+    {
+      "categoria": "Automatización",
+      "prioridad": "Alta",
+      "descripcion": "Implementar sistema de alertas automáticas basado en reglas configurables"
+    },
+    {
+      "categoria": "Notificaciones",
+      "prioridad": "Media",
+      "descripcion": "Implementar múltiples canales de notificación (email, SMS, push)"
+    },
+    {
+      "categoria": "Dashboard",
+      "prioridad": "Media",
+      "descripcion": "Crear dashboard de monitoreo de alertas en tiempo real"
+    },
+    {
+      "categoria": "Escalabilidad",
+      "prioridad": "Baja",
+      "descripcion": "Implementar sistema de escalada de alertas por niveles de prioridad"
+    },
+    {
+      "categoria": "Historial",
+      "prioridad": "Media",
+      "descripcion": "Mejorar sistema de historial con filtros avanzados y exportación"
+    },
+    {
+      "categoria": "Integración",
+      "prioridad": "Alta",
+      "descripcion": "Integrar alertas con IA para predicción de eventos críticos"
+    }
+  ],
+  "estadisticas": {},
+  "mejoras_potenciales": []
+}

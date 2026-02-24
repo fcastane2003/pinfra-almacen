@@ -1,0 +1,4 @@
+producto_id,valor_peps,cantidad_peps,costo_promedio_peps,valor_lifo,cantidad_lifo,costo_promedio_lifo,valor_promedio,cantidad_promedio,costo_promedio_ponderado,fecha_reporte,periodo,diferencia_peps_lifo,diferencia_peps_promedio,id,creado_en,actualizado_en
+1,5,5,1,5,5,1,5,5,1,2026-01-15 21:55:52.146343,2026-01,0,0,1,2026-01-15 21:55:52.146347,2026-01-15 21:55:52.146350
+1,5,5,1,5,5,1,5,5,1,2026-01-15 21:57:49.188813,2026-01,0,0,2,2026-01-15 21:57:49.188819,2026-01-15 21:57:49.188822
+1,5,5,1,5,5,1,5,5,1,2026-01-15 22:00:03.736145,2026-01,0,0,3,2026-01-15 22:00:03.736148,2026-01-15 22:00:03.736151

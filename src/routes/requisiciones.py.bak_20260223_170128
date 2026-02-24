@@ -1,0 +1,98 @@
+"""
+Blueprint de requisiciones para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
+from src.models.requisiciones import Requisicion
+from src.models.base import db
+
+requisiciones_bp = Blueprint("requisiciones", __name__)
+
+
+# Endpoint para búsqueda AJAX
+@requisiciones_bp.route("/busqueda/requisiciones")
+def buscar_requisiciones():
+    texto = request.args.get("texto", "")
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Requisicion.query.filter(Requisicion.folio.like(f"%{texto}%")).paginate(
+        page=page, per_page=per_page, error_out=False
+    )
+    data = []
+    for req in query.items:
+        data.append(
+            {
+                "id": req.id,
+                "folio": req.folio,
+                "usuario": getattr(req, "usuario", None),
+                "usuario_id": getattr(req, "usuario_id", None),
+                "fecha": str(getattr(req, "fecha", "")),
+                "estado": getattr(req, "estado", "Pendiente"),
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@requisiciones_bp.route("/requisiciones")
+def listar_requisiciones():
+    requisiciones = Requisicion.query.all()
+    return render_template("requisiciones/listar.html", requisiciones=requisiciones)
+
+
+# Endpoint para frontend AJAX: devuelve JSON
+@requisiciones_bp.route("/requisiciones")
+def requisiciones_json():
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Requisicion.query.paginate(page=page, per_page=per_page, error_out=False)
+    data = []
+    for req in query.items:
+        data.append(
+            {
+                "id": req.id,
+                "folio": req.folio,
+                "usuario": getattr(req, "usuario", None),
+                "usuario_id": getattr(req, "usuario_id", None),
+                "fecha": str(getattr(req, "fecha", "")),
+                "estado": getattr(req, "estado", "Pendiente"),
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@requisiciones_bp.route("/requisiciones/agregar", methods=["GET", "POST"])
+def agregar_requisicion():
+    if request.method == "POST":
+        folio = request.form.get("folio")
+        descripcion = request.form.get("descripcion")
+        requisicion = Requisicion(folio=folio, descripcion=descripcion)
+        db.session.add(requisicion)
+        db.session.commit()
+        flash("Requisición agregada", "success")
+        return redirect(url_for("requisiciones.listar_requisiciones"))
+    return render_template("requisiciones/agregar.html")
+
+
+@requisiciones_bp.route("/requisiciones/editar/<int:id>", methods=["GET", "POST"])
+def editar_requisicion(id):
+    requisicion = Requisicion.query.get_or_404(id)
+    if request.method == "POST":
+        requisicion.folio = request.form.get("folio")
+        requisicion.descripcion = request.form.get("descripcion")
+        db.session.commit()
+        flash("Requisición actualizada", "info")
+        return redirect(url_for("requisiciones.listar_requisiciones"))
+    return render_template("requisiciones/editar.html", requisicion=requisicion)
+
+
+@requisiciones_bp.route("/requisiciones/eliminar/<int:id>", methods=["POST"])
+def eliminar_requisicion(id):
+    requisicion = Requisicion.query.get_or_404(id)
+    db.session.delete(requisicion)
+    db.session.commit()
+    flash("Requisición eliminada", "warning")
+    return redirect(url_for("requisiciones.listar_requisiciones"))

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto-Diagnóstico Sistema</title>
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icono.png') }}">
+    <style>
+        body { font-family: monospace; background: #1e1e1e; color: #d4d4d4; margin: 0; padding: 20px; }
+        .log { margin: 5px 0; padding: 8px; background: #252526; border-left: 3px solid #007acc; }
+        .success { border-left-color: #4ec9b0; }
+        .error { border-left-color: #f48771; }
+        .warning { border-left-color: #dcdcaa; }
+        .info { border-left-color: #569cd6; }
+    </style>
+</head>
+<body>
+
+<h2>Auto-Diagnóstico en Tiempo Real</h2>
+<div style="text-align:center; margin-bottom:18px;">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Premium" style="max-width:90px; margin-bottom:8px; border-radius:18px; box-shadow:0 2px 12px #3332;">
+</div>
+<div id="logs"></div>
+
+<script>
+const logsDiv = document.getElementById('logs');
+
+function log(msg, type = 'info') {
+    const div = document.createElement('div');
+    div.className = `log ${type}`;
+    div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    logsDiv.appendChild(div);
+    console.log(msg);
+}
+
+// Esperar a que se cargue todo
+window.addEventListener('load', async () => {
+    log('▶ Iniciando auto-diagnóstico...', 'info');
+    
+    // 1. Revisar localStorage
+    log('1. Verificando localStorage...', 'info');
+    const token = localStorage.getItem('token');
+    if (token) {
+        log(`✓ Token encontrado: ${token.substring(0, 20)}...`, 'success');
+    } else {
+        log(`✗ NO hay token en localStorage`, 'error');
+        log(`⚠ Usuario NO autenticado. Haz login primero`, 'warning');
+    }
+    
+    // 2. Verificar si está en /inventario
+    log('2. Verificando ubicación...', 'info');
+    const path = window.location.pathname;
+    log(`Ubicación actual: ${path}`, 'info');
+    
+    // 3. Revisar si Inventario existe
+    await new Promise(r => setTimeout(r, 500));
+    log('3. Verificando API client...', 'info');
+    if (typeof window.Inventario !== 'undefined') {
+        log('✓ Inventario API client disponible', 'success');
+    } else {
+        log('✗ Inventario API client NO disponible', 'error');
+    }
+    
+    // 4. Revisar si cargarProductos existe
+    log('4. Verificando función cargarProductos...', 'info');
+    if (typeof window.cargarProductos !== 'undefined') {
+        log('✓ Función cargarProductos disponible', 'success');
+    } else {
+        log('✗ Función cargarProductos NO disponible', 'error');
+    }
+    
+    // 5. Probar API sin token
+    log('5. Probando API /api/inventario/productos (SIN TOKEN)...', 'info');
+    try {
+        const response = await fetch('/api/inventario/productos?page=1&per_page=5');
+        const data = await response.json();
+        log(`Status: ${response.status}`, response.status === 200 ? 'success' : 'error');
+        if (data.data) {
+            log(`✓ API retorna ${data.data.length} productos (total: ${data.total})`, 'success');
+            if (data.data.length > 0) {
+                log(`Ejemplo: ${data.data[0].nombre}`, 'info');
+            }
+        } else if (data.error) {
+            log(`✗ Error de API: ${data.error}`, 'error');
+        }
+    } catch (error) {
+        log(`✗ Error de conexión: ${error.message}`, 'error');
+    }
+    
+    // 6. Si estamos en /inventario, verificar tabla
+    if (path.includes('/inventario')) {
+        log('6. Verificando tabla HTML...', 'info');
+        const table = document.querySelector('#productosTable');
+        if (table) {
+            log('✓ Tabla #productosTable encontrada', 'success');
+            const tbody = table.querySelector('tbody');
+            if (tbody) {
+                const rows = tbody.querySelectorAll('tr');
+                log(`Filas en tbody: ${rows.length}`, 'info');
+                if (rows.length === 0) {
+                    log('⚠ Tbody vacío (sin filas)', 'warning');
+                } else {
+                    log(`✓ Tabla tiene ${rows.length} fila(s)`, 'success');
+                }
+            } else {
+                log('✗ tbody no encontrado', 'error');
+            }
+        } else {
+            log('✗ Tabla #productosTable no encontrada', 'error');
+        }
+    }
+    
+    log('▶ Auto-diagnóstico completado', 'info');
+});
+</script>
+
+</body>
+</html>

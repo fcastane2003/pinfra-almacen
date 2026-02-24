@@ -1,0 +1,7 @@
+codigo,nombre,contacto,email,telefono,cuenta_bancaria,terminos_pago,dias_entrega,activo,id,creado_en,actualizado_en
+PROV-001,ASEO INDUSTRIAL MEXICANA,Juan Perez,juan.perez@ventas.com,555-1001,,,5,1,1,2025-12-23 22:25:59.523072,2025-12-23 22:25:59.523075
+PROV-002,COFUTRA,Juan Perez,juan.perez@ventas.com,555-1002,,,5,1,2,2025-12-23 22:25:59.523076,2025-12-23 22:25:59.523077
+PROV-003,ABASTO BASICO,Juan Perez,juan.perez@ventas.com,555-1003,,,5,1,3,2025-12-23 22:25:59.523079,2025-12-23 22:25:59.523080
+PROV-004,EQUIPOS Y SERVICIOS INDUSTRIALES REYCA,Juan Perez,juan.perez@ventas.com,555-1004,,,5,1,4,2025-12-23 22:25:59.523081,2025-12-23 22:25:59.523082
+PROV-005,JF GROUP,Proveedor6,Proveedor6@ventas.com.mx,555-1006,,,5,1,6,2026-01-28 21:28:45.038953,2026-01-28 21:29:11.185906
+PROV-006,VALPA,Proveedor6,Proveedor6@ventas.com.mx,5551005,SN,,5,1,7,2026-02-18 22:22:33.057311,2026-02-18 22:22:33.057311

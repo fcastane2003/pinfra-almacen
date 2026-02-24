@@ -1,0 +1,1660 @@
+{% extends "base_modulos.html" %}
+
+
+
+{% block title %}Compras v2.0 - Almacén PINFRA{% endblock %}
+
+
+
+{% block page_content %}
+
+<style>
+
+    .compra-card {
+
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        color: white;
+
+        border-radius: 12px;
+
+        padding: 20px;
+
+        margin-bottom: 15px;
+
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    }
+
+    
+
+    .compra-card:hover {
+
+        transform: translateY(-5px);
+
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+
+    }
+
+    
+
+    .compra-card.orange {
+
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+
+    }
+
+    
+
+    .compra-card.green {
+
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+
+    }
+
+    
+
+    .compra-card.blue {
+
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+
+    }
+
+    
+
+    .compra-card h6 {
+
+        font-size: 0.85rem;
+
+        font-weight: 600;
+
+        opacity: 0.9;
+
+        margin-bottom: 10px;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+
+    }
+
+    
+
+    .compra-card h2 {
+
+        font-size: 2rem;
+
+        font-weight: 700;
+
+        margin: 0;
+
+    }
+
+    
+
+    .tab-pane {
+
+        animation: fadeIn 0.3s ease;
+
+    }
+
+    
+
+    @keyframes fadeIn {
+
+        from { opacity: 0; transform: translateY(10px); }
+
+        to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    
+
+    .nav-tabs .nav-link {
+
+        color: #495057;
+
+        border: none;
+
+        border-bottom: 3px solid transparent;
+
+        transition: all 0.3s ease;
+
+        font-weight: 600;
+
+    }
+
+    
+
+    .nav-tabs .nav-link:hover {
+
+        border-bottom-color: #667eea;
+
+        color: #667eea;
+
+    }
+
+    
+
+    .nav-tabs .nav-link.active {
+
+        color: #667eea;
+
+        border-bottom-color: #667eea;
+
+        background-color: transparent;
+
+    }
+
+    
+
+    .modal-header {
+
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        color: white;
+
+    }
+
+    
+
+    .btn-create {
+
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+        border: none;
+
+        color: white;
+
+        font-weight: 600;
+
+        padding: 10px 25px;
+
+        border-radius: 8px;
+
+        transition: all 0.3s ease;
+
+    }
+
+    
+
+    .btn-create:hover {
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+
+        color: white;
+
+    }
+
+    
+
+    .estado-badge {
+
+        display: inline-block;
+
+        padding: 5px 12px;
+
+        border-radius: 20px;
+
+        font-size: 0.75rem;
+
+        font-weight: 600;
+
+        text-transform: uppercase;
+
+    }
+
+    
+
+    .estado-pendiente {
+
+        background: #ffeaa7;
+
+        color: #d63031;
+
+    }
+
+    
+
+    .estado-completada {
+
+        background: #a9dfbf;
+
+        color: #27ae60;
+
+    }
+
+    
+
+    .estado-borrador {
+
+        background: #d5dbdb;
+
+        color: #34495e;
+
+    }
+
+    
+
+    .estado-anulada {
+
+        background: #fadbd8;
+
+        color: #c0392b;
+
+    }
+
+    
+
+    .table-action-btn {
+
+        padding: 5px 10px;
+
+        font-size: 0.85rem;
+
+        margin: 2px;
+
+        border-radius: 5px;
+
+    }
+
+    
+
+    .header-actions {
+
+        display: flex;
+
+        gap: 10px;
+
+        align-items: center;
+
+    }
+
+    
+
+    .detalle-item {
+
+        background: #f8f9fa;
+
+        padding: 12px;
+
+        margin: 10px 0;
+
+        border-left: 4px solid #667eea;
+
+        border-radius: 5px;
+
+    }
+
+    
+
+    .input-grupo {
+
+        margin-bottom: 15px;
+
+    }
+
+    
+
+    .input-grupo label {
+
+        font-weight: 600;
+
+        color: #34495e;
+
+        margin-bottom: 5px;
+
+        display: block;
+
+    }
+
+    
+
+    .input-grupo input,
+
+    .input-grupo select,
+
+    .input-grupo textarea {
+
+        width: 100%;
+
+        padding: 10px;
+
+        border: 1px solid #bdc3c7;
+
+        border-radius: 5px;
+
+        font-size: 0.95rem;
+
+    }
+
+    
+
+    .input-grupo input:focus,
+
+    .input-grupo select:focus,
+
+    .input-grupo textarea:focus {
+
+        border-color: #667eea;
+
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+
+        outline: none;
+
+    }
+
+    
+
+    .tabla-resumen {
+
+        margin-top: 20px;
+
+        padding: 15px;
+
+        background: #f8f9fa;
+
+        border-radius: 8px;
+
+    }
+
+    
+
+    .tabla-resumen .fila {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        padding: 10px 0;
+
+        border-bottom: 1px solid #e0e0e0;
+
+    }
+
+    
+
+    .tabla-resumen .fila.total {
+
+        border-bottom: none;
+
+        padding-top: 15px;
+
+        font-weight: 700;
+
+        font-size: 1.1rem;
+
+        color: #667eea;
+
+    }
+
+</style>
+
+
+
+<div class="content-header">
+
+    <div class="d-flex justify-content-between align-items-center header-actions">
+
+        <h1>
+
+            <i class="fas fa-shopping-cart" style="color: #667eea;"></i> Módulo de Compras
+
+        </h1>
+
+        <button class="btn btn-create" onclick="abrirModalNuevaOrden()" data-bs-toggle="modal" data-bs-target="#modalNuevaOrden">
+
+            <i class="fas fa-plus-circle me-2"></i>Nueva Orden
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<div class="content-main">
+
+    <!-- Estadísticas Mejoradas -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="compra-card">
+
+                <h6>Total Órdenes</h6>
+
+                <h2 id="totalOrdenes">0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="compra-card orange">
+
+                <h6>Órdenes Pendientes</h6>
+
+                <h2 id="ordenesPendientes">0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="compra-card green">
+
+                <h6>Total Facturas</h6>
+
+                <h2 id="totalFacturas">0</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="compra-card blue">
+
+                <h6>Gasto Total</h6>
+
+                <h2 id="gastoTotal">$0.00</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Tabs Mejoradas -->
+
+    <ul class="nav nav-tabs mb-4" role="tablist">
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link active" id="ordenes-tab" data-bs-toggle="tab" data-bs-target="#ordenes-content" type="button" role="tab">
+
+                <i class="fas fa-file-alt me-2"></i>Órdenes de Compra
+
+            </button>
+
+        </li>
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link" id="facturas-tab" data-bs-toggle="tab" data-bs-target="#facturas-content" type="button" role="tab">
+
+                <i class="fas fa-receipt me-2"></i>Facturas
+
+            </button>
+
+        </li>
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link" id="proveedores-tab" data-bs-toggle="tab" data-bs-target="#proveedores-content" type="button" role="tab">
+
+                <i class="fas fa-building me-2"></i>Proveedores
+
+            </button>
+
+        </li>
+
+    </ul>
+
+
+
+    <!-- TAB 1: ÓRDENES DE COMPRA -->
+
+    <div class="tab-content">
+
+        <div class="tab-pane fade show active" id="ordenes-content" role="tabpanel">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-bottom">
+
+                    <h5 class="mb-0"><i class="fas fa-list"></i> Listado de Órdenes</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover" id="ordenesTable">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>Nº Orden</th>
+
+                                    <th>Proveedor</th>
+
+                                    <th>Fecha</th>
+
+                                    <th>Total</th>
+
+                                    <th>Estado</th>
+
+                                    <th>Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="ordenesTableBody">
+
+                                <tr>
+
+                                    <td colspan="6" class="text-center text-muted py-4">
+
+                                        <i class="fas fa-spinner fa-spin"></i> Cargando órdenes...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <nav id="paginacionOrdenes" class="mt-3"></nav>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TAB 2: FACTURAS -->
+
+        <div class="tab-pane fade" id="facturas-content" role="tabpanel">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-bottom">
+
+                    <h5 class="mb-0"><i class="fas fa-receipt"></i> Listado de Facturas</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover" id="facturasTable">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>Nº Factura</th>
+
+                                    <th>Nº Orden</th>
+
+                                    <th>Proveedor</th>
+
+                                    <th>Fecha</th>
+
+                                    <th>Productos</th>
+
+                                    <th>Total</th>
+
+                                    <th>Estado</th>
+
+                                    <th>Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="facturasTableBody">
+
+                                <tr>
+
+                                    <td colspan="8" class="text-center text-muted py-4">
+
+                                        <i class="fas fa-spinner fa-spin"></i> Cargando facturas...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <nav id="paginacionFacturas" class="mt-3"></nav>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TAB 3: PROVEEDORES -->
+
+        <div class="tab-pane fade" id="proveedores-content" role="tabpanel">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-bottom">
+
+                    <h5 class="mb-0"><i class="fas fa-building"></i> Proveedores Activos</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover" id="proveedoresTable">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>Código</th>
+
+                                    <th>Nombre</th>
+
+                                    <th>Contacto</th>
+
+                                    <th>Email</th>
+
+                                    <th>Teléfono</th>
+
+                                    <th>Días Entrega</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="proveedoresTableBody">
+
+                                <tr>
+
+                                    <td colspan="6" class="text-center text-muted py-4">
+
+                                        <i class="fas fa-spinner fa-spin"></i> Cargando proveedores...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: NUEVA ORDEN DE COMPRA -->
+
+<div class="modal fade" id="modalNuevaOrden" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-file-contract me-2"></i>Nueva Orden de Compra
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formNuevaOrden">
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Número de Orden *</label>
+
+                            <input type="text" id="numeroOrden" placeholder="OC-20250115-001" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Proveedor *</label>
+
+                            <select id="proveedorOrden" required>
+
+                                <option value="">Seleccionar...</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha *</label>
+
+                            <input type="date" id="fechaOrden" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Monto Total (Auto)</label>
+
+                            <input type="text" id="totalOrdenAuto" readonly style="background: #f0f0f0;">
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-grupo">
+
+                        <label>Observaciones</label>
+
+                        <textarea id="observacionesOrden" rows="3" placeholder="Notas adicionales..."></textarea>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="submit" class="btn btn-create">
+
+                            <i class="fas fa-save me-2"></i>Crear Orden
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: EDITAR ORDEN -->
+
+<div class="modal fade" id="modalEditarOrden" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-edit me-2"></i>Editar Orden de Compra
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formEditarOrden" onsubmit="guardarEditarOrden(event)">
+
+                    <input type="hidden" id="editOrdenId">
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Número de Orden *</label>
+
+                            <input type="text" id="editNumeroOrden" placeholder="OC-20250115-001" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Proveedor *</label>
+
+                            <select id="editProveedorOrden" required>
+
+                                <option value="">Seleccionar...</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha *</label>
+
+                            <input type="date" id="editFechaOrden" required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-grupo">
+
+                        <label>Observaciones</label>
+
+                        <textarea id="editObservacionesOrden" rows="3" placeholder="Notas adicionales..."></textarea>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="submit" class="btn btn-create">
+
+                            <i class="fas fa-save me-2"></i>Actualizar Orden
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: VER DETALLE ORDEN -->
+
+<div class="modal fade" id="modalDetalleOrden" tabindex="-1">
+
+    <div class="modal-dialog modal-xl">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-receipt me-2"></i>Detalle Orden de Compra
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body" id="detalleOrdenContent">
+
+                <!-- Se carga dinámicamente -->
+
+            </div>
+
+            
+
+            <!-- Sección de Evidencias de Orden -->
+
+            <div class="modal-body border-top" id="seccionEvidenciasOrden">
+
+                <h6 class="mb-3"><i class="fas fa-camera me-2 text-primary"></i>Evidencias de la Orden de Compra</h6>
+
+                
+
+                <!-- Subir nueva evidencia -->
+
+                <div class="card border-0 bg-light mb-3">
+
+                    <div class="card-body">
+
+                        <div class="row g-2">
+
+                            <div class="col-8">
+
+                                <input type="file" class="form-control form-control-sm" id="inputEvidenciaOrden" 
+
+                                       accept="image/*,.pdf" onchange="previsualizarEvidenciaOrden(this)">
+
+                            </div>
+
+                            <div class="col-4">
+
+                                <button class="btn btn-success btn-sm w-100" onclick="subirEvidenciaOrden()">
+
+                                    <i class="fas fa-upload me-1"></i>Subir Evidencia
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div id="previewEvidenciaOrden" class="mt-3" style="display: none;">
+
+                            <img id="previewImgOrden" src="" class="img-thumbnail" style="max-height: 100px;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <!-- Lista de evidencias existentes -->
+
+                <div id="listaEvidenciasOrden">
+
+                    <p class="text-muted text-center"><i class="fas fa-image"></i> No hay evidencias cargadas</p>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+                <button type="button" class="btn btn-create" id="btnCrearFactura" onclick="abrirModalNuevaFactura()">
+
+                    <i class="fas fa-file-invoice me-2"></i>Crear Factura
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: NUEVA FACTURA -->
+
+<div class="modal fade" id="modalNuevaFactura" tabindex="-1">
+
+    <div class="modal-dialog modal-xl">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-file-invoice-dollar me-2"></i>Nueva Factura
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formNuevaFactura">
+
+                    <div class="row">
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Número Orden (Auto)</label>
+
+                            <input type="text" id="numOrdenFactura" readonly style="background: #f0f0f0;">
+
+                        </div>
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Número Factura *</label>
+
+                            <input type="text" id="numeroFactura" placeholder="FAC-20250115-001" required>
+
+                        </div>
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Proveedor (Auto)</label>
+
+                            <input type="text" id="proveedorFactura" readonly style="background: #f0f0f0;">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha Factura *</label>
+
+                            <input type="date" id="fechaFactura" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha Recepción *</label>
+
+                            <input type="date" id="fechaRecepcion" required>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Detalles Factura -->
+
+                    <div class="card mt-3">
+
+                        <div class="card-header">
+
+                            <h6 class="mb-0">
+
+                                <i class="fas fa-list"></i> Detalles de Factura (desde Orden de Compra)
+
+                            </h6>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-sm table-hover" id="tablaDetallesFactura">
+
+                                    <thead style="background: #f8f9fa;">
+
+                                        <tr>
+
+                                            <th style="width: 40%;">Producto</th>
+
+                                            <th style="width: 12%;">Cantidad</th>
+
+                                            <th style="width: 15%;">Costo Unit.</th>
+
+                                            <th style="width: 15%;">Subtotal</th>
+
+                                            <th style="width: 10%;" class="text-center">Recibido</th>
+
+                                            <th style="width: 8%;" class="text-center">
+
+                                                <input type="checkbox" id="checkTodos" title="Marcar todos" onchange="marcarTodosDetallesFactura(this.checked)">
+
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="detallesFacturaContainer">
+
+                                        <tr class="text-muted">
+
+                                            <td colspan="6" class="text-center py-3">
+
+                                                Seleccione una orden para cargar detalles...
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <!-- Resumen Financiero -->
+
+                    <div class="row mt-3">
+
+                        <div class="col-md-6"></div>
+
+                        <div class="col-md-6">
+
+                            <div class="alert alert-light">
+
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #ddd;">
+
+                                    <strong>Subtotal:</strong>
+
+                                    <span id="subtotalFactura">$0.00</span>
+
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+
+                                    <strong>IVA (16%):</strong>
+
+                                    <span id="ivaFactura">$0.00</span>
+
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; color: #667eea;">
+
+                                    <strong>TOTAL:</strong>
+
+                                    <span id="totalFacturaAuto">$0.00</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="input-grupo mt-3">
+
+                        <label>Observaciones</label>
+
+                        <textarea id="observacionesFactura" rows="2" placeholder="Notas..."></textarea>
+
+                    </div>
+
+                    
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="button" class="btn btn-outline-primary" id="btnGuardarBorrador">
+
+                            <i class="fas fa-save me-2"></i>Guardar como Borrador
+
+                        </button>
+
+                        <button type="submit" class="btn btn-create">
+
+                            <i class="fas fa-check-circle me-2"></i>Crear y Procesar
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: VER DETALLE FACTURA -->
+
+<div class="modal fade" id="modalDetalleFactura" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-file-invoice me-2"></i>Detalle Factura
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body" id="detalleFacturaContent">
+
+                <!-- Se carga dinámicamente -->
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: EDITAR FACTURA -->
+
+<div class="modal fade" id="modalEditarFactura" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-edit me-2"></i>Editar Factura
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formEditarFactura" onsubmit="guardarEditarFactura(event)">
+
+                    <input type="hidden" id="editFacturaId">
+
+                    <div class="row">
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Número Factura *</label>
+
+                            <input type="text" id="editNumeroFactura" required>
+
+                        </div>
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Orden (Auto)</label>
+
+                            <input type="text" id="editOrdenFactura" readonly style="background: #f0f0f0;">
+
+                        </div>
+
+                        <div class="col-md-4 input-grupo">
+
+                            <label>Proveedor (Auto)</label>
+
+                            <input type="text" id="editProveedorFactura" readonly style="background: #f0f0f0;">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha Factura *</label>
+
+                            <input type="date" id="editFechaFactura" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Fecha Recepción *</label>
+
+                            <input type="date" id="editFechaRecepcionFactura" required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="input-grupo">
+
+                        <label>Observaciones</label>
+
+                        <textarea id="editObservacionesFactura" rows="2" placeholder="Notas..."></textarea>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="submit" class="btn btn-create">
+
+                            <i class="fas fa-save me-2"></i>Actualizar Factura
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: VER/EDITAR DETALLES DE ORDEN -->
+
+<div class="modal fade" id="modalDetallesOrden" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fas fa-list me-2"></i>Detalles de Orden
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="table-responsive mb-3">
+
+                    <table class="table table-sm table-hover">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th style="width: 12%;">SKU</th>
+
+                                <th style="width: 33%;">Producto</th>
+
+                                <th style="width: 12%;" class="text-center">Cantidad</th>
+
+                                <th style="width: 15%;" class="text-end">Costo Unit.</th>
+
+                                <th style="width: 15%;" class="text-end">Monto</th>
+
+                                <th style="width: 13%;" class="text-center">Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="detallesOrdenTableBody">
+
+                            <!-- Se carga dinámicamente -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="alert alert-light mb-3">
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #ddd;">
+
+                        <strong>Subtotal:</strong> 
+
+                        <span id="subtotalOrdenDisplay">$0.00</span>
+
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+
+                        <strong>IVA (16%):</strong> 
+
+                        <span id="ivaOrdenDisplay">$0.00</span>
+
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: bold; color: #667eea;">
+
+                        <strong>Total:</strong> 
+
+                        <span id="totalOrdenDisplay">$0.00</span>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="btn btn-sm btn-create w-100" onclick="abrirFormNuevoDetalle()">
+
+                    <i class="fas fa-plus-circle me-2"></i>Agregar Producto
+
+                </button>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL: AGREGAR/EDITAR DETALLE DE ORDEN -->
+
+<div class="modal fade" id="modalDetalleOrdenForm" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modalDetalleOrdenTitle">
+
+                    <i class="fas fa-plus-circle me-2"></i>Agregar Producto
+
+                </h5>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formDetalleOrden">
+
+                    <input type="hidden" id="detalleOrdenId">
+
+                    <input type="hidden" id="detalleOrdenOrdenId">
+
+                    <input type="hidden" id="detalleProductoId">
+
+                    
+
+                    <div class="input-grupo">
+
+                        <label>Buscar Producto (SKU o Nombre) *</label>
+
+                        <div style="position: relative;">
+
+                            <input type="text" id="detalleBuscaProducto" placeholder="Ej: SKU-001 o nombre del producto..." autocomplete="off" required>
+
+                            <div id="detalleBuscaResultados" style="
+
+                                position: absolute;
+
+                                top: 100%;
+
+                                left: 0;
+
+                                right: 0;
+
+                                background: white;
+
+                                border: 1px solid #ddd;
+
+                                border-top: none;
+
+                                max-height: 200px;
+
+                                overflow-y: auto;
+
+                                display: none;
+
+                                z-index: 1000;
+
+                                border-radius: 0 0 4px 4px;
+
+                                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+                            "></div>
+
+                        </div>
+
+                        <small class="text-muted d-block mt-1" id="detalleProductoValidado"></small>
+
+                    </div>
+
+                    
+
+                    <div class="row">
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Cantidad *</label>
+
+                            <input type="number" id="detalleCantidad" min="0.01" step="0.01" required>
+
+                        </div>
+
+                        <div class="col-md-6 input-grupo">
+
+                            <label>Monto Total *</label>
+
+                            <input type="text" id="detalleMontoTotal" placeholder="Monto total (ej: 1270.98)" required>
+
+                        </div>
+
+                    </div>
+
+                    
+
+                    <div class="input-grupo">
+
+                        <label>Costo Unitario (Calculado)</label>
+
+                        <input type="number" id="detalleCostoUnitario" step="0.000001" readonly style="background: #f0f0f0;" placeholder="Se calcula automáticamente (6 decimales)">
+
+                    </div>
+
+                    
+
+                    <div class="alert alert-light">
+
+                        <strong>Producto:</strong> <span id="detalleProductoNombre">-</span><br>
+
+                        <strong>Monto Calculado:</strong> <span id="detalleMontoDisplay">$0.00</span>
+
+                    </div>
+
+                    
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="submit" class="btn btn-create">
+
+                            <i class="fas fa-save me-2"></i>Guardar Detalle
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- Contenedor para modales dinámicos -->
+
+<div id="modalContainer"></div>
+
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/compras_v2.js') }}?v=4.2"></script>
+
+{% endblock %}
+

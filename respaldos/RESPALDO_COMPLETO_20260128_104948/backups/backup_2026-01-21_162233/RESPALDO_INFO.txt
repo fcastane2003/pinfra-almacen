@@ -1,0 +1,88 @@
+╔══════════════════════════════════════════════════════════════╗
+║         RESPALDO COMPLETO DEL SISTEMA ALMACÉN PINFRA         ║
+╚══════════════════════════════════════════════════════════════╝
+
+INFORMACIÓN DEL RESPALDO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Fecha de creación: 21 de enero de 2026, 16:23
+Ruta: C:\Users\francisco.castaneda\almacen-pinfra\backups\backup_2026-01-21_162233
+Tipo: RESPALDO COMPLETO TOTAL
+Estado: ✅ COMPLETADO EXITOSAMENTE
+
+CONTENIDO RESPALDADO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ database/           - Base de datos SQLite (instance/*.db)
+✓ src/                - Código fuente Python completo
+  ├── routes/         - Rutas API y endpoints
+  └── models/         - Modelos de base de datos
+✓ templates/          - Plantillas HTML de todos los módulos
+✓ static/             - Archivos estáticos
+  ├── js/             - JavaScript (inventario.js, api-client.js, etc.)
+  ├── css/            - Estilos CSS
+  └── images/         - Imágenes y recursos
+
+TOTAL DE ELEMENTOS: 213 archivos y directorios
+
+INSTRUCCIONES DE RESTAURACIÓN EN CASO DE EMERGENCIA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASO 1 - Detener el servidor:
+────────────────────────────
+En PowerShell:
+  Get-Process python | Stop-Process -Force
+
+PASO 2 - Restaurar archivos:
+─────────────────────────────
+  Copy-Item -Path "C:\Users\francisco.castaneda\almacen-pinfra\backups\backup_2026-01-21_162233\database" `
+            -Destination "C:\Users\francisco.castaneda\almacen-pinfra\instance" -Recurse -Force
+  
+  Copy-Item -Path "C:\Users\francisco.castaneda\almacen-pinfra\backups\backup_2026-01-21_162233\src" `
+            -Destination "C:\Users\francisco.castaneda\almacen-pinfra" -Recurse -Force
+  
+  Copy-Item -Path "C:\Users\francisco.castaneda\almacen-pinfra\backups\backup_2026-01-21_162233\templates" `
+            -Destination "C:\Users\francisco.castaneda\almacen-pinfra" -Recurse -Force
+  
+  Copy-Item -Path "C:\Users\francisco.castaneda\almacen-pinfra\backups\backup_2026-01-21_162233\static" `
+            -Destination "C:\Users\francisco.castaneda\almacen-pinfra" -Recurse -Force
+
+PASO 3 - Reiniciar el servidor:
+────────────────────────────────
+  cd C:\Users\francisco.castaneda\almacen-pinfra
+  python app.py
+
+MÓDULOS PROTEGIDOS POR ESTE RESPALDO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Inventario (búsqueda de productos, gestión de stock)
+✓ Requisiciones (registro y seguimiento)
+✓ Recepción (entrada de mercancía)
+✓ Despacho (salida de productos)
+✓ Reportes (análisis y estadísticas)
+✓ Configuración del sistema
+✓ Base de datos completa
+
+CAMBIOS RECIENTES INCLUIDOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Sistema de búsqueda mejorado en Inventario
+✓ Función de búsqueda por nombre, SKU y descripción
+✓ Interfaz simplificada con barra de búsqueda única
+✓ Búsqueda en tiempo real (typing)
+✓ Botón Limpiar búsqueda
+
+INFORMACIÓN ADICIONAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- No incluye: venv, __pycache__, node_modules, .git (si está configurado)
+- Formato: Copia directa de archivos (no comprimido)
+- Integridad: Todos los archivos están completos
+- Acceso: Respaldo local en el disco del proyecto
+
+CONTACTO Y SOPORTE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+En caso de problemas durante la restauración:
+1. Verificar que Flask esté completamente detenido
+2. Asegurarse de que la carpeta destino existe
+3. Comprobar permisos de escritura
+4. Reintentar la copia manualmente si es necesario
+
+════════════════════════════════════════════════════════════════
+Respaldo realizado con éxito. Sistema protegido ante emergencias.
+════════════════════════════════════════════════════════════════

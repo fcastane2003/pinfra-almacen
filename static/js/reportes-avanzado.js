@@ -30,7 +30,7 @@ async function actualizarTodos() {
         await Promise.all([
             actualizarResumen(),
             actualizarAnalisisPEPS(),
-            actualizarFlujoSuministro(),
+            // actualizarFlujoSuministro(), // Endpoint no disponible (404)
             actualizarCicloVida(),
             actualizarKPIs()
         ]);
@@ -303,6 +303,13 @@ async function actualizarFlujoSuministro() {
         const flujoResp = await fetch('/api/reportes/flujo-cadena-suministro?dias=30', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         });
+        
+        // Verificar si el endpoint existe (404)
+        if (flujoResp.status === 404) {
+            console.warn('Endpoint de flujo no disponible (404)');
+            return;
+        }
+        
         const flujoData = await flujoResp.json();
         
         if (flujoData.error) {
@@ -565,6 +572,55 @@ function descargarReporteExcel(tipo) {
     } catch (error) {
         console.error('Error:', error);
         showNotification('Error al descargar Excel', 'danger');
+    }
+}
+
+/**
+ * Descargar Respaldo Completo del Sistema en Excel
+ * Incluye: requisiciones con flujo, detalles, entregas, resúmenes y catálogos
+ */
+function descargarRespaldoCompleto() {
+    try {
+        const token = localStorage.getItem('token');
+        const url = '/api/reportes/descargar-excel/respaldo-completo';
+        
+        // Mostrar indicador de carga
+        const btnRespaldo = document.getElementById('btnRespaldoCompleto');
+        if (btnRespaldo) {
+            btnRespaldo.disabled = true;
+            btnRespaldo.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generando...';
+        }
+        
+        // Mostrar notificación de inicio
+        showNotification('Generando respaldo completo del sistema...', 'info');
+        
+        if (url && token) {
+            // Crear un link temporal para la descarga
+            const link = document.createElement('a');
+            link.href = `${url}?token=${token}`;
+            link.click();
+            
+            // Restaurar botón después de unos segundos
+            setTimeout(() => {
+                if (btnRespaldo) {
+                    btnRespaldo.disabled = false;
+                    btnRespaldo.innerHTML = '<i class="fas fa-database me-2"></i>Respaldo Sistema';
+                }
+                showNotification('Respaldo generado exitosamente', 'success');
+            }, 3000);
+        } else if (url) {
+            window.location.href = url;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showNotification('Error al generar respaldo completo', 'danger');
+        
+        // Restaurar botón en caso de error
+        const btnRespaldo = document.getElementById('btnRespaldoCompleto');
+        if (btnRespaldo) {
+            btnRespaldo.disabled = false;
+            btnRespaldo.innerHTML = '<i class="fas fa-database me-2"></i>Respaldo Sistema';
+        }
     }
 }
 

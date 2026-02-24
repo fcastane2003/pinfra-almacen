@@ -1,0 +1,2 @@
+nombre,descripcion,stock_minimo_global,stock_maximo_global,punto_reorden_global,alerta_stock_bajo,alerta_stock_exceso,alerta_vencimiento,dias_anticipacion_vencimiento,politica_rotacion,permitir_stock_negativo,activo,id,creado_en,actualizado_en
+Políticas por Defecto,Políticas de inventario estándar del sistema,5,100,10,1,1,1,30,PEPS,0,1,1,2026-01-10 12:41:19.501927,2026-01-10 12:41:19.501931

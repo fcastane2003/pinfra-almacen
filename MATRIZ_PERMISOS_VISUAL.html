@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Permisos - Almacén PINFRA v2.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .selector-rol {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-rol {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-rol:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-rol.activo {
+            background: #667eea;
+            color: white;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #555;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        td:first-child {
+            text-align: left;
+            font-weight: 500;
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .permiso-si {
+            background-color: #d4edda;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .permiso-no {
+            background-color: #f8f9fa;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .leyenda {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            flex-wrap: wrap;
+        }
+
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .leyenda-item strong {
+            margin-left: 5px;
+        }
+
+        .icono {
+            font-size: 24px;
+        }
+
+        .rol-title {
+            margin-top: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: 20px;
+        }
+
+        .rol-title h2 {
+            color: #667eea;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card .numero {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .print-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .selector-rol {
+                display: none;
+            }
+        }
+
+        .acceso-denegado {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .acceso-permitido {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Matriz de Permisos del Sistema</h1>
+            <p>Almacén PINFRA v2.0 - Gestión de Accesos y Privilegios</p>
+        </header>
+
+        <div class="content">
+            <button class="print-btn" onclick="window.print()">🖨️ Imprimir Matriz</button>
+
+            <div class="selector-rol">
+                <button class="btn-rol activo" onclick="mostrarMatriz('Administrador')">👨‍💼 Administrador</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Coordinador de Servicios Generales')">📋 Coordinador</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Supervisor de Almacén')">🔍 Supervisor</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Encargado de Almacén')">📦 Encargado</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Jefe de Compras')">🛒 Jefe Compras</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Contador')">💰 Contador</button>
+                <button class="btn-rol" onclick="mostrarMatriz('Director')">🎯 Director</button>
+            </div>
+
+            <div id="contenido-matriz"></div>
+
+            <div class="leyenda">
+                <div class="leyenda-item">
+                    <span class="icono">✓</span>
+                    <strong>= Permiso Otorgado</strong>
+                </div>
+                <div class="leyenda-item">
+                    <span class="icono">-</span>
+                    <strong>= Permiso Denegado</strong>
+                </div>
+                <div class="leyenda-item">
+                    <span class="icono">✏️</span>
+                    <strong>= Editar</strong>
+                </div>
+                <div class="leyenda-item">
+                    <span class="icono">👁️</span>
+                    <strong>= Ver</strong>
+                </div>
+                <div class="leyenda-item">
+                    <span class="icono">✅</span>
+                    <strong>= Validar</strong>
+                </div>
+                <div class="leyenda-item">
+                    <span class="icono">👍</span>
+                    <strong>= Aprobar</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // MATRIZ DEFINITIVA DE PERMISOS POR ROL
+        const MATRIZ_PERMISOS = {
+            "Administrador": {
+                "ordenes_compra": ["crear", "leer", "editar", "eliminar", "validar"],
+                "configuracion": ["crear", "leer", "editar", "eliminar"],
+                "inventario": ["crear", "leer", "editar", "eliminar"],
+                "reportes": ["crear", "leer", "editar", "eliminar"],
+                "requisiciones": ["crear", "leer", "editar", "eliminar", "validar", "aprobar", "confirmar_recepcion", "registrar_entrega"],
+                "usuarios": ["crear", "leer", "editar", "eliminar", "cambiar_rol"]
+            },
+            "Coordinador de Servicios Generales": {
+                "ordenes_compra": ["crear", "leer", "editar", "validar"],
+                "configuracion": [],
+                "inventario": ["leer"],
+                "reportes": ["leer"],
+                "requisiciones": ["crear", "leer", "editar", "validar", "aprobar"],
+                "usuarios": ["leer"]
+            },
+            "Supervisor de Almacén": {
+                "ordenes_compra": ["leer", "validar"],
+                "configuracion": [],
+                "inventario": ["leer", "editar"],
+                "reportes": ["leer"],
+                "requisiciones": ["leer", "validar"],
+                "usuarios": ["leer"]
+            },
+            "Encargado de Almacén": {
+                "ordenes_compra": ["leer"],
+                "configuracion": [],
+                "inventario": ["leer", "registrar_entrega"],
+                "reportes": [],
+                "requisiciones": ["leer", "confirmar_recepcion"],
+                "usuarios": []
+            },
+            "Jefe de Compras": {
+                "ordenes_compra": ["crear", "leer", "editar", "validar"],
+                "configuracion": [],
+                "inventario": ["leer"],
+                "reportes": ["leer"],
+                "requisiciones": ["leer"],
+                "usuarios": ["leer"]
+            },
+            "Contador": {
+                "ordenes_compra": ["leer"],
+                "configuracion": [],
+                "inventario": ["leer"],
+                "reportes": ["crear", "leer"],
+                "requisiciones": ["leer"],
+                "usuarios": []
+            },
+            "Director": {
+                "ordenes_compra": ["leer"],
+                "configuracion": [],
+                "inventario": ["leer"],
+                "reportes": ["leer"],
+                "requisiciones": ["leer", "aprobar"],
+                "usuarios": ["leer"]
+            }
+        };
+
+        const MODULOS = {
+            "ordenes_compra": { icono: "🛒", nombre: "Órdenes de Compra" },
+            "configuracion": { icono: "⚙️", nombre: "Configuración del Sistema" },
+            "inventario": { icono: "📦", nombre: "Control de Inventario" },
+            "reportes": { icono: "📊", nombre: "Generación de Reportes" },
+            "requisiciones": { icono: "📋", nombre: "Gestión de Requisiciones" },
+            "usuarios": { icono: "👥", nombre: "Administración de Usuarios" }
+        };
+
+        const ACCIONES = {
+            "crear": { icono: "➕", nombre: "Crear" },
+            "leer": { icono: "👁️", nombre: "Ver" },
+            "editar": { icono: "✏️", nombre: "Editar" },
+            "eliminar": { icono: "🗑️", nombre: "Eliminar" },
+            "validar": { icono: "✅", nombre: "Validar" },
+            "aprobar": { icono: "👍", nombre: "Aprobar" },
+            "confirmar_recepcion": { icono: "✔️", nombre: "Confirmar Recepción" },
+            "registrar_entrega": { icono: "📦", nombre: "Registrar Entrega" },
+            "cambiar_rol": { icono: "🔄", nombre: "Cambiar Rol" }
+        };
+
+        function mostrarMatriz(rol) {
+            // Activar botón
+            document.querySelectorAll('.btn-rol').forEach(btn => btn.classList.remove('activo'));
+            event.target.classList.add('activo');
+
+            const permisos = MATRIZ_PERMISOS[rol];
+            const ordenAcciones = ["crear", "leer", "editar", "eliminar", "validar", "aprobar", "confirmar_recepcion", "registrar_entrega", "cambiar_rol"];
+
+            // Calcular estadísticas
+            let totalPermisos = 0;
+            for (let modulo in permisos) {
+                totalPermisos += permisos[modulo].length;
+            }
+            const totalPosibles = 6 * 9; // 6 módulos x 9 acciones
+            const porcentaje = ((totalPermisos / totalPosibles) * 100).toFixed(2);
+
+            // Construir HTML
+            let html = `
+                <div class="rol-title">
+                    <h2>Matriz de Permisos: ${rol}</h2>
+                </div>
+
+                <div class="estadisticas">
+                    <div class="stat-card">
+                        <span class="numero">${totalPermisos}</span>
+                        <span class="label">Permisos Otorgados</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="numero">${porcentaje}%</span>
+                        <span class="label">Cobertura del Sistema</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="numero">${Object.keys(permisos).length}</span>
+                        <span class="label">Módulos Accesibles</span>
+                    </div>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Módulo</th>
+                                ${ordenAcciones.map(accion => `<th>${ACCIONES[accion].icono}<br>${ACCIONES[accion].nombre}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            for (let modulo in MODULOS) {
+                const moduloPermisos = permisos[modulo] || [];
+                html += `<tr><td><strong>${MODULOS[modulo].icono} ${MODULOS[modulo].nombre}</strong></td>`;
+
+                for (let accion of ordenAcciones) {
+                    const tiene = moduloPermisos.includes(accion);
+                    const checkmark = tiene ? '✓' : '-';
+                    const clase = tiene ? 'permiso-si' : 'permiso-no';
+                    html += `<td class="${clase}">${checkmark}</td>`;
+                }
+
+                html += '</tr>';
+            }
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('contenido-matriz').innerHTML = html;
+        }
+
+        // Mostrar matriz inicial del Administrador
+        mostrarMatriz('Administrador');
+    </script>
+</body>
+</html>

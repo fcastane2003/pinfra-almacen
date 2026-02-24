@@ -1,188 +1,216 @@
 """
-Modelos - Inventario (Productos, Lotes, Movimientos)
-Almacén PINFRA v2.0
+Modelos de inventario para el sistema de almacén PINFRA
 """
-from src.models.base import BaseModel, db
-from datetime import datetime
+
+from src.models.base import db, BaseModel
+from sqlalchemy.ext.hybrid import hybrid_property
+import warnings
 
 
-class Marca(BaseModel):
-    """Modelo de Marca de Productos"""
-    __tablename__ = 'marcas'
-    
+class Marca(db.Model, BaseModel):
+    __tablename__ = "marcas"
+    id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(100), unique=True, nullable=False)
-    descripcion = db.Column(db.Text)
-    activo = db.Column(db.Boolean, default=True)
+    productos = db.relationship("Producto", backref="marca", lazy=True)
 
 
-class CategoriaProducto(BaseModel):
-    """Modelo de Categoría de Productos"""
-    __tablename__ = 'categorias_productos'
-    
+class CategoriaProducto(db.Model, BaseModel):
+    __tablename__ = "categorias_producto"
+    id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(100), unique=True, nullable=False)
-    descripcion = db.Column(db.Text)
+    productos = db.relationship("Producto", backref="categoria", lazy=True)
+
+
+class UnidadMedida(db.Model, BaseModel):
+    __tablename__ = "unidades_medida"
+    id = db.Column(db.Integer, primary_key=True)
+    codigo = db.Column(db.String(10), unique=True, nullable=False)
+    nombre = db.Column(db.String(50), unique=True, nullable=False)
+    descripcion = db.Column(db.Text, nullable=True)
     activo = db.Column(db.Boolean, default=True)
+    creado_en = db.Column(db.DateTime)
+    actualizado_en = db.Column(db.DateTime)
+    productos = db.relationship("Producto", backref="unidad", lazy=True)
 
 
-class UnidadMedida(BaseModel):
-    """Modelo de Unidad de Medida"""
-    __tablename__ = 'unidades_medida'
-    
-    codigo = db.Column(db.String(10), unique=True, nullable=False)  # Lt, Pza, Kg
-    nombre = db.Column(db.String(50), nullable=False)
-    descripcion = db.Column(db.Text)
-    activo = db.Column(db.Boolean, default=True)
-
-
-class Producto(BaseModel):
-    """Modelo de Producto"""
-    __tablename__ = 'productos'
-    __table_args__ = (
-        db.Index('idx_producto_sku', 'sku'),
-        db.Index('idx_producto_nombre', 'nombre'),
-        db.Index('idx_producto_categoria', 'categoria_id'),
-    )
-    
-    sku = db.Column(db.String(20), unique=True, nullable=False)
+class Producto(db.Model, BaseModel):
+    __tablename__ = "productos"
+    id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(200), nullable=False)
-    descripcion = db.Column(db.Text)
-    
-    marca_id = db.Column(db.Integer, db.ForeignKey('marcas.id'))
-    categoria_id = db.Column(db.Integer, db.ForeignKey('categorias_productos.id'))
-    unidad_medida_id = db.Column(db.Integer, db.ForeignKey('unidades_medida.id'))
-    
-    stock_actual = db.Column(db.Numeric(10, 2), default=0)
-    stock_minimo = db.Column(db.Numeric(10, 2), default=0)
-    stock_maximo = db.Column(db.Numeric(10, 2), default=0)
-    costo_promedio = db.Column(db.Numeric(10, 2), default=0)
-    costo_unitario = db.Column(db.Numeric(10, 2), default=0)
-    
+    cantidad_actual = db.Column("stock_actual", db.Float, default=0)
+    sku = db.Column(db.String(50), unique=True, nullable=True)
+    descripcion = db.Column(db.Text, nullable=True)
+    # Normalizar: usar `costo_unitario` como nombre canónico (coincide con la columna)
+    costo_unitario = db.Column("costo_unitario", db.Float, default=0)
+    stock_minimo = db.Column(db.Float, default=0)
+    stock_maximo = db.Column(db.Float, default=0)
+    costo_promedio = db.Column("costo_promedio", db.Float, default=0)
     activo = db.Column(db.Boolean, default=True)
-    
-    # Relaciones
-    marca = db.relationship('Marca', backref='productos')
-    categoria = db.relationship('CategoriaProducto', backref='productos')
-    unidad_medida = db.relationship('UnidadMedida', backref='productos')
-    lotes = db.relationship('Lote', backref='producto', cascade='all, delete-orphan')
-    
-    def to_dict(self):
-        data = super().to_dict()
-        data.update({
-            'sku': self.sku,
-            'nombre': self.nombre,
-            'descripcion': self.descripcion,
-            'marca': self.marca.nombre if self.marca else None,
-            'categoria': self.categoria.nombre if self.categoria else None,
-            'unidad_medida': self.unidad_medida.codigo if self.unidad_medida else 'Un',
-            'unidad_medida_nombre': self.unidad_medida.nombre if self.unidad_medida else 'Unidad',
-            'stock_actual': float(self.stock_actual),
-            'stock_minimo': float(self.stock_minimo),
-            'stock_maximo': float(self.stock_maximo),
-            'costo_promedio': float(self.costo_promedio),
-            'activo': self.activo
-        })
-        return data
+    creado_en = db.Column(db.DateTime)
+    actualizado_en = db.Column(db.DateTime)
+    marca_id = db.Column(db.Integer, db.ForeignKey("marcas.id"))
+    categoria_id = db.Column(db.Integer, db.ForeignKey("categorias_producto.id"))
+    unidad_id = db.Column(
+        "unidad_medida_id", db.Integer, db.ForeignKey("unidades_medida.id")
+    )
+    # columnas area_id y usuario_id no presentes en la BD de respaldo
+    ubicaciones = db.relationship("Ubicacion", backref="producto", lazy=True)
+    lotes = db.relationship("Lote", backref="producto", lazy=True)
+    movimientos = db.relationship("MovimientoInventario", backref="producto", lazy=True)
+
+    @hybrid_property
+    def stock_actual(self):
+        return self.cantidad_actual
+
+    @stock_actual.expression
+    def stock_actual(cls):
+        return cls.cantidad_actual
+
+    @hybrid_property
+    def codigo(self):
+        # Compatibilidad con código antiguo que usa 'codigo'
+        return self.sku
+
+    @codigo.expression
+    def codigo(cls):
+        return cls.sku
+
+    @property
+    def unidad_medida(self):
+        # alias para compatibilidad con código que espera 'unidad_medida'
+        return self.unidad
+
+    # Compatibilidad: exponer `costo_unitario` como alias para `precio_unitario`
+    # Compatibilidad: `precio_unitario` era el nombre usado en código antiguo.
+    # Exponerlo como alias con advertencia deprecatoria hacia `costo_unitario`.
+    @property
+    def precio_unitario(self):
+        warnings.warn(
+            "`precio_unitario` está deprecado; use `costo_unitario`.",
+            DeprecationWarning,
+        )
+        return self.costo_unitario
+
+    @precio_unitario.setter
+    def precio_unitario(self, value):
+        warnings.warn(
+            "`precio_unitario` está deprecado; use `costo_unitario`.",
+            DeprecationWarning,
+        )
+        self.costo_unitario = value
 
 
-class Ubicacion(BaseModel):
-    """Modelo de Ubicación Física en Almacén"""
-    __tablename__ = 'ubicaciones'
-    
-    codigo = db.Column(db.String(50), unique=True, nullable=False)  # ALAC-01-A-01
+class Ubicacion(db.Model, BaseModel):
+    __tablename__ = "ubicaciones"
+    id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(100), nullable=False)
-    zona = db.Column(db.String(50))  # Zona A, B, C
-    fila = db.Column(db.Integer)
-    columna = db.Column(db.Integer)
-    capacidad_volumen = db.Column(db.Numeric(10, 2))
-    capacidad_peso = db.Column(db.Numeric(10, 2))
-    activa = db.Column(db.Boolean, default=True)
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
 
 
-class Lote(BaseModel):
-    """Modelo de Lote (PEPS/FIFO)"""
-    __tablename__ = 'lotes'
-    
-    codigo_lote = db.Column(db.String(50), unique=True, nullable=False)  # LOTE-202412-001
-    producto_id = db.Column(db.Integer, db.ForeignKey('productos.id'), nullable=False)
-    cantidad_inicial = db.Column(db.Numeric(10, 2), nullable=False)
-    cantidad_disponible = db.Column(db.Numeric(10, 2), nullable=False)
-    costo_unitario = db.Column(db.Numeric(10, 2), nullable=False)
-    
-    fecha_entrada = db.Column(db.Date, nullable=False)
-    fecha_vencimiento = db.Column(db.Date)
-    origen = db.Column(db.String(20))  # factura, ajuste, inicial
-    referencia_id = db.Column(db.Integer)  # ID de factura u orden
-    
-    ubicacion_id = db.Column(db.Integer, db.ForeignKey('ubicaciones.id'))
-    creado_por_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
-    observaciones = db.Column(db.Text)
-    
-    # Relaciones
-    ubicacion = db.relationship('Ubicacion', backref='lotes')
-    creado_por = db.relationship('Usuario', backref='lotes_creados')
+class Lote(db.Model, BaseModel):
+    __tablename__ = "lotes"
+    id = db.Column(db.Integer, primary_key=True)
+    # Normalización: usar nombres canónicos que reflejan las columnas reales
+    codigo_lote = db.Column("codigo_lote", db.String(50), nullable=False)
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
+    cantidad_disponible = db.Column("cantidad_disponible", db.Float, default=0)
+
+    # Compatibilidad: exponer `codigo` y `cantidad` como alias deprecados
+    @property
+    def codigo(self):
+        warnings.warn(
+            "`Lote.codigo` está deprecado; use `codigo_lote`.", DeprecationWarning
+        )
+        return self.codigo_lote
+
+    @codigo.setter
+    def codigo(self, value):
+        warnings.warn(
+            "`Lote.codigo` está deprecado; use `codigo_lote`.", DeprecationWarning
+        )
+        self.codigo_lote = value
+
+    @property
+    def cantidad(self):
+        warnings.warn(
+            "`Lote.cantidad` está deprecado; use `cantidad_disponible`.",
+            DeprecationWarning,
+        )
+        return self.cantidad_disponible
+
+    @cantidad.setter
+    def cantidad(self, value):
+        warnings.warn(
+            "`Lote.cantidad` está deprecado; use `cantidad_disponible`.",
+            DeprecationWarning,
+        )
+        self.cantidad_disponible = value
 
 
-class MovimientoInventario(BaseModel):
-    """Modelo de Movimiento de Inventario (Kardex)"""
-    __tablename__ = 'movimientos_inventario'
-    
-    tipo = db.Column(db.String(20), nullable=False)  # ENTRADA, SALIDA, AJUSTE
-    producto_id = db.Column(db.Integer, db.ForeignKey('productos.id'), nullable=False)
-    lote_id = db.Column(db.Integer, db.ForeignKey('lotes.id'))
-    cantidad = db.Column(db.Numeric(10, 2), nullable=False)
-    costo_unitario = db.Column(db.Numeric(10, 2))
-    
-    referencia_tipo = db.Column(db.String(50))  # factura, requisicion, ajuste
-    referencia_id = db.Column(db.Integer)
-    
-    usuario_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'), nullable=False)
-    observaciones = db.Column(db.Text)
-    fecha = db.Column(db.DateTime, default=datetime.utcnow)
-    
-    # Relaciones
-    producto = db.relationship('Producto', backref='movimientos')
-    lote = db.relationship('Lote', backref='movimientos')
-    usuario = db.relationship('Usuario', backref='movimientos')
+class MovimientoInventario(db.Model, BaseModel):
+    __tablename__ = "movimientos_inventario"
+    id = db.Column(db.Integer, primary_key=True)
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
+    cantidad = db.Column(db.Float, nullable=False)
+    tipo = db.Column(db.String(50), nullable=False)  # entrada, salida, ajuste, etc.
+    creado_en = db.Column(db.DateTime)
+    usuario_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"))
 
 
-class PoliticasInventario(BaseModel):
+class PoliticasInventario(db.Model, BaseModel):
     """Modelo de Políticas de Inventario"""
-    __tablename__ = 'politicas_inventario'
-    
+
+    __tablename__ = "politicas_inventario"
+
+    id = db.Column(db.Integer, primary_key=True)
+
     nombre = db.Column(db.String(100), unique=True, nullable=False)
+
     descripcion = db.Column(db.Text)
-    
+
     # Configuraciones de stock
+
     stock_minimo_global = db.Column(db.Numeric(10, 2), default=5)
+
     stock_maximo_global = db.Column(db.Numeric(10, 2), default=100)
+
     punto_reorden_global = db.Column(db.Numeric(10, 2), default=10)
-    
+
     # Alertas
+
     alerta_stock_bajo = db.Column(db.Boolean, default=True)
+
     alerta_stock_exceso = db.Column(db.Boolean, default=True)
+
     alerta_vencimiento = db.Column(db.Boolean, default=True)
+
     dias_anticipacion_vencimiento = db.Column(db.Integer, default=30)
-    
+
     # Políticas de rotación
-    politica_rotacion = db.Column(db.String(20), default='PEPS')  # PEPS, UEPS, Promedio
+
+    politica_rotacion = db.Column(db.String(20), default="PEPS")  # PEPS, UEPS, Promedio
+
     permitir_stock_negativo = db.Column(db.Boolean, default=False)
-    
+
     activo = db.Column(db.Boolean, default=True)
-    
+
     def to_dict(self):
         data = super().to_dict()
-        data.update({
-            'nombre': self.nombre,
-            'descripcion': self.descripcion,
-            'stock_minimo_global': float(self.stock_minimo_global),
-            'stock_maximo_global': float(self.stock_maximo_global),
-            'punto_reorden_global': float(self.punto_reorden_global),
-            'alerta_stock_bajo': self.alerta_stock_bajo,
-            'alerta_stock_exceso': self.alerta_stock_exceso,
-            'alerta_vencimiento': self.alerta_vencimiento,
-            'dias_anticipacion_vencimiento': self.dias_anticipacion_vencimiento,
-            'politica_rotacion': self.politica_rotacion,
-            'permitir_stock_negativo': self.permitir_stock_negativo,
-            'activo': self.activo
-        })
+        data.update(
+            {
+                "nombre": self.nombre,
+                "descripcion": self.descripcion,
+                "stock_minimo_global": float(self.stock_minimo_global),
+                "stock_maximo_global": float(self.stock_maximo_global),
+                "punto_reorden_global": float(self.punto_reorden_global),
+                "alerta_stock_bajo": self.alerta_stock_bajo,
+                "alerta_stock_exceso": self.alerta_stock_exceso,
+                "alerta_vencimiento": self.alerta_vencimiento,
+                "dias_anticipacion_vencimiento": self.dias_anticipacion_vencimiento,
+                "politica_rotacion": self.politica_rotacion,
+                "permitir_stock_negativo": self.permitir_stock_negativo,
+                "activo": self.activo,
+            }
+        )
+
         return data

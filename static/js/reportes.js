@@ -1,9 +1,9 @@
 /**
- * Módulo Reportes - Gráficos y Exportación
+ * M dulo Reportes - Gr ficos y Exportaci n
  */
 
 /**
- * Formatear níºmeros como moneda
+ * Formatear n meros como moneda
  */
 function formatearMoneda(valor) {
     return valor.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -23,7 +23,7 @@ function formatearFecha(fechaString) {
     try {
         // Si ya es un string en formato dd/mm/yyyy HH:MM, devolverlo
         if (fechaString.includes('/')) {
-            return fechaString; // Ya está formateado
+            return fechaString; // Ya est  formateado
         }
         // Si es una Date, formatearla
         if (fechaString instanceof Date || !isNaN(Date.parse(fechaString))) {
@@ -36,7 +36,7 @@ function formatearFecha(fechaString) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // Establecer fechas por defecto (íºltimos 365 días)
+    // Establecer fechas por defecto ( ltimos 365 d as)
     const hoy = new Date();
     const hace365dias = new Date(hoy.getTime() - (365 * 24 * 60 * 60 * 1000));
     
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 /**
- * Cargar estadísticas generales
+ * Cargar estad sticas generales
  */
 async function cargarEstadisticas() {
     try {
@@ -58,7 +58,7 @@ async function cargarEstadisticas() {
         const totalProductos = productos.data ? productos.data.length : 0;
         document.getElementById('estadProductos').textContent = totalProductos;
         
-        // Valor total almacén
+        // Valor total almac n
         let valorTotal = 0;
         if (productos.data) {
             valorTotal = productos.data.reduce((sum, p) => {
@@ -68,7 +68,7 @@ async function cargarEstadisticas() {
         }
         document.getElementById('estadValor').textContent = `$${formatearMoneda(valorTotal)}`;
         
-        // Stock crítico
+        // Stock cr tico
         const stockBajo = productos.data ? productos.data.filter(p => 
             (p.stock_actual || 0) < (p.stock_minimo || 0)
         ).length : 0;
@@ -90,12 +90,12 @@ async function cargarEstadisticas() {
         }
         
     } catch (error) {
-        console.error('Error en estadísticas:', error);
+        console.error('Error en estad sticas:', error);
     }
 }
 
 /**
- * Cargar gráficos
+ * Cargar gr ficos
  */
 async function cargarGraficos() {
     try {
@@ -103,10 +103,10 @@ async function cargarGraficos() {
         const productos = await Inventario.getProductos(1, 1000);
         if (!productos.data) return;
         
-        // Agrupar por categoría
+        // Agrupar por categor a
         const porCategoria = {};
         productos.data.forEach(p => {
-            const cat = p.categoria || 'Sin Categoría';
+            const cat = p.categoria || 'Sin Categor a';
             if (!porCategoria[cat]) {
                 porCategoria[cat] = { stock: 0, valor: 0, cantidad: 0 };
             }
@@ -119,7 +119,7 @@ async function cargarGraficos() {
         const stocks = categorias.map(c => porCategoria[c].stock);
         const valores = categorias.map(c => porCategoria[c].valor);
         
-        // Gráfico de Stock por Categoría
+        // Gr fico de Stock por Categor a
         const ctxStock = document.getElementById('chartStockPorCategoria').getContext('2d');
         if (chartStockCategoria) chartStockCategoria.destroy();
         chartStockCategoria = new Chart(ctxStock, {
@@ -146,7 +146,7 @@ async function cargarGraficos() {
             }
         });
         
-        // Gráfico de Valor por Categoría
+        // Gr fico de Valor por Categor a
         const ctxValor = document.getElementById('chartValorPorCategoria').getContext('2d');
         if (chartValorCategoria) chartValorCategoria.destroy();
         chartValorCategoria = new Chart(ctxValor, {
@@ -173,7 +173,7 @@ async function cargarGraficos() {
             }
         });
         
-        // Gráfico de Movimientos
+        // Gr fico de Movimientos
         const fechaInicio = document.getElementById('filtroFechaInicio').value;
         const fechaFin = document.getElementById('filtroFechaFin').value;
         try {
@@ -207,7 +207,7 @@ async function cargarGraficos() {
                 data: {
                     labels: dias,
                     datasets: [{
-                        label: 'Movimientos por día',
+                        label: 'Movimientos por d a',
                         data: cantidades,
                         borderColor: '#28A745',
                         backgroundColor: 'rgba(40, 167, 69, 0.1)',
@@ -228,7 +228,7 @@ async function cargarGraficos() {
             console.error('Error cargando movimientos:', e);
         }
         
-        // Gráfico de Requisiciones
+        // Gr fico de Requisiciones
         const requisiciones = await Requisiciones.getRequisiciones(1, 1000);
         if (requisiciones.data) {
             const porEstado = {
@@ -263,7 +263,7 @@ async function cargarGraficos() {
         }
         
     } catch (error) {
-        console.error('Error en gráficos:', error);
+        console.error('Error en gr ficos:', error);
     }
 }
 
@@ -292,10 +292,10 @@ function cambiarTipoReporte() {
             `;
             break;
         case 'ordenes':
-            titulo = 'í“rdenes de Compra';
+            titulo = 'Órdenes de Compra';
             encabezado = `
                 <th>ID</th>
-                <th>NÂº Orden</th>
+                <th>Nº Orden</th>
                 <th>Fecha</th>
                 <th>Proveedor</th>
                 <th>Total</th>
@@ -307,7 +307,7 @@ function cambiarTipoReporte() {
             titulo = 'Requisiciones';
             encabezado = `
                 <th>ID</th>
-                <th>NÂº Requisición</th>
+                <th>Nº Requisición</th>
                 <th>Fecha</th>
                 <th>Solicitante</th>
                 <th>Items</th>
@@ -368,7 +368,7 @@ function cambiarTipoReporte() {
 }
 
 /**
- * Aplicar filtros y cargar datos según tipo de reporte
+ * Aplicar filtros y cargar datos seg n tipo de reporte
  */
 async function aplicarFiltros() {
     const tipoReporte = document.getElementById('filtroTipo').value;
@@ -384,7 +384,7 @@ async function aplicarFiltros() {
 }
 
 /**
- * Cargar datos segíºn tipo de reporte
+ * Cargar datos seg n tipo de reporte
  */
 async function cargarDatos() {
     try {
@@ -429,10 +429,10 @@ async function cargarDatos() {
                     <td>${m.usuario || 'Sistema'}</td>
                     <td><small class="text-muted">${m.observaciones || '-'}</small></td>
                 </tr>
-            `}).join('') : '<tr><td colspan="8" class="text-center text-muted">Sin movimientos en el período</td></tr>';
+            `}).join('') : '<tr><td colspan="8" class="text-center text-muted">Sin movimientos en el per odo</td></tr>';
             
         // =====================================================
-        // 2. í“RDENES DE COMPRA
+        // 2. ÓRDENES DE COMPRA
         // =====================================================
         } else if (reporteActual === 'ordenes') {
             try {
@@ -463,7 +463,7 @@ async function cargarDatos() {
                         </button>
                     </td>
                 </tr>
-            `}).join('') : '<tr><td colspan="7" class="text-center text-muted">Sin órdenes de compra</td></tr>';
+            `}).join('') : '<tr><td colspan="7" class="text-center text-muted">Sin Órdenes de compra</td></tr>';
             
         // =====================================================
         // 3. REQUISICIONES
@@ -487,10 +487,10 @@ async function cargarDatos() {
                 return `
                 <tr>
                     <td><strong>${r.id}</strong></td>
-                    <td><code>${r.numero_requisicion || 'REQ-' + r.id}</code></td>
+                    <td><code>${r.numero_requisicion || r.folio || 'REQ-' + r.id}</code></td>
                     <td>${r.fecha_solicitud || r.fecha || 'N/A'}</td>
                     <td>${r.solicitante || r.usuario || 'N/A'}</td>
-                    <td class="text-center">${r.total_items || r.items?.length || 0}</td>
+                    <td class="text-center">${r.total_items || 0}</td>
                     <td><span class="badge ${estadoBadge}">${r.estado}</span></td>
                     <td>
                         <button class="btn btn-sm btn-outline-danger" onclick="verPDFRequisicion(${r.id})" title="Ver PDF">
@@ -514,14 +514,14 @@ async function cargarDatos() {
                 });
                 const prodData = await prodResp.json();
                 productos = prodData.data || [];
-                console.log('ðŸ“¦ Productos cargados:', productos.length);
+                console.log('  Productos cargados:', productos.length);
                 
                 valorInventario = productos.reduce((sum, p) => {
                     return sum + ((p.stock_actual || 0) * (p.costo_unitario || p.precio_unitario || 0));
                 }, 0);
                 
                 stockBajo = productos.filter(p => (p.stock_actual || 0) < (p.stock_minimo || 0)).length;
-            } catch (e) { console.error('âŒ Error cargando productos:', e); }
+            } catch (e) { console.error('  Error cargando productos:', e); }
             
             try {
                 const ordResp = await fetch(`/api/compras/ordenes?page=1&per_page=1000`, {
@@ -529,8 +529,8 @@ async function cargarDatos() {
                 });
                 const ordData = await ordResp.json();
                 ordenes = ordData.data || [];
-                console.log('ðŸ›’ í“rdenes cargadas:', ordenes.length);
-            } catch (e) { console.error('âŒ Error cargando órdenes:', e); }
+                console.log('  Órdenes cargadas:', ordenes.length);
+            } catch (e) { console.error('  Error cargando órdenes:', e); }
             
             try {
                 const reqResp = await fetch(`/api/requisiciones/requisiciones?page=1&per_page=1000`, {
@@ -538,8 +538,20 @@ async function cargarDatos() {
                 });
                 const reqData = await reqResp.json();
                 requisiciones = reqData.data || [];
-                console.log('ðŸ“‹ Requisiciones cargadas:', requisiciones.length, '- Entregadas:', requisiciones.filter(r => r.estado === 'Entregada').length);
-            } catch (e) { console.error('âŒ Error cargando requisiciones:', e); }
+                
+                // DEBUG: Ver estados reales
+                console.log('=== REQUISICIONES DEBUG ===');
+                console.log('Total cargadas:', requisiciones.length);
+                const estadosCount = {};
+                requisiciones.forEach(r => {
+                    estadosCount[r.estado] = (estadosCount[r.estado] || 0) + 1;
+                });
+                console.log('Conteo por estado:', estadosCount);
+                console.log('Buscando Recibida:', requisiciones.filter(r => r.estado === 'Recibida').length);
+                console.log('Buscando Entregada:', requisiciones.filter(r => r.estado === 'Entregada').length);
+                console.log('============================');
+                
+            } catch (e) { console.error('Error cargando requisiciones:', e); }
             
             try {
                 const facResp = await fetch(`/api/compras/facturas?page=1&per_page=1000`, {
@@ -548,8 +560,8 @@ async function cargarDatos() {
                 const facData = await facResp.json();
                 facturas = facData.data || [];
                 totalCompras = facturas.reduce((sum, f) => sum + (parseFloat(f.total_con_iva) || parseFloat(f.total) * 1.16 || 0), 0);
-                console.log('ðŸ“„ Facturas cargadas:', facturas.length, '- Total IVA:', totalCompras);
-            } catch (e) { console.error('âŒ Error cargando facturas:', e); }
+                console.log('  Facturas cargadas:', facturas.length, '- Total IVA:', totalCompras);
+            } catch (e) { console.error('  Error cargando facturas:', e); }
             
             // Calcular valores adicionales para mostrar en el resumen
             const valorStockBajo = productos
@@ -557,10 +569,19 @@ async function cargarDatos() {
                 .reduce((sum, p) => sum + ((p.stock_actual || 0) * (p.costo_unitario || p.precio_unitario || 0)), 0);
             
             const totalOrdenes = ordenes.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
-            const totalOrdenesIVA = totalOrdenes * 1.16;
+            // Calcular el total de órdenes con IVA usando el mismo patrón que facturas
+            const totalOrdenesIVA = ordenes.reduce((sum, o) => sum + (parseFloat(o.total_con_iva) || parseFloat(o.total) * 1.16 || 0), 0);
             
-            const requisicionesEntregadas = requisiciones.filter(r => r.estado === 'Entregada');
-            const requisicionesPendientes = requisiciones.filter(r => r.estado === 'Pendiente' || r.estado === 'Aprobada');
+            // Requisiciones finalizadas (entregadas y recibidas por solicitante)
+            const requisicionesEntregadas = requisiciones.filter(r => r.estado === 'Recibida');
+            
+            // Requisiciones a n en proceso (no han sido entregadas/recibidas)
+            const requisicionesPendientes = requisiciones.filter(r => 
+                r.estado === 'Pendiente' || 
+                r.estado === 'Validada' || 
+                r.estado === 'Aprobada' || 
+                r.estado === 'Entregada'
+            );
             
             const valorTotalRequisiciones = requisiciones.reduce((sum, r) => sum + (parseFloat(r.total) || 0), 0);
             const valorRequisicionesEntregadas = requisicionesEntregadas.reduce((sum, r) => sum + (parseFloat(r.total) || 0), 0);
@@ -596,7 +617,7 @@ async function cargarDatos() {
                 </tr>
                 <tr>
                     <td>4</td>
-                    <td><i class="fas fa-shopping-cart text-info me-2"></i>í“rdenes de Compra</td>
+                    <td><i class="fas fa-shopping-cart text-info me-2"></i>Órdenes de Compra</td>
                     <td class="text-center"><strong>${ordenes.length}</strong></td>
                     <td class="text-end"><strong>$${formatearMoneda(totalOrdenesIVA)}</strong></td>
                     <td>órdenes generadas (con IVA)</td>
@@ -635,40 +656,54 @@ async function cargarDatos() {
             `;
             
         // =====================================================
-        // 5. ANíLISIS PEPS/FIFO
+        // 5. ANÁLISIS PEPS/FIFO
         // =====================================================
         } else if (reporteActual === 'peps') {
-            // Cargar productos con información de lotes/movimientos
-            let productos = [];
             try {
-                const prodResp = await fetch(`/api/inventario/productos?page=1&per_page=1000`, {
+                // Cargar datos del API endpoint /analisis-peps-fifo
+                const resp = await fetch(`/api/reportes/analisis-peps-fifo`, {
                     headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
                 });
-                const prodData = await prodResp.json();
-                productos = prodData.data || [];
-            } catch (e) { console.error(e); }
-            
-            // Filtrar solo productos con stock
-            const productosConStock = productos.filter(p => (p.stock_actual || 0) > 0);
-            
-            if (productosConStock.length > 0) {
-                tbody.innerHTML = productosConStock.map((p, index) => {
-                    const costoUnit = p.costo_unitario || p.precio_unitario || 0;
-                    const valorTotal = (p.stock_actual || 0) * costoUnit;
-                    return `
-                    <tr>
-                        <td>${index + 1}</td>
-                        <td><code>${p.sku || p.codigo || 'N/A'}</code></td>
-                        <td>${p.nombre}</td>
-                        <td><small>Lote Principal</small></td>
-                        <td>${p.fecha_ultima_entrada || p.fecha_creacion || 'N/A'}</td>
-                        <td class="text-center"><strong>${p.stock_actual || 0}</strong></td>
-                        <td class="text-end">$${formatearMoneda(costoUnit)}</td>
-                        <td class="text-end"><strong>$${formatearMoneda(valorTotal)}</strong></td>
-                    </tr>
-                `}).join('');
-            } else {
-                tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No hay productos con stock para análisis PEPS</td></tr>';
+                const result = await resp.json();
+                
+                console.log('📊 Respuesta PEPS/FIFO:', result);
+                console.log('📊 Success:', result.success, 'Data length:', result.data ? result.data.length : 'null');
+                
+                if (result.success && result.data && result.data.length > 0) {
+                    // Mostrar cada producto con sus lotes
+                    let filas = [];
+                    
+                    result.data.forEach((producto, prodIndex) => {
+                        // Mostrar cada lote del producto
+                        if (producto.lotes && producto.lotes.length > 0) {
+                            producto.lotes.forEach((lote, loteIndex) => {
+                                filas.push(`
+                                <tr>
+                                    <td>${filas.length + 1}</td>
+                                    <td><code>${producto.sku || 'N/A'}</code></td>
+                                    <td>${producto.nombre}</td>
+                                    <td><small>${lote.codigo_lote || 'N/A'}</small></td>
+                                    <td>${lote.fecha_entrada ? new Date(lote.fecha_entrada).toLocaleDateString('es-MX') : 'N/A'}</td>
+                                    <td class="text-center"><strong>${lote.cantidad.toFixed(2)}</strong></td>
+                                    <td class="text-end">$${formatearMoneda(lote.costo_unitario)}</td>
+                                    <td class="text-end"><strong>$${formatearMoneda(lote.valor_lote)}</strong></td>
+                                </tr>
+                                `);
+                            });
+                        }
+                    });
+                    
+                    if (filas.length > 0) {
+                        tbody.innerHTML = filas.join('');
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No hay lotes disponibles</td></tr>';
+                    }
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No hay productos con stock para análisis PEPS</td></tr>';
+                }
+            } catch (e) {
+                console.error('Error cargando PEPS/FIFO:', e);
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center text-danger">Error al cargar datos PEPS/FIFO</td></tr>';
             }
             
         // =====================================================
@@ -815,7 +850,7 @@ async function verEvidenciaOrden(ordenId) {
             return;
         }
         
-        // Mostrar la primera evidencia (o galería si hay varias)
+        // Mostrar la primera evidencia (o galer a si hay varias)
         const evidencia = data.evidencias[0];
         const isPdf = evidencia.nombre.toLowerCase().endsWith('.pdf');
         
@@ -842,26 +877,40 @@ async function verEvidenciaOrden(ordenId) {
 }
 
 /**
- * Ver PDF de requisición
+ * Ver PDF de requisici n
  */
 async function verPDFRequisicion(requisicionId) {
     try {
         const token = localStorage.getItem('token');
-        const url = `/api/requisiciones/requisiciones/${requisicionId}/exportar-pdf?token=${token}`;
+        const url = `/api/requisiciones/requisiciones/${requisicionId}/exportar-pdf`;
         
-        document.getElementById('tituloEvidencia').textContent = `PDF Requisición #${requisicionId}`;
-        document.getElementById('btnDescargarEvidencia').href = url;
+        // Fetch con token en header
+        const response = await fetch(url, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (!response.ok) {
+            throw new Error('Error al cargar PDF');
+        }
+        
+        // Convertir a blob
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        
+        document.getElementById('tituloEvidencia').textContent = `PDF Requisici n #${requisicionId}`;
+        document.getElementById('btnDescargarEvidencia').href = blobUrl;
         document.getElementById('btnDescargarEvidencia').download = `requisicion_${requisicionId}.pdf`;
         
+        // Usar objeto embed en lugar de iframe para mejor compatibilidad con PDFs
         document.getElementById('contenidoEvidencia').innerHTML = `
-            <iframe src="${url}" style="width: 100%; height: 70vh; border: none;"></iframe>
+            <object data="${blobUrl}" type="application/pdf" style="width: 100%; height: 70vh;"></object>
         `;
         
         new bootstrap.Modal(document.getElementById('modalVerEvidencia')).show();
         
     } catch (error) {
         console.error('Error:', error);
-        mostrarError('Error al cargar PDF de requisición');
+        mostrarError('Error al cargar PDF de requisici n');
     }
 }
 
@@ -874,7 +923,7 @@ function exportarReportePDF() {
             Reportes.exportarInventarioPDF();
             mostrarExito('Descargando PDF...');
         } else {
-            mostrarError('Exportación PDF no disponible para este reporte');
+            mostrarError('Exportaci n PDF no disponible para este reporte');
         }
     } catch (error) {
         console.error('Error en PDF:', error);
@@ -891,7 +940,7 @@ async function exportarReporteExcel() {
             Reportes.exportarInventarioExcel();
             mostrarExito('Descargando Excel...');
         } else {
-            mostrarError('Exportación Excel no disponible para este reporte');
+            mostrarError('Exportaci n Excel no disponible para este reporte');
         }
     } catch (error) {
         console.error('Error en Excel:', error);
@@ -900,7 +949,7 @@ async function exportarReporteExcel() {
 }
 
 /**
- * Mostrar mensaje de éxito
+ * Mostrar mensaje de  xito
  */
 function mostrarExito(mensaje) {
     const toastContainer = document.getElementById('toastContainer');
@@ -910,7 +959,7 @@ function mostrarExito(mensaje) {
     toastEl.innerHTML = `
         <div class="toast-header bg-success text-white">
             <i class="fas fa-check-circle me-2"></i>
-            <strong class="me-auto">í‰xito</strong>
+            <strong class="me-auto"> xito</strong>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
         </div>
         <div class="toast-body">
@@ -1033,13 +1082,59 @@ function descargarReporteExcel(tipo) {
     }
 }
 
+/**
+ * Descargar Respaldo Completo del Sistema en Excel
+ * Incluye: requisiciones con flujo, detalles, entregas, resúmenes y catálogos
+ */
+function descargarRespaldoCompleto() {
+    try {
+        const token = localStorage.getItem('token');
+        const url = '/api/reportes/descargar-excel/respaldo-completo';
+        
+        // Mostrar indicador de carga
+        const btnRespaldo = document.getElementById('btnRespaldoCompleto');
+        if (btnRespaldo) {
+            btnRespaldo.disabled = true;
+            btnRespaldo.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generando...';
+        }
+        
+        if (url && token) {
+            // Crear un link temporal para la descarga
+            const link = document.createElement('a');
+            link.href = `${url}?token=${token}`;
+            link.click();
+            
+            // Restaurar botón después de unos segundos
+            setTimeout(() => {
+                if (btnRespaldo) {
+                    btnRespaldo.disabled = false;
+                    btnRespaldo.innerHTML = '<i class="fas fa-database me-2"></i>Respaldo Completo';
+                }
+                mostrarExito('Respaldo generado exitosamente');
+            }, 3000);
+        } else if (url) {
+            window.location.href = url;
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        mostrarError('Error al generar respaldo completo');
+        
+        // Restaurar botón en caso de error
+        const btnRespaldo = document.getElementById('btnRespaldoCompleto');
+        if (btnRespaldo) {
+            btnRespaldo.disabled = false;
+            btnRespaldo.innerHTML = '<i class="fas fa-database me-2"></i>Respaldo Completo';
+        }
+    }
+}
+
 
 // ============================================================
 // FUNCIONES PARA BALANCE FINANCIERO
 // ============================================================
 
 /**
- * Mostrar sección de balance financiero
+ * Mostrar secci n de balance financiero
  */
 function mostrarSeccionBalance() {
     const seccionBalance = document.getElementById('seccionBalanceFinanciero');
@@ -1050,13 +1145,13 @@ function mostrarSeccionBalance() {
     if (cardDetalles) cardDetalles.style.display = 'none';
     if (estadisticas) estadisticas.style.display = 'none';
     
-    // Ocultar gráficos normales
+    // Ocultar gr ficos normales
     const graficosRow = document.querySelector('.row.mb-4:has(#chartInventario)');
     if (graficosRow) graficosRow.style.display = 'none';
 }
 
 /**
- * Ocultar sección de balance financiero
+ * Ocultar secci n de balance financiero
  */
 function ocultarSeccionBalance() {
     const seccionBalance = document.getElementById('seccionBalanceFinanciero');
@@ -1067,7 +1162,7 @@ function ocultarSeccionBalance() {
     if (cardDetalles) cardDetalles.style.display = 'block';
     if (estadisticas) estadisticas.style.display = 'flex';
     
-    // Mostrar gráficos normales
+    // Mostrar gr ficos normales
     const graficosRow = document.querySelector('.row.mb-4:has(#chartInventario)');
     if (graficosRow) graficosRow.style.display = 'flex';
 }
@@ -1219,7 +1314,7 @@ async function cargarDesgloseRequisiciones() {
 }
 
 /**
- * Ver ticket de una requisición específica
+ * Ver ticket de una requisici n espec fica
  */
 async function verTicket(requisicionId) {
     try {
@@ -1244,15 +1339,15 @@ async function verTicket(requisicionId) {
             document.getElementById('ticketContent').innerHTML = `
                 <div class="ticket-container" style="font-family: monospace; background: #f8f9fa; padding: 20px; border-radius: 8px;">
                     <div class="text-center mb-3">
-                        <h4 class="mb-1"><i class="fas fa-warehouse me-2"></i>ALMACí‰N PINFRA</h4>
-                        <p class="text-muted mb-0">Ticket de Requisición</p>
+                        <h4 class="mb-1"><i class="fas fa-warehouse me-2"></i>ALMAC N PINFRA</h4>
+                        <p class="text-muted mb-0">Ticket de Requisici n</p>
                     </div>
                     
                     <hr style="border-style: dashed;">
                     
                     <div class="row mb-3">
                         <div class="col-6">
-                            <small class="text-muted">No. Requisición:</small><br>
+                            <small class="text-muted">No. Requisici n:</small><br>
                             <strong>${ticket.numero}</strong>
                         </div>
                         <div class="col-6 text-end">
@@ -1285,7 +1380,7 @@ async function verTicket(requisicionId) {
                     
                     <hr style="border-style: dashed;">
                     
-                    <h6 class="mb-2"><i class="fas fa-list me-2"></i>Detalle de Artículos</h6>
+                    <h6 class="mb-2"><i class="fas fa-list me-2"></i>Detalle de Art culos</h6>
                     <table class="table table-sm table-bordered mb-3">
                         <thead class="table-light">
                             <tr>
@@ -1318,7 +1413,7 @@ async function verTicket(requisicionId) {
                     <div class="text-center">
                         <small class="text-muted">
                             Generado: ${new Date().toLocaleString('es-MX')}<br>
-                            Almacén PINFRA - Sistema de Gestión
+                            Almac n PINFRA - Sistema de Gesti n
                         </small>
                     </div>
                 </div>
@@ -1341,7 +1436,7 @@ function imprimirTicket() {
     ventana.document.write(`
         <html>
         <head>
-            <title>Ticket de Requisición</title>
+            <title>Ticket de Requisici n</title>
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <style>
                 body { font-family: monospace; padding: 20px; }
@@ -1395,3 +1490,4 @@ function exportarBalanceExcel() {
     
     window.location.href = url;
 }
+

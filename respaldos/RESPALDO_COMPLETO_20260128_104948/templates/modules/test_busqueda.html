@@ -1,0 +1,31 @@
+{% extends "base_modulos.html" %}
+
+{% block title %}Test - PINFRA{% endblock %}
+
+{% block page_content %}
+<div class="container">
+    <h1>TEST DE RENDERIZACIÓN</h1>
+    
+    <div class="alert alert-info mt-4">
+        <h3>Si ves este mensaje, Flask está renderizando templates correctamente</h3>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <div class="row g-2 mb-3">
+                <div class="col-12">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="campoBusquedaTest" placeholder="Este es un TEST">
+                        <button class="btn btn-outline-secondary" type="button">×</button>
+                    </div>
+                </div>
+            </div>
+            <h5>Título de prueba</h5>
+        </div>
+        <div class="card-body">
+            <p>Si ves un campo de búsqueda arriba, entonces la estructura funciona.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

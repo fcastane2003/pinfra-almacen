@@ -1,0 +1,13 @@
+"""
+Blueprint de IA para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+ia_bp = Blueprint("ia", __name__)
+
+
+@ia_bp.route("/ia")
+def mostrar_ia():
+    # Aquí iría la lógica para mostrar información de IA
+    return render_template("ia/listar.html")

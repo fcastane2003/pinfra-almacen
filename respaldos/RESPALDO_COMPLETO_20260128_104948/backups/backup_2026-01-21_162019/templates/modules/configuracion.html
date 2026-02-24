@@ -1,0 +1,215 @@
+{% extends "base_modulos.html" %}
+
+{% block title %}Configuración - Almacén PINFRA{% endblock %}
+
+{% block page_content %}
+<div class="content-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1><i class="fas fa-cog me-2"></i>Configuración &amp; Mantenimiento</h1>
+        <div class="d-flex gap-2">
+            <button class="btn btn-info btn-sm" type="button" onclick="cargarEstadisticasSistema()">
+                <i class="fas fa-sync-alt me-1"></i>Actualizar
+            </button>
+            <button class="btn btn-warning btn-sm" type="button" onclick="limpiarCache()">
+                <i class="fas fa-trash me-1"></i>Limpiar Caché
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="content-main">
+    <!-- Tarjetas de Estadísticas del Sistema -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-database fa-2x" style="color: #007BFF;"></i>
+                    </div>
+                    <h6 class="text-muted">Base de Datos</h6>
+                    <h4 id="dbSize">0 MB</h4>
+                    <small class="text-muted">Tamaño actual</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-users fa-2x" style="color: #28A745;"></i>
+                    </div>
+                    <h6 class="text-muted">Usuarios Activos</h6>
+                    <h4 id="usuariosActivos">0</h4>
+                    <small class="text-muted">En el sistema</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-chart-bar fa-2x" style="color: #FFC107;"></i>
+                    </div>
+                    <h6 class="text-muted">Productos</h6>
+                    <h4 id="productosTotal">0</h4>
+                    <small class="text-muted">En inventario</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-hourglass fa-2x" style="color: #DC3545;"></i>
+                    </div>
+                    <h6 class="text-muted">Último Respaldo</h6>
+                    <h4 id="lastBackup">Nunca</h4>
+                    <small class="text-muted">Hace poco</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paneles de Funcionalidad -->
+    <div class="row">
+        <!-- Panel de Respaldos -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0"><i class="fas fa-save me-2"></i>Gestión de Respaldos</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small mb-4">Realiza respaldos automáticos de tu base de datos</p>
+                    
+                    <div class="mb-3">
+                        <label for="tipoRespaldo" class="form-label">Tipo de Respaldo</label>
+                        <select id="tipoRespaldo" class="form-select">
+                            <option value="completo">Respaldo Completo</option>
+                            <option value="incremental">Respaldo Incremental</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-success w-100 mb-3" type="button" onclick="respaldarBaseDatos()">
+                        <i class="fas fa-cloud-download-alt me-2"></i>Descargar Respaldo Ahora
+                    </button>
+
+                    <hr>
+
+                    <h6>Respaldos Anteriores</h6>
+                    <div id="respaldosList" class="list-group mt-2">
+                        <div class="list-group-item text-center text-muted py-3">
+                            <small>Sin respaldos registrados</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Mantenimiento -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0"><i class="fas fa-tools me-2"></i>Mantenimiento del Sistema</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small mb-4">Operaciones de optimización y limpieza</p>
+
+                    <div class="d-grid gap-2 mb-3">
+                        <button class="btn btn-outline-warning" type="button" onclick="limpiarCache()">
+                            <i class="fas fa-broom me-2"></i>Limpiar Caché
+                        </button>
+                        <button class="btn btn-outline-info" type="button" onclick="optimizarBaseDatos()">
+                            <i class="fas fa-magic me-2"></i>Optimizar Base de Datos
+                        </button>
+                        <button class="btn btn-outline-primary" type="button" onclick="regenerarIndices()">
+                            <i class="fas fa-sync me-2"></i>Regenerar Índices
+                        </button>
+                    </div>
+
+                    <hr>
+
+                    <div class="alert alert-info small mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Tip:</strong> Ejecuta estas operaciones en horarios de baja actividad para mejor rendimiento.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Información del Sistema -->
+    <div class="card mb-4">
+        <div class="card-header bg-white border-bottom">
+            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Información del Sistema</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="border-end pe-3">
+                        <p class="text-muted small mb-1">Versión</p>
+                        <p class="fw-bold mb-0" id="sysVersion">v1.0.0</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="border-end pe-3">
+                        <p class="text-muted small mb-1">Ambiente</p>
+                        <p class="fw-bold mb-0" id="sysAmbiente">Production</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="border-end pe-3">
+                        <p class="text-muted small mb-1">Base de Datos</p>
+                        <p class="fw-bold mb-0" id="sysBaseDatos">SQLite</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <p class="text-muted small mb-1">Estado</p>
+                    <p class="mb-0"><span class="badge bg-success">Activo</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Logs de Auditoría -->
+    <div class="card">
+        <div class="card-header bg-white border-bottom">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Registro de Actividades</h5>
+                <button class="btn btn-sm btn-outline-danger" type="button" onclick="limpiarLogs()">
+                    <i class="fas fa-eraser me-1"></i>Limpiar Logs
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm" id="logsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Acción</th>
+                            <th scope="col">Detalles</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                <small>Cargando registros...</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/configuracion.js') }}?v=4.1"></script>
+{% endblock %}

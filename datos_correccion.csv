@@ -1,0 +1,105 @@
+SKU,Producto,Stock_Actual,inicial,REQ_Entre,OC_INICIAL,ENTREGADO,DISPONIBLE,Stock_REAL
+PROD-001,Aceite lustrador para madera Rojo Atomizador 3 en 1,5,5.0,0,5,0.0,5.0,5.0
+PROD-002,Aceite lustrador para madera Rojo Botella 3 en 1,5,5.0,2,5,2.0,3.0,5.0
+PROD-003,Ajax Amonia (g),39,64.0,48,43,50.0,-7.0,39.0
+PROD-004,Ajax en Polvo,5,5.0,0,5,0.0,5.0,5.0
+PROD-005,Alcohol en gel galon 10 (g) (Mant),19,19.0,0,19,0.0,19.0,19.0
+PROD-006,Alcohol en gel galon 20 (g) (Mant),11,11.0,0,11,0.0,11.0,11.0
+PROD-007,Aspiradoras (Mant),4,4.0,0,4,0.0,4.0,4.0
+PROD-008,Bolsa Alta 50r 60x60,0,700.0,46,0,476.0,-476.0,0.0
+PROD-009,Bolsa Chica 24x24,15844,6450.0,29,11867,495.0,11372.0,14000.0
+PROD-010,Bolsa Mediana 50x70,750,1500.0,1,750,30.0,720.0,750.0
+PROD-011,Bolsa Alta 60x90,250,250.0,0,250,0.0,250.0,250.0
+PROD-012,Bomba destapacaños,6,4.0,2,6,2.0,4.0,6.0
+PROD-013,Bote de basura residuos peligrosos (Mant),7,7.0,0,7,0.0,7.0,7.0
+PROD-014,Botes de basura chicos,93,93.0,0,93,0.0,93.0,93.0
+PROD-015,Botes de basura grandes,7,7.0,0,7,0.0,7.0,7.0
+PROD-016,Cepillo pelo de camello (vidrios),3,3.0,0,3,0.0,3.0,3.0
+PROD-017,Escoba plástico Hechicera,20,18.0,3,14,3.0,11.0,15.0
+PROD-018,Cloralex,64,27.0,13,42,13.0,29.0,51.0
+PROD-019,Cubeta Verde,3,4.0,2,3,2.0,1.0,3.0
+PROD-020,Detergente en Polvo,1,3.0,1,1,1.0,0.0,1.0
+PROD-021,Disco Bonet Blanco,1,1.0,0,1,0.0,1.0,1.0
+PROD-022,Disco Bonet Canela,0,1.0,0,0,0.0,0.0,0.0
+PROD-023,Disco Bonet Negro,3,3.0,0,3,0.0,3.0,3.0
+PROD-024,Disco Bonet Verde,9,9.0,0,9,0.0,9.0,9.0
+PROD-025,Easy off,4,4.0,0,4,0.0,4.0,4.0
+PROD-026,Escoba de mijo,20,18.0,2,20,3.0,17.0,20.0
+PROD-027,Escoba plastico grande,0,0.0,2,0,2.0,-2.0,0.0
+PROD-028,Fabuloso,52,15.0,14,29,14.0,15.0,39.0
+PROD-029,Fibra Blanca,95,52.0,3,83,3.0,80.0,95.0
+PROD-030,Fibra Negra,95,41.0,7,83,7.0,76.0,95.0
+PROD-031,Fibra Verde,79,51.0,18,68,19.0,49.0,79.0
+PROD-032,Franela Blanca,85,15.0,3,35,5.0,30.0,85.0
+PROD-033,Guantes Amarillo 7,64,46.0,1,54,1.0,53.0,59.0
+PROD-034,Guantes Amarillo 8,38,40.0,11,40,12.0,28.0,38.0
+PROD-035,Guantes de nitrilo (Mant),66,66.0,0,66,0.0,66.0,66.0
+PROD-036,Guantes Rojo 7,13,9.0,1,3,1.0,2.0,8.0
+PROD-037,Guantes Rojo 8,11,27.0,16,13,17.0,-4.0,10.0
+PROD-038,Hipoclorito al 10%,70,68.0,54,72,57.0,15.0,70.0
+PROD-039,Hipoclorito al 13% (Mant),20,20.0,0,20,0.0,20.0,20.0
+PROD-040,Jabon con cloro (g),41,20.0,38,43,25.5,17.5,41.0
+PROD-041,Desengrasante Solvoplus HP (Mant),19,20.0,1,19,1.0,18.0,19.0
+PROD-042,Jabon para Alfombras 10 kg Polvo,3,3.0,0,3,0.0,3.0,3.0
+PROD-043,Jabon para trastes (g),29,10.0,5,30,7.0,23.0,29.0
+PROD-044,Jalador para Piso,6,8.0,1,6,1.0,5.0,6.0
+PROD-045,Jalador para vidrios Azul,4,4.0,0,4,0.0,4.0,4.0
+PROD-046,Limpia vidrios (g),28,33.0,9,30,9.0,21.0,28.0
+PROD-047,Limpiador multiusos (fabuloso g),4,60.0,56,4,62.0,-58.0,4.0
+PROD-048,Limpiador p/acero inoxidable,1,1.0,0,1,0.0,1.0,1.0
+PROD-049,Limpiador para madera - Pledge,16,9.0,1,16,1.0,15.0,16.0
+PROD-050,Limpiador para piso de madera - Bruce,2,2.0,0,2,0.0,2.0,2.0
+PROD-051,Limpiador para piso de madera - DU CHATEAU,2,2.0,0,2,0.0,2.0,2.0
+PROD-052,Limpiador para pisos de madera - Alex,12,17.0,2,13,5.0,8.0,12.0
+PROD-053,Limpiador para serpentines (Mant),0,15.0,1,0,15.0,-15.0,0.0
+PROD-054,Masetas de mimbre (Mant),7,7.0,0,7,0.0,7.0,7.0
+PROD-055,Masetas de plastico color café (Mant),10,10.0,0,10,0.0,10.0,10.0
+PROD-056,Mechudo,20,25.0,10,17,12.0,5.0,20.0
+PROD-057,Mechudo rojo,4,4.0,0,4,0.0,4.0,4.0
+PROD-058,Micro Fibra Amarilla,50,23.0,3,40,3.0,37.0,62.0
+PROD-059,Micro Fibra Amarilla (ch),5,5.0,0,5,0.0,5.0,4.0
+PROD-060,Micro Fibra Azul,43,6.0,8,33,8.0,25.0,34.0
+PROD-061,Micro Fibra Blanca,3,8.0,5,3,5.0,-2.0,3.0
+PROD-062,Micro Fibra Gris,0,7.0,1,0,1.0,-1.0,0.0
+PROD-063,Micro Fibra Verde,34,6.0,4,24,4.0,20.0,24.0
+PROD-064,Mop,2,2.0,0,2,0.0,2.0,2.0
+PROD-065,Papel Higienico (Rollo) Dalia,237,123.0,14,33,549.0,-516.0,237.0
+PROD-066,Papel Higienico Petalo (colchón),375,106.0,2,294,33.0,261.0,375.0
+PROD-067,Pastillas media luna sanitisantes,242,33.0,20,42,74.0,-32.0,142.0
+PROD-068,Pino del Bosque,4,20.0,14,4,14.0,-10.0,4.0
+PROD-069,Pinol,50,18.0,6,27,6.0,21.0,38.0
+PROD-070,Recojedor metalico,7,7.0,0,7,0.0,7.0,7.0
+PROD-071,Sanitizante Biodegradable Fercom (Mant),65,65.0,0,65,0.0,65.0,65.0
+PROD-072,Shampoo  para manos (g),0,40.0,1,0,20.0,-20.0,0.0
+PROD-073,Tapete anti salpicadura,42,10.0,1,12,8.0,4.0,42.0
+PROD-074,Toalla (Rollo) PETALO,352,130.0,15,118,229.0,-111.0,352.0
+PROD-075,Bolsa Gde 40x48,3514,,12,1544,161.0,1383.0,2750.0
+PROD-076,Jabón Líquido para manos Rojo (g),50,,1,50,10.0,40.0,50.0
+PROD-077,Fabuloso Concentrado (g),53,,0,53,0.0,53.0,50.0
+PROD-078,Guantes Amarillo 9,13,,2,13,3.0,10.0,14.0
+PROD-079,Jerga Carpe,90,,1,40,4.0,36.0,71.0
+PROD-080,Lampara Led MR-16,0,,2,0,40.0,-40.0,0.0
+PROD-081,Lampara FLC Lineal,0,,2,20,25.0,-5.0,0.0
+PROD-082,LUM SOB TECH,0,,1,0,4.0,-4.0,0.0
+PROD-083,LUM BL FLAT,0,,1,0,4.0,-4.0,0.0
+PROD-084,Lampara Led Illux TL-1530,0,,0,0,0.0,0.0,0.0
+PROD-085,Cepillo Lava Vidrios,2,,0,2,0.0,2.0,2.0
+PROD-086,Disco Melamina 20,0,,0,0,0.0,0.0,0.0
+PROD-087,Disco Bonette 19,11,,0,6,0.0,6.0,11.0
+PROD-088,Guantes Rojo 9,14,,1,14,1.0,13.0,14.0
+PROD-089,Franela Roja,20,,5,25,5.0,20.0,20.0
+PROD-090,Franela Gris,20,,5,25,5.0,20.0,20.0
+PROD-091,Atomizador 1/2 lt,29,,1,9,1.0,8.0,19.0
+PROD-092,Disco de piso Canela 19,8,,2,4,2.0,2.0,8.0
+PROD-093,Disco de piso Azul 19,5,,0,5,0.0,5.0,5.0
+PROD-094,Limpiador para vidrios Windex,11,,1,2,1.0,1.0,11.0
+PROD-095,Fibra para Trastes Verde con Amarillo,20,,1,8,1.0,7.0,20.0
+PROD-096,Micro Fibra,30,,0,30,0.0,30.0,10.0
+PROD-097,Master Trapeador,9,,0,9,0.0,9.0,9.0
+PROD-098,Cuñas de 3 Pulgadas,0,,0,0,0.0,0.0,0.0
+PROD-099,Espátula Flexible de 2 pulgadas,0,,0,0,0.0,0.0,0.0
+PROD-100,Dispensador de Jabón ,2,,0,2,0.0,2.0,2.0
+PROD-101,Dispensador de Toalla,2,,0,2,0.0,2.0,2.0
+PROD-102,Dispensador de Papel Jumbo,2,,0,2,0.0,2.0,2.0
+PROD-103,Cepillos Lava,5,,0,5,0.0,5.0,5.0
+PROD-104,Repuesto par Master Trapeador,1,,0,1,0.0,1.0,1.0

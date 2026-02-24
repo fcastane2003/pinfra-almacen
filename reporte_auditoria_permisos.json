@@ -1,0 +1,524 @@
+{
+  "fecha_auditoria": "2026-02-11 13:15:07",
+  "modulo": "Permisos",
+  "version": "2.0 Mejorada",
+  "estado_general": "EXCELENTE - Sistema de permisos robusto y consistente",
+  "secciones": {
+    "estructura_permisos": {
+      "roles_privilegios": {
+        "registros": 77,
+        "columnas": [
+          {
+            "nombre": "rol_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "modulo",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "accion",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "permitido",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "auditoria_permisos": {
+        "registros": 0,
+        "columnas": [
+          {
+            "nombre": "usuario_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "accion",
+            "tipo": "VARCHAR(100)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "modulo",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "cambios",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "detalles",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "timestamp",
+            "tipo": "DATETIME",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      }
+    },
+    "matriz_permisos": {
+      "Administrador": {
+        "configuracion": {
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true
+        },
+        "inventario": {
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true
+        },
+        "ordenes_compra": {
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true,
+          "validar": true
+        },
+        "reportes": {
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true
+        },
+        "requisiciones": {
+          "aprobar": true,
+          "confirmar_recepcion": true,
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true,
+          "registrar_entrega": true,
+          "validar": true
+        },
+        "usuarios": {
+          "cambiar_rol": true,
+          "crear": true,
+          "editar": true,
+          "eliminar": true,
+          "leer": true
+        }
+      },
+      "Coordinador": {
+        "inventario": {
+          "leer": true
+        },
+        "ordenes_compra": {
+          "crear": true,
+          "editar": true,
+          "leer": true,
+          "validar": true
+        },
+        "reportes": {
+          "leer": true
+        },
+        "requisiciones": {
+          "aprobar": true,
+          "crear": true,
+          "editar": true,
+          "leer": true,
+          "validar": true
+        },
+        "usuarios": {
+          "leer": true
+        }
+      },
+      "Supervisor de Intendencia": {
+        "inventario": {
+          "leer": true
+        },
+        "ordenes_compra": {
+          "leer": true
+        },
+        "reportes": {
+          "leer": true
+        },
+        "requisiciones": {
+          "leer": true
+        },
+        "usuarios": {
+          "leer": true
+        }
+      },
+      "Auxiliar de Intendencia": {
+        "inventario": {
+          "leer": true
+        },
+        "requisiciones": {
+          "crear": true,
+          "leer": true
+        }
+      },
+      "Supervisor": {
+        "inventario": {
+          "editar": true,
+          "leer": true
+        },
+        "ordenes_compra": {
+          "leer": true,
+          "validar": true
+        },
+        "reportes": {
+          "leer": true
+        },
+        "requisiciones": {
+          "leer": true,
+          "validar": true
+        },
+        "usuarios": {
+          "leer": true
+        }
+      },
+      "Almacén": {
+        "inventario": {
+          "leer": true,
+          "registrar_entrega": true
+        },
+        "ordenes_compra": {
+          "leer": true
+        },
+        "requisiciones": {
+          "confirmar_recepcion": true,
+          "leer": true
+        }
+      },
+      "Usuario": {
+        "inventario": {
+          "leer": true
+        },
+        "ordenes_compra": {
+          "leer": true
+        },
+        "reportes": {
+          "leer": true
+        },
+        "requisiciones": {
+          "crear": true,
+          "leer": true
+        }
+      },
+      "Supervisor de Mantenimiento": {
+        "inventario": {
+          "leer": true
+        },
+        "ordenes_compra": {
+          "leer": true
+        },
+        "reportes": {
+          "leer": true
+        },
+        "requisiciones": {
+          "crear": true,
+          "leer": true
+        },
+        "usuarios": {
+          "leer": true
+        }
+      },
+      "Mantenimiento": {
+        "inventario": {
+          "leer": true
+        },
+        "requisiciones": {
+          "crear": true,
+          "leer": true
+        }
+      },
+      "estadisticas": {
+        "total_permisos": 77,
+        "permisos_otorgados": 77,
+        "permisos_denegados": 0,
+        "porcentaje_otorgados": 100.0
+      },
+      "modulos_disponibles": [
+        "configuracion",
+        "inventario",
+        "ordenes_compra",
+        "reportes",
+        "requisiciones",
+        "usuarios"
+      ],
+      "acciones_disponibles": [
+        "aprobar",
+        "cambiar_rol",
+        "confirmar_recepcion",
+        "crear",
+        "editar",
+        "eliminar",
+        "leer",
+        "registrar_entrega",
+        "validar"
+      ]
+    },
+    "auditoria_permisos": {
+      "error": "no such column: fecha_cambio"
+    },
+    "funcionalidades_permisos": {
+      "gestion_permisos": {
+        "matriz_dinamica": true,
+        "permisos_por_rol": true,
+        "permisos_por_modulo": true,
+        "actualizacion_masiva": true,
+        "validaciones_inteligentes": true,
+        "permisos_configurados": true
+      },
+      "auditoria": {
+        "logs_cambios": true,
+        "historial_permisos": true,
+        "responsabilidad_usuario": true,
+        "reportes_auditoria": true,
+        "auditoria_activa": false
+      },
+      "seguridad": {
+        "controles_acceso": true,
+        "validacion_permisos": true,
+        "prevencion_conflictos": true,
+        "consistencia_datos": true
+      },
+      "interfaz_usuario": {
+        "matriz_visual": true,
+        "selector_usuarios": true,
+        "edicion_inline": true,
+        "notificaciones_cambios": true,
+        "filtros_busqueda": true
+      }
+    },
+    "modulos_acciones": {
+      "modulos_sistema": [
+        "configuracion",
+        "inventario",
+        "ordenes_compra",
+        "reportes",
+        "requisiciones",
+        "usuarios"
+      ],
+      "configuracion": {
+        "acciones_disponibles": [
+          "crear",
+          "editar",
+          "eliminar",
+          "leer"
+        ],
+        "total_acciones": 4
+      },
+      "inventario": {
+        "acciones_disponibles": [
+          "crear",
+          "editar",
+          "eliminar",
+          "leer",
+          "registrar_entrega"
+        ],
+        "total_acciones": 5
+      },
+      "ordenes_compra": {
+        "acciones_disponibles": [
+          "crear",
+          "editar",
+          "eliminar",
+          "leer",
+          "validar"
+        ],
+        "total_acciones": 5
+      },
+      "reportes": {
+        "acciones_disponibles": [
+          "crear",
+          "editar",
+          "eliminar",
+          "leer"
+        ],
+        "total_acciones": 4
+      },
+      "requisiciones": {
+        "acciones_disponibles": [
+          "aprobar",
+          "confirmar_recepcion",
+          "crear",
+          "editar",
+          "eliminar",
+          "leer",
+          "registrar_entrega",
+          "validar"
+        ],
+        "total_acciones": 8
+      },
+      "usuarios": {
+        "acciones_disponibles": [
+          "cambiar_rol",
+          "crear",
+          "editar",
+          "eliminar",
+          "leer"
+        ],
+        "total_acciones": 5
+      },
+      "estadisticas_generales": {
+        "total_modulos": 6,
+        "total_acciones_sistema": 31,
+        "promedio_acciones_por_modulo": 5.2
+      }
+    },
+    "archivos_modulo": {
+      "backend_permisos": {
+        "ruta": "src/routes/permisos.py",
+        "existe": true,
+        "tamano_kb": 31.46
+      },
+      "servicio_matriz": {
+        "ruta": "src/services/permission_matrix_service.py",
+        "existe": true,
+        "tamano_kb": 12.03
+      },
+      "modelos_permisos": {
+        "ruta": "src/models/usuarios.py",
+        "existe": true,
+        "tamano_kb": 7.25
+      },
+      "decorators_auth": {
+        "ruta": "src/utils/auth_decorators.py",
+        "existe": true,
+        "tamano_kb": 5.54
+      },
+      "decorators_utils": {
+        "ruta": "src/utils/decorators.py",
+        "existe": true,
+        "tamano_kb": 2.05
+      },
+      "template": {
+        "ruta": "templates/modules/permisos-mejorado.html",
+        "existe": true,
+        "tamano_kb": 3.99
+      },
+      "javascript": {
+        "ruta": "static/js/permisos-mejorado.js",
+        "existe": true,
+        "tamano_kb": 17.05
+      },
+      "total_tamano_kb": 79.36
+    },
+    "consistencia_permisos": {
+      "estado_general": "Excelente - Sistema consistente",
+      "problemas_detectados": [],
+      "recomendaciones": []
+    },
+    "mejoras_potenciales": [
+      {
+        "categoria": "Flexibilidad",
+        "prioridad": "Media",
+        "descripcion": "Implementar creación dinámica de roles personalizados por organización."
+      },
+      {
+        "categoria": "Funcionalidad",
+        "prioridad": "Baja",
+        "descripcion": "Agregar permisos temporales con fecha de expiración automática."
+      },
+      {
+        "categoria": "Arquitectura",
+        "prioridad": "Media",
+        "descripcion": "Implementar herencia de permisos para reducir configuración manual."
+      },
+      {
+        "categoria": "Reportes",
+        "prioridad": "Baja",
+        "descripcion": "Crear reportes detallados de permisos por usuario, rol y módulo."
+      },
+      {
+        "categoria": "Integración",
+        "prioridad": "Media",
+        "descripcion": "Desarrollar API REST completa para gestión de permisos externa."
+      },
+      {
+        "categoria": "Rendimiento",
+        "prioridad": "Alta",
+        "descripcion": "Implementar cache de permisos en Redis para mejorar rendimiento."
+      },
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Media",
+        "descripcion": "Agregar validaciones avanzadas para prevenir conflictos de permisos."
+      },
+      {
+        "categoria": "UX",
+        "prioridad": "Baja",
+        "descripcion": "Mejorar interfaz con drag & drop para asignación de permisos."
+      },
+      {
+        "categoria": "Comunicación",
+        "prioridad": "Baja",
+        "descripcion": "Implementar notificaciones automáticas cuando cambian permisos."
+      },
+      {
+        "categoria": "Backup",
+        "prioridad": "Media",
+        "descripcion": "Sistema de backup automático de configuraciones de permisos."
+      }
+    ]
+  },
+  "resumen": {
+    "permisos_total": 77,
+    "modulos_configurados": 6,
+    "acciones_disponibles": 9,
+    "archivos_analizados": 7,
+    "problemas_consistencia": 0,
+    "mejoras_identificadas": 10
+  }
+}

@@ -1,0 +1,255 @@
+requisicion_id,estado_anterior,estado_nuevo,usuario_id,comentarios,fecha_cambio,id,creado_en,actualizado_en
+1,,Pendiente,9,Requisicion creada,2025-10-06 09:00:00.000000,1,2025-12-23 23:29:42.617680,2025-12-23 23:29:42.617686
+1,Pendiente,Validado,4,Requisicion validada por Supervisor,2025-10-06 10:30:00.000000,2,2025-12-23 23:29:42.617688,2025-12-23 23:29:42.617689
+1,Validado,Aprobado,2,Requisicion aprobada por Coordinador,2025-10-06 11:45:00.000000,3,2025-12-23 23:29:42.617690,2025-12-23 23:29:42.617691
+1,Aprobado,Entregada,3,Productos entregados al solicitante,2025-10-06 14:00:00.000000,4,2025-12-23 23:29:42.617693,2025-12-23 23:29:42.617694
+2,Pendiente,Aprobado,,Requisición aprobada,2025-10-06 00:00:00.000000,5,2025-12-26 16:01:28.702146,2025-12-26 16:01:28.702149
+2,Aprobado,Entregada,,Productos entregados,2025-10-06 00:00:00.000000,6,2025-12-26 16:01:28.702150,2025-12-26 16:01:28.702151
+3,Pendiente,Aprobado,,Requisición aprobada,2025-10-06 00:00:00.000000,7,2025-12-26 16:01:28.707953,2025-12-26 16:01:28.707958
+3,Aprobado,Entregada,,Productos entregados,2025-10-06 00:00:00.000000,8,2025-12-26 16:01:28.707962,2025-12-26 16:01:28.707965
+4,Pendiente,Aprobado,,Requisición aprobada,2025-10-06 00:00:00.000000,9,2025-12-26 16:01:28.714233,2025-12-26 16:01:28.714239
+4,Aprobado,Entregada,,Productos entregados,2025-10-06 00:00:00.000000,10,2025-12-26 16:01:28.714243,2025-12-26 16:01:28.714246
+5,Pendiente,Aprobado,,Requisición aprobada,2025-10-06 00:00:00.000000,11,2025-12-26 16:01:28.718777,2025-12-26 16:01:28.718780
+5,Aprobado,Entregada,,Productos entregados,2025-10-06 00:00:00.000000,12,2025-12-26 16:01:28.718781,2025-12-26 16:01:28.718783
+6,Pendiente,Aprobado,,Requisición aprobada,2025-10-07 00:00:00.000000,13,2025-12-26 16:01:28.723221,2025-12-26 16:01:28.723224
+6,Aprobado,Entregada,,Productos entregados,2025-10-07 00:00:00.000000,14,2025-12-26 16:01:28.723225,2025-12-26 16:01:28.723227
+7,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,15,2025-12-26 16:01:28.727378,2025-12-26 16:01:28.727381
+7,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,16,2025-12-26 16:01:28.727382,2025-12-26 16:01:28.727383
+8,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,17,2025-12-26 16:01:28.734053,2025-12-26 16:01:28.734058
+8,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,18,2025-12-26 16:01:28.734061,2025-12-26 16:01:28.734064
+9,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,19,2025-12-26 16:01:28.739966,2025-12-26 16:01:28.739972
+9,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,20,2025-12-26 16:01:28.739976,2025-12-26 16:01:28.739979
+10,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,21,2025-12-26 16:01:28.747035,2025-12-26 16:01:28.747042
+10,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,22,2025-12-26 16:01:28.747045,2025-12-26 16:01:28.747048
+11,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,23,2025-12-26 16:01:28.752916,2025-12-26 16:01:28.752922
+11,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,24,2025-12-26 16:01:28.752926,2025-12-26 16:01:28.752929
+12,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,25,2025-12-26 16:01:28.759019,2025-12-26 16:01:28.759026
+12,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,26,2025-12-26 16:01:28.759030,2025-12-26 16:01:28.759032
+13,Pendiente,Aprobado,,Requisición aprobada,2025-10-18 00:00:00.000000,27,2025-12-26 16:01:28.765929,2025-12-26 16:01:28.765935
+13,Aprobado,Entregada,,Productos entregados,2025-10-18 00:00:00.000000,28,2025-12-26 16:01:28.765937,2025-12-26 16:01:28.765939
+14,Pendiente,Aprobado,,Requisición aprobada,2025-10-18 00:00:00.000000,29,2025-12-26 16:01:28.771355,2025-12-26 16:01:28.771358
+14,Aprobado,Entregada,,Productos entregados,2025-10-18 00:00:00.000000,30,2025-12-26 16:01:28.771359,2025-12-26 16:01:28.771361
+15,Pendiente,Aprobado,,Requisición aprobada,2025-10-20 00:00:00.000000,31,2025-12-26 16:01:28.776520,2025-12-26 16:01:28.776525
+15,Aprobado,Entregada,,Productos entregados,2025-10-20 00:00:00.000000,32,2025-12-26 16:01:28.776529,2025-12-26 16:01:28.776532
+16,Pendiente,Aprobado,,Requisición aprobada,2025-10-13 00:00:00.000000,33,2025-12-26 16:01:28.783057,2025-12-26 16:01:28.783062
+16,Aprobado,Entregada,,Productos entregados,2025-10-13 00:00:00.000000,34,2025-12-26 16:01:28.783066,2025-12-26 16:01:28.783068
+17,Pendiente,Aprobado,,Requisición aprobada,2025-10-20 00:00:00.000000,35,2025-12-26 16:01:28.788654,2025-12-26 16:01:28.788660
+17,Aprobado,Entregada,,Productos entregados,2025-10-20 00:00:00.000000,36,2025-12-26 16:01:28.788664,2025-12-26 16:01:28.788667
+18,Pendiente,Aprobado,,Requisición aprobada,2025-10-20 00:00:00.000000,37,2025-12-26 16:01:28.794554,2025-12-26 16:01:28.794561
+18,Aprobado,Entregada,,Productos entregados,2025-10-20 00:00:00.000000,38,2025-12-26 16:01:28.794565,2025-12-26 16:01:28.794568
+19,Pendiente,Aprobado,,Requisición aprobada,2025-10-20 00:00:00.000000,39,2025-12-26 16:01:28.801111,2025-12-26 16:01:28.801117
+19,Aprobado,Entregada,,Productos entregados,2025-10-20 00:00:00.000000,40,2025-12-26 16:01:28.801121,2025-12-26 16:01:28.801124
+20,Pendiente,Aprobado,,Requisición aprobada,2025-10-20 00:00:00.000000,41,2025-12-26 16:01:28.805351,2025-12-26 16:01:28.805358
+20,Aprobado,Entregada,,Productos entregados,2025-10-20 00:00:00.000000,42,2025-12-26 16:01:28.805362,2025-12-26 16:01:28.805365
+78,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:40.078690,43,2026-01-08 01:09:40.078699,2026-01-08 01:09:40.078704
+79,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:42.253660,44,2026-01-08 01:09:42.253674,2026-01-08 01:09:42.253681
+80,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:44.653168,45,2026-01-08 01:09:44.653181,2026-01-08 01:09:44.653187
+81,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:46.879361,46,2026-01-08 01:09:46.879366,2026-01-08 01:09:46.879369
+82,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:49.228774,47,2026-01-08 01:09:49.228792,2026-01-08 01:09:49.228799
+83,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:51.401652,48,2026-01-08 01:09:51.401687,2026-01-08 01:09:51.401695
+84,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-08 01:09:53.492717,49,2026-01-08 01:09:53.492730,2026-01-08 01:09:53.492738
+85,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-12 19:27:14.644713,50,2026-01-12 19:27:14.644728,2026-01-12 19:27:14.644736
+85,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-12 19:42:44.029187,51,2026-01-12 19:42:44.029192,2026-01-12 19:42:44.029195
+86,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-14 23:35:04.137944,52,2026-01-14 23:35:04.137957,2026-01-14 23:35:04.137963
+86,Aprobada,Entregada,1,Test entrega después de migración,2026-01-14 23:59:06.430772,53,2026-01-14 23:59:06.430778,2026-01-14 23:59:06.430782
+87,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:31:18.171514,54,2026-01-15 00:31:18.171531,2026-01-15 00:31:18.171535
+88,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:35:13.936381,55,2026-01-15 00:35:13.936403,2026-01-15 00:35:13.936412
+89,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:35:18.368663,56,2026-01-15 00:35:18.368679,2026-01-15 00:35:18.368687
+90,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:35:22.054433,57,2026-01-15 00:35:22.054455,2026-01-15 00:35:22.054468
+91,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:35:27.202998,58,2026-01-15 00:35:27.203012,2026-01-15 00:35:27.203019
+92,Pendiente,Aprobada,2,Requisición aprobada por coordinador,2026-01-15 00:35:30.300100,59,2026-01-15 00:35:30.300120,2026-01-15 00:35:30.300130
+87,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:02.249191,60,2026-01-15 00:36:02.249212,2026-01-15 00:36:02.249225
+88,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:06.907748,61,2026-01-15 00:36:06.907770,2026-01-15 00:36:06.907782
+89,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:11.987716,62,2026-01-15 00:36:11.987738,2026-01-15 00:36:11.987752
+90,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:15.449577,63,2026-01-15 00:36:15.449600,2026-01-15 00:36:15.449613
+91,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:19.019172,64,2026-01-15 00:36:19.019196,2026-01-15 00:36:19.019209
+92,Aprobada,Entregada,3,Productos entregados por almacén,2026-01-15 00:36:22.557488,65,2026-01-15 00:36:22.557510,2026-01-15 00:36:22.557523
+93,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,66,2026-01-20 15:30:18.638385,2026-01-20 15:30:18.638395
+93,Aprobada,Entregada,3,Productos entregados por almacén,,67,2026-01-20 15:30:37.233134,2026-01-20 15:30:37.233143
+94,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,68,2026-01-21 23:00:01.265002,2026-01-21 23:00:01.265015
+95,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,69,2026-01-21 23:00:03.891156,2026-01-21 23:00:03.891162
+96,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,70,2026-01-21 23:00:06.474539,2026-01-21 23:00:06.474635
+97,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,71,2026-01-21 23:00:09.170882,2026-01-21 23:00:09.170895
+98,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,72,2026-01-21 23:00:11.584958,2026-01-21 23:00:11.584964
+94,Aprobada,Entregada,3,Productos entregados por almacén,,73,2026-01-21 23:07:17.497436,2026-01-21 23:07:17.497451
+95,Aprobada,Entregada,3,Productos entregados por almacén,,74,2026-01-21 23:07:20.388031,2026-01-21 23:07:20.388046
+96,Aprobada,Entregada,3,Productos entregados por almacén,,75,2026-01-21 23:07:24.778834,2026-01-21 23:07:24.778842
+97,Aprobada,Entregada,3,Productos entregados por almacén,,76,2026-01-21 23:07:27.386188,2026-01-21 23:07:27.386196
+100,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,77,2026-01-21 23:08:03.706964,2026-01-21 23:08:03.706969
+99,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,78,2026-01-21 23:08:06.247564,2026-01-21 23:08:06.247569
+100,Aprobada,Entregada,3,Productos entregados por almacén,,79,2026-01-22 00:04:22.713572,2026-01-22 00:04:22.713578
+98,NULL,Entregada,3,Actualización de estado - Requisición entregada,,80,2026-01-22 00:08:29.166616,2026-01-22 00:08:29.166620
+99,NULL,Entregada,3,Actualización de estado - Requisición entregada,,81,2026-01-22 00:08:29.166621,2026-01-22 00:08:29.166622
+98,Pendiente,Entregada,3,Actualización de estado a entregada,,82,2026-01-22 00:11:19.651191,2026-01-22 00:11:19.651196
+99,Pendiente,Entregada,3,Actualización de estado a entregada,,83,2026-01-22 00:11:19.656920,2026-01-22 00:11:19.656926
+101,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,84,2026-01-23 21:07:09.818054,2026-01-23 21:07:09.818075
+102,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,105,2026-01-23 21:09:19.396627,2026-01-23 21:09:19.396632
+103,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,106,2026-01-23 21:09:29.600377,2026-01-23 21:09:29.600383
+104,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,107,2026-01-23 21:09:37.317330,2026-01-23 21:09:37.317335
+105,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,108,2026-01-23 21:09:48.011315,2026-01-23 21:09:48.011325
+106,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,109,2026-01-23 21:09:55.844889,2026-01-23 21:09:55.844894
+101,Aprobada,Entregada,3,Productos entregados por almacén,,113,2026-01-23 21:11:05.914058,2026-01-23 21:11:05.914063
+103,Aprobada,Entregada,3,Productos entregados por almacén,,114,2026-01-23 21:11:25.083557,2026-01-23 21:11:25.083563
+104,Aprobada,Entregada,3,Productos entregados por almacén,,115,2026-01-23 21:11:36.022801,2026-01-23 21:11:36.022806
+105,Aprobada,Entregada,3,Productos entregados por almacén,,116,2026-01-23 21:11:45.502622,2026-01-23 21:11:45.502627
+106,Aprobada,Entregada,3,Productos entregados por almacén,,117,2026-01-23 21:11:54.952435,2026-01-23 21:11:54.952440
+74,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,118,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+75,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,119,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+76,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,120,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+77,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,121,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+34,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,122,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+35,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-26T13:50:48.205427,123,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+36,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,124,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+37,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,125,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+38,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,126,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+39,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-26T13:50:48.205427,127,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+40,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,128,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+41,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-26T13:50:48.205427,129,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+42,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,130,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+107,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-28 23:36:26.418482,131,2026-01-28 23:36:26.418482,2026-01-28 23:36:26.418482
+108,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-28 23:56:53.832320,132,2026-01-28 23:56:53.832320,2026-01-28 23:56:53.832320
+109,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-28 23:58:26.933755,133,2026-01-28 23:58:26.933755,2026-01-28 23:58:26.933755
+110,Pendiente,Entregada,15,Historial generado automáticamente,2026-01-29 00:02:35.906446,134,2026-01-29 00:02:35.906446,2026-01-29 00:02:35.906446
+111,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-29 00:17:27.170119,135,2026-01-29 00:17:27.170119,2026-01-29 00:17:27.170119
+112,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-29 00:28:11.791743,136,2026-01-29 00:28:11.791743,2026-01-29 00:28:11.791743
+113,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-29 00:30:49.042859,137,2026-01-29 00:30:49.042859,2026-01-29 00:30:49.042859
+43,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,138,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+44,Pendiente,Entregada,13,Historial generado automáticamente,2026-01-26T13:50:48.205427,139,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+45,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,140,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+46,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-26T13:50:48.205427,141,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+47,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,142,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+48,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,143,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+49,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,144,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+114,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-29 00:40:03.335880,145,2026-01-29 00:40:03.335880,2026-01-29 00:40:03.335880
+50,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-26T13:50:48.205427,146,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+51,Pendiente,Entregada,5,Historial generado automáticamente,2026-01-26T13:50:48.205427,147,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+52,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-26T13:50:48.205427,148,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+53,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,149,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+115,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-29 15:19:01.307304,150,2026-01-29 15:19:01.307304,2026-01-29 15:19:01.307304
+116,Pendiente,Entregada,15,Historial generado automáticamente,2026-01-29 15:21:58.807380,151,2026-01-29 15:21:58.807380,2026-01-29 15:21:58.807380
+117,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-29 15:24:00.844868,152,2026-01-29 15:24:00.844868,2026-01-29 15:24:00.844868
+118,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-29 15:25:52.779458,153,2026-01-29 15:25:52.779458,2026-01-29 15:25:52.779458
+119,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-29 15:27:43.654307,154,2026-01-29 15:27:43.654307,2026-01-29 15:27:43.654307
+120,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-29 15:29:51.965720,155,2026-01-29 15:29:51.965720,2026-01-29 15:29:51.965720
+121,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-29 15:32:28.756237,156,2026-01-29 15:32:28.756237,2026-01-29 15:32:28.756237
+54,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,157,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+55,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,158,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+56,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,159,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+57,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-26T13:50:48.205427,160,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+122,Pendiente,Entregada,13,Historial generado automáticamente,2026-01-29 15:36:45.708116,161,2026-01-29 15:36:45.708116,2026-01-29 15:36:45.708116
+58,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,162,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+59,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,163,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+60,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-26T13:50:48.205427,164,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+61,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-26T13:50:48.205427,165,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+62,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,166,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+63,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,167,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+21,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,168,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+22,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,169,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+123,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-29 15:39:38.077508,170,2026-01-29 15:39:38.077508,2026-01-29 15:39:38.077508
+124,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-29 15:41:18.359236,171,2026-01-29 15:41:18.359236,2026-01-29 15:41:18.359236
+125,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-29 15:43:25.818103,172,2026-01-29 15:43:25.818103,2026-01-29 15:43:25.818103
+126,Pendiente,Entregada,15,Historial generado automáticamente,2026-01-29 15:44:42.581383,173,2026-01-29 15:44:42.581383,2026-01-29 15:44:42.581383
+127,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-29 15:46:13.013581,174,2026-01-29 15:46:13.013581,2026-01-29 15:46:13.013581
+128,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-29 15:48:19.803371,175,2026-01-29 15:48:19.803371,2026-01-29 15:48:19.803371
+129,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-29 15:50:10.228534,176,2026-01-29 15:50:10.228534,2026-01-29 15:50:10.228534
+64,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,177,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+65,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-26T13:50:48.205427,178,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+66,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,179,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+67,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,180,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+68,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,181,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+69,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,182,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+70,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,183,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+71,Pendiente,Entregada,6,Historial generado automáticamente,2026-01-26T13:50:48.205427,184,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+72,Pendiente,Entregada,13,Historial generado automáticamente,2026-01-26T13:50:48.205427,185,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+23,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-26T13:50:48.205427,186,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+24,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,187,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+25,Pendiente,Entregada,13,Historial generado automáticamente,2026-01-26T13:50:48.205427,188,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+26,Pendiente,Entregada,7,Historial generado automáticamente,2026-01-26T13:50:48.205427,189,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+27,Pendiente,Entregada,14,Historial generado automáticamente,2026-01-26T13:50:48.205427,190,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+28,Pendiente,Entregada,12,Historial generado automáticamente,2026-01-26T13:50:48.205427,191,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+29,Pendiente,Entregada,10,Historial generado automáticamente,2026-01-26T13:50:48.205427,192,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+30,Pendiente,Entregada,8,Historial generado automáticamente,2026-01-26T13:50:48.205427,193,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+31,Pendiente,Entregada,9,Historial generado automáticamente,2026-01-26T13:50:48.205427,194,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+73,Pendiente,Entregada,11,Historial generado automáticamente,2026-01-26T13:50:48.205427,195,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+32,Pendiente,Entregada,4,Historial generado automáticamente,2026-01-26T13:50:48.205427,196,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+33,Pendiente,Entregada,5,Historial generado automáticamente,2026-01-26T13:50:48.205427,197,2026-01-26T13:50:48.205427,2026-01-26T13:50:48.205427
+78,Aprobada,Entregada,11,Historial de entrega generado automáticamente,2025-12-01 00:00:00,198,2025-12-01 00:00:00,2025-12-01 00:00:00
+79,Aprobada,Entregada,13,Historial de entrega generado automáticamente,2025-12-01 00:00:00,199,2025-12-01 00:00:00,2025-12-01 00:00:00
+80,Aprobada,Entregada,8,Historial de entrega generado automáticamente,2025-12-02 00:00:00,200,2025-12-02 00:00:00,2025-12-02 00:00:00
+81,Aprobada,Entregada,12,Historial de entrega generado automáticamente,2025-12-07 00:00:00,201,2025-12-07 00:00:00,2025-12-07 00:00:00
+82,Aprobada,Entregada,7,Historial de entrega generado automáticamente,2025-12-08 00:00:00,202,2025-12-08 00:00:00,2025-12-08 00:00:00
+83,Aprobada,Entregada,12,Historial de entrega generado automáticamente,2025-12-08 00:00:00,203,2025-12-08 00:00:00,2025-12-08 00:00:00
+84,Aprobada,Entregada,4,Historial de entrega generado automáticamente,2025-12-08 00:00:00,204,2025-12-08 00:00:00,2025-12-08 00:00:00
+102,Aprobada,Entregada,15,Historial de entrega generado automáticamente,2025-12-29 00:00:00,205,2025-12-29 00:00:00,2025-12-29 00:00:00
+130,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,206,2026-01-30 18:35:00.627263,2026-01-30 18:35:00.627268
+131,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,207,2026-01-30 18:35:06.606677,2026-01-30 18:35:06.606682
+132,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,208,2026-01-30 18:35:13.201489,2026-01-30 18:35:13.201499
+133,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,209,2026-01-30 18:35:19.573155,2026-01-30 18:35:19.573160
+134,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,210,2026-01-30 18:35:29.493481,2026-01-30 18:35:29.493487
+135,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,211,2026-01-30 18:35:36.359503,2026-01-30 18:35:36.359508
+136,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,212,2026-01-30 18:35:43.200978,2026-01-30 18:35:43.200983
+137,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,213,2026-01-30 18:35:50.204256,2026-01-30 18:35:50.204260
+138,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,214,2026-01-30 18:35:57.862408,2026-01-30 18:35:57.862413
+130,Aprobada,Entregada,3,Productos entregados por almacén,,215,2026-01-30 18:36:24.477432,2026-01-30 18:36:24.477448
+132,Aprobada,Entregada,3,Productos entregados por almacén,,216,2026-01-30 18:37:14.629735,2026-01-30 18:37:14.629739
+133,Aprobada,Entregada,3,Productos entregados por almacén,,217,2026-01-30 18:37:20.928015,2026-01-30 18:37:20.928020
+134,Aprobada,Entregada,3,Productos entregados por almacén,,218,2026-01-30 18:37:30.372413,2026-01-30 18:37:30.372418
+135,Aprobada,Entregada,3,Productos entregados por almacén,,219,2026-01-30 18:37:39.206181,2026-01-30 18:37:39.206186
+136,Aprobada,Entregada,3,Productos entregados por almacén,,220,2026-01-30 18:37:48.321287,2026-01-30 18:37:48.321292
+137,Aprobada,Entregada,3,Productos entregados por almacén,,221,2026-01-30 18:37:52.603284,2026-01-30 18:37:52.603289
+138,Aprobada,Entregada,3,Productos entregados por almacén,,222,2026-01-30 18:38:02.921544,2026-01-30 18:38:02.921549
+131,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,223,2026-01-30 19:18:06.048593,2026-01-30 19:18:06.048600
+131,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,224,2026-01-30 19:25:55.255254,2026-01-30 19:25:55.255269
+131,Aprobada,Entregada,3,Productos entregados por almacén,,225,2026-01-30 19:26:13.716135,2026-01-30 19:26:13.716373
+139,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,226,2026-02-04 19:21:33.183611,2026-02-04 19:21:33.183611
+140,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,227,2026-02-04 19:21:35.980601,2026-02-04 19:21:35.980601
+141,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,228,2026-02-04 19:21:38.414290,2026-02-04 19:21:38.414290
+142,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,229,2026-02-04 19:21:41.103108,2026-02-04 19:21:41.103108
+143,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,230,2026-02-04 19:21:43.547245,2026-02-04 19:21:43.547245
+144,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,231,2026-02-04 19:21:46.095410,2026-02-04 19:21:46.095410
+139,Aprobada,Entregada,3,Productos entregados por almacén,,232,2026-02-04 19:22:06.073085,2026-02-04 19:22:06.073085
+140,Aprobada,Entregada,3,Productos entregados por almacén,,233,2026-02-04 19:22:10.630008,2026-02-04 19:22:10.630008
+141,Aprobada,Entregada,3,Productos entregados por almacén,,234,2026-02-04 19:22:14.463610,2026-02-04 19:22:14.463610
+142,Aprobada,Entregada,3,Productos entregados por almacén,,235,2026-02-04 19:22:17.786751,2026-02-04 19:22:17.786751
+143,Aprobada,Entregada,3,Productos entregados por almacén,,236,2026-02-04 19:22:20.624504,2026-02-04 19:22:20.624504
+144,Aprobada,Entregada,3,Productos entregados por almacén,,237,2026-02-04 19:22:24.361689,2026-02-04 19:22:24.361689
+145,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,238,2026-02-06 00:22:39.035743,2026-02-06 00:22:39.035743
+145,Aprobada,Entregada,3,Productos entregados por almacén,,239,2026-02-06 00:35:04.957897,2026-02-06 00:35:04.957897
+153,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,240,2026-02-12 00:31:05.025810,2026-02-12 00:31:05.025810
+152,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,241,2026-02-12 00:31:11.190834,2026-02-12 00:31:11.190834
+151,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,242,2026-02-12 00:31:16.163230,2026-02-12 00:31:16.163230
+146,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,243,2026-02-12 00:31:38.873559,2026-02-12 00:31:38.873559
+147,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,244,2026-02-12 00:31:44.738299,2026-02-12 00:31:44.738299
+148,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,245,2026-02-12 00:31:49.623525,2026-02-12 00:31:49.623525
+149,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,246,2026-02-12 00:31:53.256087,2026-02-12 00:31:53.256087
+150,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,247,2026-02-12 00:31:56.307671,2026-02-12 00:31:56.307671
+146,Aprobada,Entregada,3,Entrega realizada por el sistema,,248,2026-02-12 00:41:14.553764,2026-02-12 00:41:14.553764
+147,Aprobada,Entregada,3,Entrega realizada por el sistema,,249,2026-02-12 00:41:39.150068,2026-02-12 00:41:39.150068
+148,Aprobada,Entregada,3,Entrega realizada por el sistema,,250,2026-02-12 00:41:46.831330,2026-02-12 00:41:46.831330
+149,Aprobada,Entregada,3,Entrega realizada por el sistema,,251,2026-02-12 00:41:56.555353,2026-02-12 00:41:56.555353
+150,Aprobada,Entregada,3,Entrega realizada por el sistema,,252,2026-02-12 00:42:04.167668,2026-02-12 00:42:04.167668
+151,Aprobada,Entregada,3,Entrega realizada por el sistema,,253,2026-02-12 00:42:11.225632,2026-02-12 00:42:11.225632
+152,Aprobada,Entregada,3,Entrega realizada por el sistema,,254,2026-02-12 00:42:18.718211,2026-02-12 00:42:18.718211
+153,Aprobada,Entregada,3,Entrega realizada por el sistema,,255,2026-02-12 00:42:27.647847,2026-02-12 00:42:27.647847
+154,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,256,2026-02-16 20:39:48.053853,2026-02-16 20:39:48.053853
+154,Aprobada,Entregada,3,Entrega realizada por el sistema,,257,2026-02-16 20:40:09.187344,2026-02-16 20:40:09.187344
+155,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,258,2026-02-17 01:01:10.806789,2026-02-17 01:01:10.806789
+155,Aprobada,Entregada,3,Entrega realizada por el sistema,,259,2026-02-17 01:01:28.107957,2026-02-17 01:01:28.107957
+156,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,260,2026-02-18 00:01:43.338209,2026-02-18 00:01:43.338209
+156,Aprobada,Entregada,3,Entrega realizada por el sistema,,261,2026-02-18 00:02:09.070185,2026-02-18 00:02:09.070185
+157,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,262,2026-02-19 00:07:39.834923,2026-02-19 00:07:39.834923
+158,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,263,2026-02-19 00:07:43.453423,2026-02-19 00:07:43.453423
+159,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,264,2026-02-19 00:07:46.852048,2026-02-19 00:07:46.852048
+160,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,265,2026-02-19 00:07:49.731873,2026-02-19 00:07:49.731873
+161,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,266,2026-02-19 00:07:52.617133,2026-02-19 00:07:52.617133
+162,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,267,2026-02-19 00:07:55.017151,2026-02-19 00:07:55.018161
+157,Aprobada,Entregada,3,Entrega realizada por el sistema,,268,2026-02-19 00:08:12.847355,2026-02-19 00:08:12.847355
+158,Aprobada,Entregada,3,Entrega realizada por el sistema,,269,2026-02-19 00:08:17.835766,2026-02-19 00:08:17.835766
+159,Aprobada,Entregada,3,Entrega realizada por el sistema,,270,2026-02-19 00:08:22.176098,2026-02-19 00:08:22.176098
+160,Aprobada,Entregada,3,Entrega realizada por el sistema,,271,2026-02-19 00:08:26.669352,2026-02-19 00:08:26.669352
+161,Aprobada,Entregada,3,Entrega realizada por el sistema,,272,2026-02-19 00:08:30.589573,2026-02-19 00:08:30.589573
+162,Aprobada,Entregada,3,Entrega realizada por el sistema,,273,2026-02-19 00:08:34.865825,2026-02-19 00:08:34.865825
+163,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,274,2026-02-19 19:02:37.404777,2026-02-19 19:02:37.404777
+164,Pendiente,Aprobada,2,Requisición aprobada por coordinador,,275,2026-02-19 19:02:40.315706,2026-02-19 19:02:40.315706
+163,Aprobada,Entregada,3,Entrega realizada por el sistema,,276,2026-02-19 19:03:12.485897,2026-02-19 19:03:12.485897
+164,Aprobada,Entregada,3,Entrega realizada por el sistema,,277,2026-02-19 19:03:17.643533,2026-02-19 19:03:17.643533

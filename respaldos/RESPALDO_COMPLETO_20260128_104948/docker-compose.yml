@@ -1,0 +1,187 @@
+version: '3.9'
+
+services:
+  # Aplicaci�n Flask
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pinfra-api-prod
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      FLASK_APP: app.py
+      DATABASE_URL: postgresql://pinfra:secure_password@postgres:5432/pinfra_prod
+      REDIS_URL: redis://redis:6379/0
+      LOG_LEVEL: INFO
+      DEBUG: "False"
+    volumes:
+      - ./logs:/app/logs
+      - ./src/deployment/ssl:/app/ssl:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    resource_limits:
+      cpus: '2'
+      memory: 2G
+    resource_reservations:
+      cpus: '1'
+      memory: 1G
+
+  # Base de datos PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: pinfra-postgres-prod
+    environment:
+      POSTGRES_USER: pinfra
+      POSTGRES_PASSWORD: secure_password
+      POSTGRES_DB: pinfra_prod
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pinfra -d pinfra_prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  # Cache Redis
+  redis:
+    image: redis:7-alpine
+    container_name: pinfra-redis-prod
+    command: redis-server --appendonly yes --requirepass redis_password
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: pinfra-nginx-prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./src/deployment/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./src/deployment/ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - api
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Prometheus para monitoreo
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: pinfra-prometheus-prod
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./src/deployment/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+  # Grafana para visualizaci�n
+  grafana:
+    image: grafana/grafana:latest
+    container_name: pinfra-grafana-prod
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+      GF_INSTALL_PLUGINS: grafana-piechart-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - pinfra-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  pinfra-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16

@@ -1,332 +1,670 @@
 {% extends "base_modulos.html" %}
 
+
+
 {% block title %}Reportes - Almacén PINFRA{% endblock %}
 
+
+
 {% block page_content %}
+
 <div class="alert alert-info mb-3">
+
     <i class="fas fa-info-circle me-2"></i>
+
     <strong>Módulo en Actualización:</strong> El sistema de reportes ha sido completamente mejorado con análisis PEPS/FIFO, 
+
     flujos de cadena de suministro, ciclo de vida del producto y KPIs gerenciales avanzados.
+
     <a href="{{ url_for('reportes_avanzado') }}" class="btn btn-sm btn-primary ms-3">
+
         Ver versión mejorada →
+
     </a>
+
 </div>
+
+
 
 <div class="content-header">
+
     <div class="d-flex justify-content-between align-items-center">
+
         <h1>📊 Reportes y Análisis</h1>
+
         <div class="btn-group">
+
             <button class="btn btn-primary" type="button" onclick="descargarReportePDF('inventario')">
+
                 <i class="fas fa-file-pdf me-2"></i>PDF Inventario
+
             </button>
+
             <button class="btn btn-success" type="button" onclick="descargarReporteExcel('inventario')">
+
                 <i class="fas fa-file-excel me-2"></i>Excel Inventario
+
             </button>
+
             <button class="btn btn-primary" type="button" onclick="descargarReportePDF('movimientos')">
+
                 <i class="fas fa-file-pdf me-2"></i>PDF Movimientos
+
             </button>
+
             <button class="btn btn-success" type="button" onclick="descargarReporteExcel('movimientos')">
+
                 <i class="fas fa-file-excel me-2"></i>Excel Movimientos
+
             </button>
+
+            <button id="btnRespaldoCompleto" class="btn btn-warning" type="button" onclick="descargarRespaldoCompleto()" title="Respaldo completo con requisiciones, flujo, entregas, resúmenes y catálogos">
+
+                <i class="fas fa-database me-2"></i>Respaldo Completo
+
+            </button>
+
         </div>
+
     </div>
+
 </div>
+
+
 
 <div class="content-main">
+
     <!-- Filtros -->
+
     <div class="card mb-4">
+
         <div class="card-header bg-white border-bottom">
+
             <h5 class="mb-0">
+
                 <i class="fas fa-filter me-2"></i>Filtros
+
             </h5>
+
         </div>
+
         <div class="card-body">
+
             <div class="row">
+
                 <div class="col-md-3">
+
                     <label for="filtroTipo" class="form-label">Tipo de Reporte</label>
+
                     <select id="filtroTipo" class="form-select" onchange="cambiarTipoReporte()">
+
                         <option value="inventario">Movimientos de Inventario</option>
+
                         <option value="ordenes">Órdenes de Compra</option>
+
                         <option value="requisiciones">Requisiciones</option>
+
                         <option value="resumen">Resumen General</option>
+
                         <option value="peps">Análisis PEPS/FIFO</option>
+
                         <option value="flujo">Flujo Cadena Suministro</option>
+
                         <option value="balance">Balance Financiero</option>
+
                     </select>
+
                 </div>
+
                 <div class="col-md-3">
+
                     <label for="filtroFechaInicio" class="form-label">Fecha Inicio</label>
+
                     <input type="date" id="filtroFechaInicio" class="form-control">
+
                 </div>
+
                 <div class="col-md-3">
+
                     <label for="filtroFechaFin" class="form-label">Fecha Fin</label>
+
                     <input type="date" id="filtroFechaFin" class="form-control">
+
                 </div>
+
                 <div class="col-md-3 d-flex align-items-end">
+
                     <button class="btn btn-info w-100" type="button" onclick="aplicarFiltros()">
+
                         <i class="fas fa-search me-2"></i>Buscar
+
                     </button>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+
 
     <!-- Estadísticas Generales -->
+
     <div class="row mb-4" id="estadisticasContainer">
+
         <div class="col-lg-3 col-md-6 mb-3">
+
             <div class="card h-100" style="border-left: 4px solid #28A745;">
+
                 <div class="card-body text-center">
+
                     <i class="fas fa-cube" style="font-size: 2rem; color: #28A745;"></i>
+
                     <h6 class="card-title mt-2 mb-1" style="color: #666;">Productos Activos</h6>
+
                     <h3 id="estadProductos" style="color: #28A745; font-weight: bold;">0</h3>
+
                 </div>
+
             </div>
+
         </div>
+
         <div class="col-lg-3 col-md-6 mb-3">
+
             <div class="card h-100" style="border-left: 4px solid #007BFF;">
+
                 <div class="card-body text-center">
+
                     <i class="fas fa-dollar-sign" style="font-size: 2rem; color: #007BFF;"></i>
+
                     <h6 class="card-title mt-2 mb-1" style="color: #666;">Valor Almacén</h6>
+
                     <h3 id="estadValor" style="color: #007BFF; font-weight: bold;">$0.00</h3>
+
                 </div>
+
             </div>
+
         </div>
+
         <div class="col-lg-3 col-md-6 mb-3">
+
             <div class="card h-100" style="border-left: 4px solid #FFC107;">
+
                 <div class="card-body text-center">
+
                     <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #FFC107;"></i>
+
                     <h6 class="card-title mt-2 mb-1" style="color: #666;">Stock Crítico</h6>
+
                     <h3 id="estadStockBajo" style="color: #FFC107; font-weight: bold;">0</h3>
+
                 </div>
+
             </div>
+
         </div>
+
         <div class="col-lg-3 col-md-6 mb-3">
+
             <div class="card h-100" style="border-left: 4px solid #6C757D;">
+
                 <div class="card-body text-center">
+
                     <i class="fas fa-sync-alt" style="font-size: 2rem; color: #6C757D;"></i>
+
                     <h6 class="card-title mt-2 mb-1" style="color: #666;">Movimientos Hoy</h6>
+
                     <h3 id="estadMovimientos" style="color: #6C757D; font-weight: bold;">0</h3>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+
 
     <!-- Gráficos -->
-    <div class="row mb-4">
-        <div class="col-lg-6">
-            <div class="card">
-                <div class="card-header bg-white border-bottom">
-                    <h5 class="mb-0">Stock por Categoría</h5>
-                </div>
-                <div class="card-body">
-                    <canvas id="chartStockPorCategoria" height="300"></canvas>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="card">
-                <div class="card-header bg-white border-bottom">
-                    <h5 class="mb-0">Valor Inventario por Categoría</h5>
-                </div>
-                <div class="card-body">
-                    <canvas id="chartValorPorCategoria" height="300"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div class="row mb-4">
+
         <div class="col-lg-6">
+
             <div class="card">
+
                 <div class="card-header bg-white border-bottom">
-                    <h5 class="mb-0">Movimientos de Inventario (últimos 30 días)</h5>
+
+                    <h5 class="mb-0">Stock por Categoría</h5>
+
                 </div>
+
                 <div class="card-body">
-                    <canvas id="chartMovimientos" height="300"></canvas>
+
+                    <canvas id="chartStockPorCategoria" height="300"></canvas>
+
                 </div>
+
             </div>
+
         </div>
+
         <div class="col-lg-6">
+
             <div class="card">
+
                 <div class="card-header bg-white border-bottom">
-                    <h5 class="mb-0">Estado de Requisiciones</h5>
+
+                    <h5 class="mb-0">Valor Inventario por Categoría</h5>
+
                 </div>
+
                 <div class="card-body">
-                    <canvas id="chartRequisiciones" height="300"></canvas>
+
+                    <canvas id="chartValorPorCategoria" height="300"></canvas>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+
+
+    <div class="row mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="card">
+
+                <div class="card-header bg-white border-bottom">
+
+                    <h5 class="mb-0">Movimientos de Inventario (últimos 30 días)</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="chartMovimientos" height="300"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card">
+
+                <div class="card-header bg-white border-bottom">
+
+                    <h5 class="mb-0">Estado de Requisiciones</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="chartRequisiciones" height="300"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
 
     <!-- Sección Balance Financiero (oculta por defecto) -->
+
     <div id="seccionBalanceFinanciero" style="display: none;">
+
         <!-- Tarjetas de Balance -->
+
         <div class="row mb-4">
+
             <div class="col-md-4">
+
                 <div class="card h-100" style="border-left: 4px solid #28A745;">
+
                     <div class="card-body text-center">
+
                         <i class="fas fa-file-invoice-dollar fa-2x text-success mb-2"></i>
+
                         <h6 class="text-muted">ENTRADAS (Facturas)</h6>
+
                         <h3 id="balanceEntradas" class="text-success">$0.00</h3>
+
                         <small id="balanceCantFacturas" class="text-muted">0 facturas</small>
+
                     </div>
+
                 </div>
+
             </div>
+
             <div class="col-md-4">
+
                 <div class="card h-100" style="border-left: 4px solid #DC3545;">
+
                     <div class="card-body text-center">
+
                         <i class="fas fa-clipboard-list fa-2x text-danger mb-2"></i>
+
                         <h6 class="text-muted">SALIDAS (Requisiciones)</h6>
+
                         <h3 id="balanceSalidas" class="text-danger">$0.00</h3>
+
                         <small id="balanceCantReq" class="text-muted">0 requisiciones</small>
+
                     </div>
+
                 </div>
+
             </div>
+
             <div class="col-md-4">
+
                 <div class="card h-100" style="border-left: 4px solid #007BFF;">
+
                     <div class="card-body text-center">
+
                         <i class="fas fa-balance-scale fa-2x text-primary mb-2"></i>
+
                         <h6 class="text-muted">BALANCE</h6>
+
                         <h3 id="balanceTotal" class="text-primary">$0.00</h3>
+
                         <small id="balanceDescripcion" class="text-muted">Entradas - Salidas</small>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
+
 
         <!-- Botones de exportación -->
+
         <div class="row mb-4">
+
             <div class="col-12">
+
                 <div class="btn-group">
+
                     <button class="btn btn-danger" onclick="exportarBalancePDF()">
+
                         <i class="fas fa-file-pdf me-2"></i>Exportar a PDF
+
                     </button>
+
                     <button class="btn btn-success" onclick="exportarBalanceExcel()">
+
                         <i class="fas fa-file-excel me-2"></i>Exportar a Excel
+
                     </button>
+
                     <button class="btn btn-outline-primary" onclick="verDesglose()">
+
                         <i class="fas fa-list me-2"></i>Ver Desglose de Requisiciones
+
                     </button>
+
                 </div>
+
             </div>
+
         </div>
+
+
 
         <!-- Tabla de Requisiciones Desglosadas -->
+
         <div class="card" id="cardDesglose">
+
             <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+
                 <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Requisiciones Entregadas (Desglose)</h5>
+
                 <span id="totalDesgloseGeneral" class="badge bg-primary fs-6">Total: $0.00</span>
+
             </div>
+
             <div class="card-body">
+
                 <div class="table-responsive">
+
                     <table class="table table-striped table-hover" id="tablaDesglose">
+
                         <thead class="table-dark">
+
                             <tr>
+
                                 <th>No. Requisición</th>
+
                                 <th>Fecha Entrega</th>
+
                                 <th>Solicitante</th>
+
                                 <th>Destino</th>
+
                                 <th>Items</th>
+
                                 <th>Valor Total</th>
+
                                 <th>Acciones</th>
+
                             </tr>
+
                         </thead>
+
                         <tbody id="tbodyDesglose">
+
                             <tr>
+
                                 <td colspan="7" class="text-center text-muted py-4">
+
                                     <i class="fas fa-spinner fa-spin me-2"></i>Cargando datos...
+
                                 </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+
 
     <!-- Modal Ticket Requisición -->
+
     <div class="modal fade" id="modalTicket" tabindex="-1">
+
         <div class="modal-dialog modal-lg">
+
             <div class="modal-content">
+
                 <div class="modal-header bg-primary text-white">
+
                     <h5 class="modal-title"><i class="fas fa-receipt me-2"></i>Ticket de Requisición</h5>
+
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
                 </div>
+
                 <div class="modal-body" id="ticketContent">
+
                     <!-- Contenido del ticket -->
+
                 </div>
+
                 <div class="modal-footer">
+
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
                     <button type="button" class="btn btn-primary" onclick="imprimirTicket()">
+
                         <i class="fas fa-print me-2"></i>Imprimir
+
                     </button>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+
 
     <!-- Tabla de Datos Detallados -->
+
     <div class="card" id="cardTablaDetalles">
+
         <div class="card-header bg-white border-bottom">
+
             <h5 class="mb-0" id="tablaDetalleTitulo">Movimientos de Inventario</h5>
+
         </div>
+
         <div class="card-body">
+
             <div class="table-responsive">
+
                 <table class="table table-striped table-hover" id="tablaDetalles">
+
                     <thead class="table-light">
+
                         <tr id="encabezadoTabla">
+
                             <th>ID</th>
+
                             <th>Fecha</th>
+
                             <th>SKU</th>
+
                             <th>Producto</th>
+
                             <th>Tipo</th>
+
                             <th>Cantidad</th>
+
                             <th>Usuario</th>
+
                             <th>Observaciones</th>
+
                             <th>Acciones</th>
+
                         </tr>
+
                     </thead>
+
                     <tbody>
+
                         <tr>
+
                             <td colspan="9" class="text-center text-muted">Cargando datos...</td>
+
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
+
 
 <!-- Modal Ver Evidencia/PDF -->
+
 <div class="modal fade" id="modalVerEvidencia" tabindex="-1">
+
     <div class="modal-dialog modal-xl modal-dialog-centered">
+
         <div class="modal-content">
+
             <div class="modal-header" style="background: linear-gradient(135deg, #1a3a52 0%, #2980b9 100%); color: white;">
+
                 <h5 class="modal-title"><i class="fas fa-file-image me-2"></i><span id="tituloEvidencia">Evidencia</span></h5>
+
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
             </div>
+
             <div class="modal-body text-center p-0" style="background: #1a1a1a; min-height: 400px;" id="contenidoEvidencia">
+
                 <!-- Se carga dinámicamente -->
+
             </div>
+
             <div class="modal-footer">
+
                 <a href="#" id="btnDescargarEvidencia" class="btn btn-success" download>
+
                     <i class="fas fa-download me-2"></i>Descargar
+
                 </a>
+
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
 
+
+
 <!-- Toast Notifications -->
+
 <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
 
+
+
 {% endblock %}
 
+
+
 {% block extra_js %}
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+
 <script src="{{ url_for('static', filename='js/reportes.js') }}?v=4.2"></script>
+
 {% endblock %}
+
+
 

@@ -1,0 +1,599 @@
+REPORTE DE SCRIPTS PYTHON OBSOLETOS
+==================================================
+
+Fecha de análisis: 11/02/2026 12:23:39
+
+ESTADÍSTICAS:
+------------------------------
+Total archivos .py analizados: 254
+Archivos críticos preservados: 18
+Candidatos obsoletos identificados: 128
+.1f.1f
+CANDIDATOS DETALLADOS POR CATEGORÍA:
+==================================================
+
+SCRIPTS DE AJUSTE YA APLICADOS (2 archivos):
+--------------------------------------------------
+📁 .\ajuste_final_auditoria.py
+   Nombre: ajuste_final_auditoria.py
+.1f   Edad: 0 días
+
+📁 .\ajustar_prod096_a_cero.py
+   Nombre: ajustar_prod096_a_cero.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE ANÁLISIS ESPECÍFICOS COMPLETADOS (24 archivos):
+--------------------------------------------------
+📁 .\analisis_guantes_final.py
+   Nombre: analisis_guantes_final.py
+.1f   Edad: 6 días
+
+📁 .\analisis_inventario_completo.py
+   Nombre: analisis_inventario_completo.py
+.1f   Edad: 6 días
+
+📁 .\analisis_completo_productos.py
+   Nombre: analisis_completo_productos.py
+.1f   Edad: 0 días
+
+📁 .\analisis_discrepancias_fisico.py
+   Nombre: analisis_discrepancias_fisico.py
+.1f   Edad: 5 días
+
+📁 .\analisis_movimientos_vs_facturas.py
+   Nombre: analisis_movimientos_vs_facturas.py
+.1f   Edad: 0 días
+
+📁 .\analisis_diferencias.py
+   Nombre: analisis_diferencias.py
+.1f   Edad: 0 días
+
+📁 .\analisis_detallado_problemas.py
+   Nombre: analisis_detallado_problemas.py
+.1f   Edad: 0 días
+
+📁 .\analisis_productos_discrepantes.py
+   Nombre: analisis_productos_discrepantes.py
+.1f   Edad: 0 días
+
+📁 .\analisis_completo_balances.py
+   Nombre: analisis_completo_balances.py
+.1f   Edad: 0 días
+
+📁 .\analisis_problemas_salidas.py
+   Nombre: analisis_problemas_salidas.py
+.1f   Edad: 0 días
+
+📁 .\analisis_movimientos_duplicados.py
+   Nombre: analisis_movimientos_duplicados.py
+.1f   Edad: 0 días
+
+📁 .\analisis_todos_productos.py
+   Nombre: analisis_todos_productos.py
+.1f   Edad: 0 días
+
+📁 .\analisis_inventario_inicial.py
+   Nombre: analisis_inventario_inicial.py
+.1f   Edad: 0 días
+
+📁 .\analisis_auditoria_profundo.py
+   Nombre: analisis_auditoria_profundo.py
+.1f   Edad: 0 días
+
+📁 .\analisis_diferencias_detallado.py
+   Nombre: analisis_diferencias_detallado.py
+.1f   Edad: 0 días
+
+📁 .\analisis_prod065_detallado.py
+   Nombre: analisis_prod065_detallado.py
+.1f   Edad: 0 días
+
+📁 .\analisis_semanas_faltantes.py
+   Nombre: analisis_semanas_faltantes.py
+.1f   Edad: 0 días
+
+📁 .\analisis_movimientos_no_considerados.py
+   Nombre: analisis_movimientos_no_considerados.py
+.1f   Edad: 0 días
+
+📁 .\analisis_flujo_prod065.py
+   Nombre: analisis_flujo_prod065.py
+.1f   Edad: 0 días
+
+📁 .\analisis_entradas_prod065.py
+   Nombre: analisis_entradas_prod065.py
+.1f   Edad: 0 días
+
+📁 .\analisis_entradas_requisicion.py
+   Nombre: analisis_entradas_requisicion.py
+.1f   Edad: 0 días
+
+📁 .\analisis_fechas_sospechosas.py
+   Nombre: analisis_fechas_sospechosas.py
+.1f   Edad: 0 días
+
+📁 .\analisis_movimientos_sospechosos.py
+   Nombre: analisis_movimientos_sospechosos.py
+.1f   Edad: 0 días
+
+📁 .\analisis_ordenes_compra.py
+   Nombre: analisis_ordenes_compra.py
+.1f   Edad: 0 días
+
+
+SCRIPTS CON VERSIONES ANTIGUAS (2 archivos):
+--------------------------------------------------
+📁 .\analizar_guantes_v2.py
+   Nombre: analizar_guantes_v2.py
+.1f   Edad: 6 días
+
+📁 .\comparacion_final_v2.py
+   Nombre: comparacion_final_v2.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE BÚSQUEDA ESPECÍFICOS (1 archivos):
+--------------------------------------------------
+📁 .\buscar_req.py
+   Nombre: buscar_req.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE VERIFICACIÓN/CHECK COMPLETADOS (7 archivos):
+--------------------------------------------------
+📁 .\check_req15_22.py
+   Nombre: check_req15_22.py
+.1f   Edad: 3 días
+
+📁 .\check_balance_inconsistente.py
+   Nombre: check_balance_inconsistente.py
+.1f   Edad: 0 días
+
+📁 .\check_inventarios_iniciales.py
+   Nombre: check_inventarios_iniciales.py
+.1f   Edad: 0 días
+
+📁 .\check_db_structure_report.py
+   Nombre: check_db_structure_report.py
+.1f   Edad: 0 días
+
+📁 .\check_table_structure.py
+   Nombre: check_table_structure.py
+.1f   Edad: 0 días
+
+📁 .\check_db_structure.py
+   Nombre: check_db_structure.py
+.1f   Edad: 5 días
+
+📁 .\check_tables.py
+   Nombre: check_tables.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE CONSULTA ESPECÍFICOS (2 archivos):
+--------------------------------------------------
+📁 .\consulta_prod065.py
+   Nombre: consulta_prod065.py
+.1f   Edad: 0 días
+
+📁 .\consulta_prod074.py
+   Nombre: consulta_prod074.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE CORRECCIÓN YA APLICADOS (19 archivos):
+--------------------------------------------------
+📁 .\corregir_fibra_verde.py
+   Nombre: corregir_fibra_verde.py
+.1f   Edad: 3 días
+
+📁 .\corregir_costos_null.py
+   Nombre: corregir_costos_null.py
+.1f   Edad: 3 días
+
+📁 .\corregir_lotes_facturas.py
+   Nombre: corregir_lotes_facturas.py
+.1f   Edad: 6 días
+
+📁 .\corregir_movimientos_duplicados.py
+   Nombre: corregir_movimientos_duplicados.py
+.1f   Edad: 0 días
+
+📁 .\corregir_todos_lotes.py
+   Nombre: corregir_todos_lotes.py
+.1f   Edad: 6 días
+
+📁 .\corregir_entregas_sin_movimiento.py
+   Nombre: corregir_entregas_sin_movimiento.py
+.1f   Edad: 3 días
+
+📁 .\correccion_final.py
+   Nombre: correccion_final.py
+.1f   Edad: 0 días
+
+📁 .\correccion_sistema_final.py
+   Nombre: correccion_sistema_final.py
+.1f   Edad: 0 días
+
+📁 .\correccion_duplicados_definitiva.py
+   Nombre: correccion_duplicados_definitiva.py
+.1f   Edad: 0 días
+
+📁 .\corregir_cantidad_entregada.py
+   Nombre: corregir_cantidad_entregada.py
+.1f   Edad: 3 días
+
+📁 .\correccion_balances_definitiva.py
+   Nombre: correccion_balances_definitiva.py
+.1f   Edad: 0 días
+
+📁 .\corregir_exceso_salidas.py
+   Nombre: corregir_exceso_salidas.py
+.1f   Edad: 3 días
+
+📁 .\corregir_prod008_final.py
+   Nombre: corregir_prod008_final.py
+.1f   Edad: 3 días
+
+📁 .\corregir_ordenes_compra.py
+   Nombre: corregir_ordenes_compra.py
+.1f   Edad: 0 días
+
+📁 .\corregir_factura_oc909.py
+   Nombre: corregir_factura_oc909.py
+.1f   Edad: 0 días
+
+📁 .\corregir_detalles_factura.py
+   Nombre: corregir_detalles_factura.py
+.1f   Edad: 0 días
+
+📁 .\corregir_stocks_iniciales.py
+   Nombre: corregir_stocks_iniciales.py
+.1f   Edad: 0 días
+
+📁 .\corregir_total_factura.py
+   Nombre: corregir_total_factura.py
+.1f   Edad: 0 días
+
+📁 .\corregir_stock_prod096.py
+   Nombre: corregir_stock_prod096.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE CREACIÓN ESPECÍFICOS (EXCEPTO ADMIN) (1 archivos):
+--------------------------------------------------
+📁 .\crear_auditoria_desde_sistema.py
+   Nombre: crear_auditoria_desde_sistema.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE ELIMINACIÓN ESPECÍFICOS (1 archivos):
+--------------------------------------------------
+📁 .\eliminar_movimiento_prod096.py
+   Nombre: eliminar_movimiento_prod096.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE CORRECCIÓN/FIX YA APLICADOS (3 archivos):
+--------------------------------------------------
+📁 .\fix_all_encoding.py
+   Nombre: fix_all_encoding.py
+.1f   Edad: 5 días
+
+📁 .\fix_encoding.py
+   Nombre: fix_encoding.py
+.1f   Edad: 5 días
+
+📁 .\fix_encoding2.py
+   Nombre: fix_encoding2.py
+.1f   Edad: 5 días
+
+
+SCRIPTS DE GENERACIÓN DE REPORTES ESPECÍFICOS (EXCEPTO PRINCIPALES) (4 archivos):
+--------------------------------------------------
+📁 .\generar_reporte_detallado.py
+   Nombre: generar_reporte_detallado.py
+.1f   Edad: 3 días
+
+📁 .\generar_reporte_trazabilidad.py
+   Nombre: generar_reporte_trazabilidad.py
+.1f   Edad: 6 días
+
+📁 .\generar_reporte_completo.py
+   Nombre: generar_reporte_completo.py
+.1f   Edad: 3 días
+
+📁 .\generar_reporte_inventario.py
+   Nombre: generar_reporte_inventario.py
+.1f   Edad: 3 días
+
+
+SCRIPTS DE IDENTIFICACIÓN ESPECÍFICOS (2 archivos):
+--------------------------------------------------
+📁 .\identificar_duplicados_problematicos.py
+   Nombre: identificar_duplicados_problematicos.py
+.1f   Edad: 0 días
+
+📁 .\identificar_movimientos_falsos.py
+   Nombre: identificar_movimientos_falsos.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE INVESTIGACIÓN COMPLETADOS (14 archivos):
+--------------------------------------------------
+📁 .\investigar_costos_null.py
+   Nombre: investigar_costos_null.py
+.1f   Edad: 3 días
+
+📁 .\investigar_costos_null_v2.py
+   Nombre: investigar_costos_null_v2.py
+.1f   Edad: 3 días
+
+📁 .\investigar_req15_req22.py
+   Nombre: investigar_req15_req22.py
+.1f   Edad: 3 días
+
+📁 .\investigar_fuentes_costo.py
+   Nombre: investigar_fuentes_costo.py
+.1f   Edad: 3 días
+
+📁 .\investigar_discrepancia.py
+   Nombre: investigar_discrepancia.py
+.1f   Edad: 3 días
+
+📁 .\investigar_discrepancia_v2.py
+   Nombre: investigar_discrepancia_v2.py
+.1f   Edad: 3 días
+
+📁 .\investigar_prod003.py
+   Nombre: investigar_prod003.py
+.1f   Edad: 3 días
+
+📁 .\investigar_fibra_v2.py
+   Nombre: investigar_fibra_v2.py
+.1f   Edad: 3 días
+
+📁 .\investigar_fibra_verde.py
+   Nombre: investigar_fibra_verde.py
+.1f   Edad: 3 días
+
+📁 .\investigar_lotes_costos.py
+   Nombre: investigar_lotes_costos.py
+.1f   Edad: 3 días
+
+📁 .\investigar_prod008_final.py
+   Nombre: investigar_prod008_final.py
+.1f   Edad: 3 días
+
+📁 .\investigar_negativos2.py
+   Nombre: investigar_negativos2.py
+.1f   Edad: 3 días
+
+📁 .\investigar_estructura_costos.py
+   Nombre: investigar_estructura_costos.py
+.1f   Edad: 3 días
+
+📁 .\investigar_negativos.py
+   Nombre: investigar_negativos.py
+.1f   Edad: 3 días
+
+
+SCRIPTS DE LECTURA ESPECÍFICOS (1 archivos):
+--------------------------------------------------
+📁 .\leer_reporte_auditoria.py
+   Nombre: leer_reporte_auditoria.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE LIMPIEZA ESPECÍFICOS (EXCEPTO SISTEMA) (1 archivos):
+--------------------------------------------------
+📁 .\limpiar_oc909.py
+   Nombre: limpiar_oc909.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE LISTADO ESPECÍFICOS (1 archivos):
+--------------------------------------------------
+📁 .\listar_tablas.py
+   Nombre: listar_tablas.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE PRUEBA TEMPORALES (1 archivos):
+--------------------------------------------------
+📁 .\prueba_inventario_inicial.py
+   Nombre: prueba_inventario_inicial.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE REPORTE ESPECÍFICOS (1 archivos):
+--------------------------------------------------
+📁 .\reporte_requisiciones_por_semana.py
+   Nombre: reporte_requisiciones_por_semana.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE DESCARGA YA NO NECESARIOS (2 archivos):
+--------------------------------------------------
+📁 .\script_descarga_requisiciones.py
+   Nombre: script_descarga_requisiciones.py
+.1f   Edad: 0 días
+
+📁 .\script_descarga_requisiciones_chrome.py
+   Nombre: script_descarga_requisiciones_chrome.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE SINCRONIZACIÓN COMPLETADOS (1 archivos):
+--------------------------------------------------
+📁 .\sincronizar_manual.py
+   Nombre: sincronizar_manual.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE VALIDACIÓN COMPLETADOS (8 archivos):
+--------------------------------------------------
+📁 .\validar_5_reqs.py
+   Nombre: validar_5_reqs.py
+.1f   Edad: 3 días
+
+📁 .\validar_14reqs.py
+   Nombre: validar_14reqs.py
+.1f   Edad: 3 días
+
+📁 .\validar_5_reqs_v2.py
+   Nombre: validar_5_reqs_v2.py
+.1f   Edad: 3 días
+
+📁 .\validar_cloralex_req7_v2.py
+   Nombre: validar_cloralex_req7_v2.py
+.1f   Edad: 3 días
+
+📁 .\validar_cloralex_req7.py
+   Nombre: validar_cloralex_req7.py
+.1f   Edad: 3 días
+
+📁 .\validar_2reqs_final.py
+   Nombre: validar_2reqs_final.py
+.1f   Edad: 3 días
+
+📁 .\validar_entradas_prod065.py
+   Nombre: validar_entradas_prod065.py
+.1f   Edad: 0 días
+
+📁 .\validar_balance_req7.py
+   Nombre: validar_balance_req7.py
+.1f   Edad: 3 días
+
+
+SCRIPTS DE VERIFICACIÓN COMPLETADOS (24 archivos):
+--------------------------------------------------
+📁 .\verificar_factura_oc909.py
+   Nombre: verificar_factura_oc909.py
+.1f   Edad: 0 días
+
+📁 .\verificar_prod065.py
+   Nombre: verificar_prod065.py
+.1f   Edad: 0 días
+
+📁 .\verificar_inventario_actual.py
+   Nombre: verificar_inventario_actual.py
+.1f   Edad: 0 días
+
+📁 .\verificar_sincronizacion_stock.py
+   Nombre: verificar_sincronizacion_stock.py
+.1f   Edad: 0 días
+
+📁 .\verificar_uds_solicitadas.py
+   Nombre: verificar_uds_solicitadas.py
+.1f   Edad: 0 días
+
+📁 .\verificar_balance_req15_22.py
+   Nombre: verificar_balance_req15_22.py
+.1f   Edad: 3 días
+
+📁 .\verificar_productos_error.py
+   Nombre: verificar_productos_error.py
+.1f   Edad: 0 días
+
+📁 .\verificar_correccion.py
+   Nombre: verificar_correccion.py
+.1f   Edad: 0 días
+
+📁 .\verificar_permisos_almacen.py
+   Nombre: verificar_permisos_almacen.py
+.1f   Edad: 5 días
+
+📁 .\verificar_facturas.py
+   Nombre: verificar_facturas.py
+.1f   Edad: 0 días
+
+📁 .\verificar_formula_correcta.py
+   Nombre: verificar_formula_correcta.py
+.1f   Edad: 0 días
+
+📁 .\verificar_facturas_sospechosas.py
+   Nombre: verificar_facturas_sospechosas.py
+.1f   Edad: 0 días
+
+📁 .\verificar_montos_factura.py
+   Nombre: verificar_montos_factura.py
+.1f   Edad: 0 días
+
+📁 .\verificar_microfibra.py
+   Nombre: verificar_microfibra.py
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_corregido.py
+   Nombre: verificar_reporte_corregido.py
+.1f   Edad: 0 días
+
+📁 .\verificar_campos_factura.py
+   Nombre: verificar_campos_factura.py
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_final_actualizado.py
+   Nombre: verificar_reporte_final_actualizado.py
+.1f   Edad: 0 días
+
+📁 .\verificar_excel_reciente.py
+   Nombre: verificar_excel_reciente.py
+.1f   Edad: 0 días
+
+📁 .\verificar_movimientos_prod096.py
+   Nombre: verificar_movimientos_prod096.py
+.1f   Edad: 0 días
+
+📁 .\verificar_tablas_oc.py
+   Nombre: verificar_tablas_oc.py
+.1f   Edad: 0 días
+
+📁 .\verificar_oc909.py
+   Nombre: verificar_oc909.py
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_actualizado.py
+   Nombre: verificar_reporte_actualizado.py
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_final.py
+   Nombre: verificar_reporte_final.py
+.1f   Edad: 0 días
+
+📁 .\verificar_stocks_actuales.py
+   Nombre: verificar_stocks_actuales.py
+.1f   Edad: 0 días
+
+
+SCRIPTS DE VISUALIZACIÓN ESPECÍFICOS (6 archivos):
+--------------------------------------------------
+📁 .\ver_inventario_corregido.py
+   Nombre: ver_inventario_corregido.py
+.1f   Edad: 5 días
+
+📁 .\scripts\ver_historial_consumos.py
+   Nombre: ver_historial_consumos.py
+.1f   Edad: 11 días
+
+📁 .\ver_tablas_facturas.py
+   Nombre: ver_tablas_facturas.py
+.1f   Edad: 0 días
+
+📁 .\ver_tipo_inicial.py
+   Nombre: ver_tipo_inicial.py
+.1f   Edad: 0 días
+
+📁 .\ver_schema.py
+   Nombre: ver_schema.py
+.1f   Edad: 0 días
+
+📁 .\ver_tablas.py
+   Nombre: ver_tablas.py
+.1f   Edad: 3 días
+
+
+NOTAS IMPORTANTES:
+- Los archivos marcados como críticos serán preservados
+- Se recomienda crear un respaldo antes de eliminar archivos
+- Revisar manualmente archivos dudosos antes de eliminar

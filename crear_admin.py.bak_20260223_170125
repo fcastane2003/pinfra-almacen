@@ -1,0 +1,89 @@
+#!/usr/bin/env python
+"""
+Script para crear usuario administrador
+Ejecutar: python crear_admin.py
+"""
+
+from app import app
+from src.models.usuarios import Usuario, Rol
+from src.models.base import db
+from datetime import datetime
+import sys
+
+
+def crear_usuario_admin():
+    with app.app_context():
+        print("🔧 Creando/verificando usuario administrador...")
+        # Crear rol ADMIN si no existe
+        rol = Rol.query.filter_by(codigo="ADMIN").first()
+        if not rol:
+            print("📌 Creando rol ADMIN...")
+            rol = Rol(
+                nombre="Administrador",
+                codigo="ADMIN",
+                descripcion="Administrador del sistema",
+            )
+            db.session.add(rol)
+            db.session.commit()
+            print("✅ Rol ADMIN creado")
+        else:
+            print("✅ Rol ADMIN ya existe")
+        # Buscar usuario admin por email o username
+        usuario = Usuario.query.filter(
+            (Usuario.email == "admin@example.com") | (Usuario.username == "admin")
+        ).first()
+        if not usuario:
+            print("📌 Creando usuario admin...")
+            usuario = Usuario(
+                codigo="ADMIN001",
+                username="admin",
+                nombre="Administrador del Sistema",
+                email="admin@example.com",
+                creado_en=datetime.now(),
+                actualizado_en=datetime.now(),
+                rol_id=rol.id,
+                activo=True,
+            )
+            usuario.set_password("admin123")
+            db.session.add(usuario)
+            db.session.commit()
+            print("✅ Usuario admin creado")
+        else:
+            print("✅ Usuario admin ya existe (por email o username)")
+            # Actualizar datos y contraseña
+            usuario.codigo = "ADMIN001"
+            usuario.username = "admin"
+            usuario.nombre = "Administrador del Sistema"
+            usuario.email = "admin@example.com"
+            usuario.rol_id = rol.id
+            usuario.activo = True
+            usuario.actualizado_en = datetime.now()
+            usuario.set_password("admin123")
+            db.session.commit()
+            print("🔄 Datos y contraseña actualizados a 'admin123'")
+        # Mostrar información
+        print("\n📋 INFORMACIÓN DE ACCESO:")
+        print("   URL: http://172.0.5.34:5000/auth/login")
+        print("   Email: admin@example.com")
+        print("   Usuario: admin")
+        print("   Contraseña: admin123")
+        # Verificar que funciona
+        test_user = Usuario.query.filter_by(email="admin@example.com").first()
+        if test_user and test_user.check_password("admin123"):
+            print("\n✅ VERIFICACIÓN: Credenciales correctas")
+        else:
+            print("\n❌ ERROR: Las credenciales no funcionan")
+            return False
+        return True
+
+
+if __name__ == "__main__":
+    print("=" * 50)
+    print("   CONFIGURACIÓN DE ADMINISTRADOR")
+    print("=" * 50)
+    if crear_usuario_admin():
+        print("\n🎉 Configuración completada exitosamente!")
+        sys.exit(0)
+    else:
+        print("\n❌ Error en la configuración")
+        sys.exit(1)

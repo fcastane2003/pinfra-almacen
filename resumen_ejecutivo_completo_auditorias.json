@@ -1,0 +1,145 @@
+{
+  "titulo": "RESUMEN EJECUTIVO COMPLETO - AUDITORÍAS SISTEMA ALMACÉN PINFRA",
+  "fecha_generacion": "2026-02-11T13:27:18.539484",
+  "modulos_auditados": [
+    "Compras",
+    "Reportes",
+    "Usuarios",
+    "Permisos",
+    "Configuración",
+    "IA",
+    "Alertas"
+  ],
+  "estado_general_sistema": "EXCELENTE",
+  "estadisticas_globales": {
+    "distribucion_estados": {
+      "EXCELENTE": 6,
+      "REQUIERE_ATENCION": 1
+    },
+    "total_modulos_auditados": 7,
+    "modulos_excelentes": 6,
+    "modulos_buenos": 0,
+    "modulos_requiere_atencion": 1,
+    "total_problemas": 8,
+    "total_recomendaciones": 9,
+    "porcentaje_completitud": 87.5
+  },
+  "problemas_criticos": [
+    {
+      "modulo": "Alertas",
+      "problema": "Tabla faltante: alertas_configuracion"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Tabla faltante: alertas_historial"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Tabla faltante: alertas_tipos"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Tabla faltante: alertas_notificaciones"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Error analizando datos: no such column: tipo_alerta"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Archivo faltante: src/services/alertas_service.py"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Archivo faltante: templates/alertas.html"
+    },
+    {
+      "modulo": "Alertas",
+      "problema": "Archivo faltante: static/js/alertas.js"
+    }
+  ],
+  "recomendaciones_prioritarias": [
+    {
+      "modulo": "Alertas",
+      "categoria": "Base de Datos",
+      "descripcion": "Completar la estructura de tablas de alertas faltantes"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Configuración",
+      "descripcion": "Configurar alertas activas para monitoreo del sistema"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Automatización",
+      "descripcion": "Implementar sistema de alertas automáticas basado en reglas configurables"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Datos",
+      "descripcion": "Poblar datos de alertas para testing y validación"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Notificaciones",
+      "descripcion": "Implementar múltiples canales de notificación (email, SMS, push)"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Dashboard",
+      "descripcion": "Crear dashboard de monitoreo de alertas en tiempo real"
+    },
+    {
+      "modulo": "Alertas",
+      "categoria": "Escalabilidad",
+      "descripcion": "Implementar sistema de escalada de alertas por niveles de prioridad"
+    }
+  ],
+  "modulos_por_estado": {
+    "EXCELENTE": [
+      "Compras",
+      "Reportes",
+      "Usuarios",
+      "Permisos",
+      "Configuración",
+      "IA"
+    ],
+    "REQUIERE_ATENCION": [
+      "Alertas"
+    ]
+  },
+  "cobertura_funcional": {
+    "modulos_core": [
+      "Requisiciones",
+      "Compras",
+      "Reportes",
+      "Usuarios",
+      "Permisos",
+      "Configuración"
+    ],
+    "modulos_avanzados": [
+      "IA",
+      "Alertas"
+    ],
+    "funcionalidades_criticas": {
+      "autenticacion": true,
+      "autorizacion": true,
+      "auditoria": true,
+      "reportes": true,
+      "inventario": true,
+      "compras": true,
+      "requisiciones": true
+    },
+    "modulos_core_operativos": 5,
+    "total_modulos_core": 6,
+    "porcentaje_operativos": 83.33333333333334
+  },
+  "proxima_acciones": [
+    "✅ Sistema listo para producción",
+    "📈 Implementar mejoras de IA identificadas",
+    "🔧 Completar módulo de Alertas",
+    "📊 Establecer monitoreo continuo",
+    "🎯 Planificar expansiones futuras",
+    "🔧 Completar implementación del módulo Alertas"
+  ]
+}

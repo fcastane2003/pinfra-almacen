@@ -1,0 +1,730 @@
+﻿python : 2026-01-19 16:31:57 - app - INFO - Logging configurado. Logs en: C:\Users\francisco.castaneda\logs
+En línea: 1 Carácter: 1
++ python analizar_discrepancias_bd.py 2>&1 | Out-File -FilePath analisi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-01-19 16:3....castaneda\logs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\Users\francisco.castaneda\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask_limiter\extension.py:336: UserWarning: Using the 
+in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: 
+https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+[*] Configurando rate limiter...
+[OK] Rate limiter configurado
+[*] Registrando blueprints...
+  [OK] auth registrado
+  [OK] inventario registrado
+  [OK] requisiciones registrado
+  [OK] usuarios registrado
+  [OK] compras registrado
+  [OK] reportes registrado
+  [OK] configuracion registrado
+  [OK] permisos registrado
+  [OK] proveedores registrado
+  [OK] alertas registrado
+  [OK] sistema registrado
+  [OK] ia registrado
+  [OK] auditoria registrado
+  [OK] acceso registrado
+  [OK] dashboard registrado
+  [OK] prediccion registrado
+  [OK] reportes_peps_valuacion registrado
+  [OK] modulos_bp registrado
+  [OK] docs_bp (Swagger) registrado
+[OK] Blueprints registrados
+[*] Registrando rutas raiz...
+[OK] Rutas raiz registradas
+2026-01-19 16:31:57,398 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,400 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("roles")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("roles")
+2026-01-19 16:31:57,402 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,405 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("areas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("areas")
+2026-01-19 16:31:57,406 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,407 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("usuarios")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("usuarios")
+2026-01-19 16:31:57,407 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,408 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("turnos")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("turnos")
+2026-01-19 16:31:57,408 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,409 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("roles_privilegios")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("roles_privilegios")
+2026-01-19 16:31:57,409 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,410 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("auditoria_permisos")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("auditoria_permisos")
+2026-01-19 16:31:57,410 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,410 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("sesiones")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("sesiones")
+2026-01-19 16:31:57,411 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,411 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("marcas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("marcas")
+2026-01-19 16:31:57,411 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,412 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("categorias_productos")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("categorias_productos")
+2026-01-19 16:31:57,412 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,412 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("unidades_medida")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("unidades_medida")
+2026-01-19 16:31:57,413 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,413 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("productos")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("productos")
+2026-01-19 16:31:57,414 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,415 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("ubicaciones")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("ubicaciones")
+2026-01-19 16:31:57,416 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,418 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("lotes")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("lotes")
+2026-01-19 16:31:57,418 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,419 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("movimientos_inventario")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("movimientos_inventario")
+2026-01-19 16:31:57,420 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,421 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("politicas_inventario")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("politicas_inventario")
+2026-01-19 16:31:57,421 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,424 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("requisiciones")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("requisiciones")
+2026-01-19 16:31:57,424 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,425 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("requisiciones_detalle")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("requisiciones_detalle")
+2026-01-19 16:31:57,427 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,430 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("requisiciones_estados")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("requisiciones_estados")
+2026-01-19 16:31:57,430 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,431 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("requisiciones_detalle_lotes")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("requisiciones_detalle_lotes")
+2026-01-19 16:31:57,431 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,432 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("entregas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("entregas")
+2026-01-19 16:31:57,432 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,432 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("proveedores")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("proveedores")
+2026-01-19 16:31:57,433 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,433 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("ordenes_compra")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("ordenes_compra")
+2026-01-19 16:31:57,433 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,434 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("ordenes_compra_detalle")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("ordenes_compra_detalle")
+2026-01-19 16:31:57,434 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,435 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("facturas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("facturas")
+2026-01-19 16:31:57,435 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,436 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("facturas_detalle")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("facturas_detalle")
+2026-01-19 16:31:57,436 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,439 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("movimiento_inventario")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("movimiento_inventario")
+2026-01-19 16:31:57,439 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,440 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("precios_historico")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("precios_historico")
+2026-01-19 16:31:57,440 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,441 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("auditoria")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("auditoria")
+2026-01-19 16:31:57,441 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("auditoria_logs")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("auditoria_logs")
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("config_sistema")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("config_sistema")
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("alertas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("alertas")
+2026-01-19 16:31:57,442 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,443 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("prediccion_demanda")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("prediccion_demanda")
+2026-01-19 16:31:57,443 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,443 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("reportes_valuacion_inventario")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("reportes_valuacion_inventario")
+2026-01-19 16:31:57,443 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,444 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("historial_consumo_lotes")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("historial_consumo_lotes")
+2026-01-19 16:31:57,444 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,445 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("alertas_inventario")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("alertas_inventario")
+2026-01-19 16:31:57,445 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,445 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("configuracion_alertas")
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - PRAGMA main.table_info("configuracion_alertas")
+2026-01-19 16:31:57,446 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [raw sql] ()
+2026-01-19 16:31:57,446 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+
+[*] Inicializando datos del sistema...
+  [-] Creando turnos...
+2026-01-19 16:31:57,600 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,604 INFO sqlalchemy.engine.Engine SELECT turnos.nombre AS turnos_nombre, turnos.hora_inicio AS turnos_hora_inicio, turnos.hora_fin AS turnos_hora_fin, turnos.activo AS turnos_activo, turnos.id AS turnos_id, turnos.creado_en AS turnos_creado_en, turnos.actualizado_en AS turnos_actualizado_en 
+FROM turnos 
+WHERE turnos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT turnos.nombre AS turnos_nombre, turnos.hora_inicio AS turnos_hora_inicio, 
+turnos.hora_fin AS turnos_hora_fin, turnos.activo AS turnos_activo, turnos.id AS turnos_id, turnos.creado_en AS turnos_creado_en, 
+turnos.actualizado_en AS turnos_actualizado_en 
+FROM turnos 
+WHERE turnos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,605 INFO sqlalchemy.engine.Engine [generated in 0.00079s] ('Matutino', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00079s] ('Matutino', 1, 0)
+2026-01-19 16:31:57,607 INFO sqlalchemy.engine.Engine SELECT turnos.nombre AS turnos_nombre, turnos.hora_inicio AS turnos_hora_inicio, turnos.hora_fin AS turnos_hora_fin, turnos.activo AS turnos_activo, turnos.id AS turnos_id, turnos.creado_en AS turnos_creado_en, turnos.actualizado_en AS turnos_actualizado_en 
+FROM turnos 
+WHERE turnos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT turnos.nombre AS turnos_nombre, turnos.hora_inicio AS turnos_hora_inicio, 
+turnos.hora_fin AS turnos_hora_fin, turnos.activo AS turnos_activo, turnos.id AS turnos_id, turnos.creado_en AS turnos_creado_en, 
+turnos.actualizado_en AS turnos_actualizado_en 
+FROM turnos 
+WHERE turnos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,607 INFO sqlalchemy.engine.Engine [cached since 0.003116s ago] ('Vespertino', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003116s ago] ('Vespertino', 1, 0)
+2026-01-19 16:31:57,608 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Creando ßreas...
+2026-01-19 16:31:57,609 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,611 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,611 INFO sqlalchemy.engine.Engine [generated in 0.00055s] ('Servicios Generales', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00055s] ('Servicios Generales', 1, 0)
+2026-01-19 16:31:57,613 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,613 INFO sqlalchemy.engine.Engine [cached since 0.002271s ago] ('Intendencia', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.002271s ago] ('Intendencia', 1, 0)
+2026-01-19 16:31:57,614 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,615 INFO sqlalchemy.engine.Engine [cached since 0.003883s ago] ('Mantenimiento', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003883s ago] ('Mantenimiento', 1, 0)
+2026-01-19 16:31:57,615 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Creando ßreas adicionales...
+2026-01-19 16:31:57,616 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,617 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,617 INFO sqlalchemy.engine.Engine [cached since 0.006354s ago] ('Producci¾n', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.006354s ago] ('Producci¾n', 1, 0)
+2026-01-19 16:31:57,618 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,619 INFO sqlalchemy.engine.Engine [cached since 0.008119s ago] ('Calidad', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.008119s ago] ('Calidad', 1, 0)
+2026-01-19 16:31:57,621 INFO sqlalchemy.engine.Engine SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT areas.nombre AS areas_nombre, areas.descripcion AS areas_descripcion, 
+areas.responsable_id AS areas_responsable_id, areas.activo AS areas_activo, areas.id AS areas_id, areas.creado_en AS areas_creado_en, 
+areas.actualizado_en AS areas_actualizado_en 
+FROM areas 
+WHERE areas.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,621 INFO sqlalchemy.engine.Engine [cached since 0.01033s ago] ('LogÝstica', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.01033s ago] ('LogÝstica', 1, 0)
+2026-01-19 16:31:57,622 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Creando roles...
+2026-01-19 16:31:57,623 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,625 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,625 INFO sqlalchemy.engine.Engine [generated in 0.00026s] ('ADMIN', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00026s] ('ADMIN', 1, 0)
+2026-01-19 16:31:57,626 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,626 INFO sqlalchemy.engine.Engine [cached since 0.001195s ago] ('COORD', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.001195s ago] ('COORD', 1, 0)
+2026-01-19 16:31:57,626 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,627 INFO sqlalchemy.engine.Engine [cached since 0.001903s ago] ('SUPER', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.001903s ago] ('SUPER', 1, 0)
+2026-01-19 16:31:57,627 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,627 INFO sqlalchemy.engine.Engine [cached since 0.002582s ago] ('ALMAC', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.002582s ago] ('ALMAC', 1, 0)
+2026-01-19 16:31:57,628 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,628 INFO sqlalchemy.engine.Engine [cached since 0.003201s ago] ('USER', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003201s ago] ('USER', 1, 0)
+2026-01-19 16:31:57,628 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,629 INFO sqlalchemy.engine.Engine [cached since 0.003948s ago] ('SUP_MANT', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003948s ago] ('SUP_MANT', 1, 0)
+2026-01-19 16:31:57,630 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles 
+WHERE roles.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,630 INFO sqlalchemy.engine.Engine [cached since 0.005294s ago] ('MANT', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.005294s ago] ('MANT', 1, 0)
+2026-01-19 16:31:57,631 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+  [-] Asignando privilegio de lectura de requisiciones a todos los roles...
+2026-01-19 16:31:57,631 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS 
+roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS 
+roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00027s] ()
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00043s] (1, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.00213s ago] (2, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003691s ago] (3, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,632 INFO sqlalchemy.engine.Engine SELECT roles.codigo AS roles_codigo, roles.nombre AS roles_nombre, roles.descripcion AS roles_descripcion, roles.nivel_jerarquia AS roles_nivel_jerarquia, roles.activo AS roles_activo, roles.id AS roles_id, roles.creado_en AS roles_creado_en, roles.actualizado_en AS roles_actualizado_en 
+FROM roles
+2026-01-19 16:31:57,632 INFO sqlalchemy.engine.Engine [generated in 0.00027s] ()
+2026-01-19 16:31:57,635 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,636 INFO sqlalchemy.engine.Engine [generated in 0.00043s] (1, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,637 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,637 INFO sqlalchemy.engine.Engine [cached since 0.00213s ago] (2, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,639 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,639 INFO sqlalchemy.engine.Engine [cached since 0.003691s ago] (3, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,640 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,641 INFO sqlalchemy.engine.Engine [cached since 0.005238s ago] (4, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.005238s ago] (4, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,642 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,642 INFO sqlalchemy.engine.Engine [cached since 0.006664s ago] (5, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.006664s ago] (5, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,643 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,643 INFO sqlalchemy.engine.Engine [cached since 0.00808s ago] (6, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.00808s ago] (6, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,645 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,645 INFO sqlalchemy.engine.Engine [cached since 0.009572s ago] (7, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.009572s ago] (7, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,646 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,646 INFO sqlalchemy.engine.Engine [cached since 0.01098s ago] (8, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.01098s ago] (8, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,647 INFO sqlalchemy.engine.Engine SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT roles_privilegios.rol_id AS roles_privilegios_rol_id, roles_privilegios.modulo AS 
+roles_privilegios_modulo, roles_privilegios.accion AS roles_privilegios_accion, roles_privilegios.permitido AS roles_privilegios_permitido, 
+roles_privilegios.id AS roles_privilegios_id, roles_privilegios.creado_en AS roles_privilegios_creado_en, roles_privilegios.actualizado_en AS 
+roles_privilegios_actualizado_en 
+FROM roles_privilegios 
+WHERE roles_privilegios.rol_id = ? AND roles_privilegios.modulo = ? AND roles_privilegios.accion = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,648 INFO sqlalchemy.engine.Engine [cached since 0.0124s ago] (9, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.0124s ago] (9, 'requisiciones', 'leer', 1, 0)
+2026-01-19 16:31:57,648 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Creando usuario administrador...
+2026-01-19 16:31:57,649 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,651 INFO sqlalchemy.engine.Engine SELECT usuarios.codigo AS usuarios_codigo, usuarios.nombre AS usuarios_nombre, usuarios.email AS usuarios_email, usuarios.username AS usuarios_username, usuarios.password_hash AS usuarios_password_hash, usuarios.rol_id AS usuarios_rol_id, usuarios.area_id AS usuarios_area_id, usuarios.turno_id AS usuarios_turno_id, usuarios.telefono AS usuarios_telefono, usuarios.activo AS usuarios_activo, usuarios.ultimo_login AS usuarios_ultimo_login, usuarios.intentos_fallidos AS usuarios_intentos_fallidos, usuarios.bloqueado_hasta AS usuarios_bloqueado_hasta, usuarios.debe_cambiar_password AS usuarios_debe_cambiar_password, usuarios.id AS usuarios_id, usuarios.creado_en AS usuarios_creado_en, usuarios.actualizado_en AS usuarios_actualizado_en 
+FROM usuarios 
+WHERE usuarios.username = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT usuarios.codigo AS usuarios_codigo, usuarios.nombre AS usuarios_nombre, usuarios.email 
+AS usuarios_email, usuarios.username AS usuarios_username, usuarios.password_hash AS usuarios_password_hash, usuarios.rol_id AS usuarios_rol_id, 
+usuarios.area_id AS usuarios_area_id, usuarios.turno_id AS usuarios_turno_id, usuarios.telefono AS usuarios_telefono, usuarios.activo AS 
+usuarios_activo, usuarios.ultimo_login AS usuarios_ultimo_login, usuarios.intentos_fallidos AS usuarios_intentos_fallidos, usuarios.bloqueado_hasta AS 
+usuarios_bloqueado_hasta, usuarios.debe_cambiar_password AS usuarios_debe_cambiar_password, usuarios.id AS usuarios_id, usuarios.creado_en AS 
+usuarios_creado_en, usuarios.actualizado_en AS usuarios_actualizado_en 
+FROM usuarios 
+WHERE usuarios.username = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,651 INFO sqlalchemy.engine.Engine [generated in 0.00027s] ('admin', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00027s] ('admin', 1, 0)
+2026-01-19 16:31:57,652 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Cargando usuarios desde CSV...
+  [-] Creando categorÝas de productos...
+2026-01-19 16:31:57,652 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,653 INFO sqlalchemy.engine.Engine SELECT categorias_productos.nombre AS categorias_productos_nombre, categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT categorias_productos.nombre AS categorias_productos_nombre, 
+categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, 
+categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, 
+categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,653 INFO sqlalchemy.engine.Engine [generated in 0.00019s] ('Limpieza', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00019s] ('Limpieza', 1, 0)
+2026-01-19 16:31:57,654 INFO sqlalchemy.engine.Engine SELECT categorias_productos.nombre AS categorias_productos_nombre, categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT categorias_productos.nombre AS categorias_productos_nombre, 
+categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, 
+categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, 
+categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,654 INFO sqlalchemy.engine.Engine [cached since 0.001188s ago] ('Mantenimiento', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.001188s ago] ('Mantenimiento', 1, 0)
+2026-01-19 16:31:57,656 INFO sqlalchemy.engine.Engine SELECT categorias_productos.nombre AS categorias_productos_nombre, categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT categorias_productos.nombre AS categorias_productos_nombre, 
+categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, 
+categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, 
+categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,656 INFO sqlalchemy.engine.Engine [cached since 0.003247s ago] ('Oficina', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003247s ago] ('Oficina', 1, 0)
+2026-01-19 16:31:57,657 INFO sqlalchemy.engine.Engine SELECT categorias_productos.nombre AS categorias_productos_nombre, categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT categorias_productos.nombre AS categorias_productos_nombre, 
+categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, 
+categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, 
+categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,658 INFO sqlalchemy.engine.Engine [cached since 0.004596s ago] ('Seguridad', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.004596s ago] ('Seguridad', 1, 0)
+2026-01-19 16:31:57,659 INFO sqlalchemy.engine.Engine SELECT categorias_productos.nombre AS categorias_productos_nombre, categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT categorias_productos.nombre AS categorias_productos_nombre, 
+categorias_productos.descripcion AS categorias_productos_descripcion, categorias_productos.activo AS categorias_productos_activo, 
+categorias_productos.id AS categorias_productos_id, categorias_productos.creado_en AS categorias_productos_creado_en, 
+categorias_productos.actualizado_en AS categorias_productos_actualizado_en 
+FROM categorias_productos 
+WHERE categorias_productos.nombre = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,659 INFO sqlalchemy.engine.Engine [cached since 0.00587s ago] ('Herramientas', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.00587s ago] ('Herramientas', 1, 0)
+2026-01-19 16:31:57,660 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Creando unidades de medida...
+2026-01-19 16:31:57,660 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,664 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,664 INFO sqlalchemy.engine.Engine [generated in 0.00043s] ('Lt', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00043s] ('Lt', 1, 0)
+2026-01-19 16:31:57,665 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,666 INFO sqlalchemy.engine.Engine [cached since 0.00199s ago] ('Pza', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.00199s ago] ('Pza', 1, 0)
+2026-01-19 16:31:57,666 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,667 INFO sqlalchemy.engine.Engine [cached since 0.003179s ago] ('Kg', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.003179s ago] ('Kg', 1, 0)
+2026-01-19 16:31:57,668 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,668 INFO sqlalchemy.engine.Engine [cached since 0.004297s ago] ('ml', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.004297s ago] ('ml', 1, 0)
+2026-01-19 16:31:57,669 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,669 INFO sqlalchemy.engine.Engine [cached since 0.005319s ago] ('Mt', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.005319s ago] ('Mt', 1, 0)
+2026-01-19 16:31:57,670 INFO sqlalchemy.engine.Engine SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT unidades_medida.codigo AS unidades_medida_codigo, unidades_medida.nombre AS 
+unidades_medida_nombre, unidades_medida.descripcion AS unidades_medida_descripcion, unidades_medida.activo AS unidades_medida_activo, 
+unidades_medida.id AS unidades_medida_id, unidades_medida.creado_en AS unidades_medida_creado_en, unidades_medida.actualizado_en AS 
+unidades_medida_actualizado_en 
+FROM unidades_medida 
+WHERE unidades_medida.codigo = ?
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,670 INFO sqlalchemy.engine.Engine [cached since 0.006349s ago] ('Cj', 1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [cached since 0.006349s ago] ('Cj', 1, 0)
+2026-01-19 16:31:57,670 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+  [-] Cargando productos desde CSV...
+  [-] Cargando proveedores desde CSV...
+
+[OK] Base de datos inicializada correctamente
+
+2026-01-19 16:31:57,671 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-19 16:31:57,673 INFO sqlalchemy.engine.Engine SELECT politicas_inventario.nombre AS politicas_inventario_nombre, politicas_inventario.descripcion AS politicas_inventario_descripcion, politicas_inventario.stock_minimo_global AS politicas_inventario_stock_minimo_global, politicas_inventario.stock_maximo_global AS politicas_inventario_stock_maximo_global, politicas_inventario.punto_reorden_global AS politicas_inventario_punto_reorden_global, politicas_inventario.alerta_stock_bajo AS politicas_inventario_alerta_stock_bajo, politicas_inventario.alerta_stock_exceso AS politicas_inventario_alerta_stock_exceso, politicas_inventario.alerta_vencimiento AS politicas_inventario_alerta_vencimiento, politicas_inventario.dias_anticipacion_vencimiento AS politicas_inventario_dias_anticipacion_vencimiento, politicas_inventario.politica_rotacion AS politicas_inventario_politica_rotacion, politicas_inventario.permitir_stock_negativo AS politicas_inventario_permitir_stock_negativo, politicas_inventario.activo AS politicas_inventario_activo, politicas_inventario.id AS politicas_inventario_id, politicas_inventario.creado_en AS politicas_inventario_creado_en, politicas_inventario.actualizado_en AS politicas_inventario_actualizado_en 
+FROM politicas_inventario
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - SELECT politicas_inventario.nombre AS politicas_inventario_nombre, 
+politicas_inventario.descripcion AS politicas_inventario_descripcion, politicas_inventario.stock_minimo_global AS 
+politicas_inventario_stock_minimo_global, politicas_inventario.stock_maximo_global AS politicas_inventario_stock_maximo_global, 
+politicas_inventario.punto_reorden_global AS politicas_inventario_punto_reorden_global, politicas_inventario.alerta_stock_bajo AS 
+politicas_inventario_alerta_stock_bajo, politicas_inventario.alerta_stock_exceso AS politicas_inventario_alerta_stock_exceso, 
+politicas_inventario.alerta_vencimiento AS politicas_inventario_alerta_vencimiento, politicas_inventario.dias_anticipacion_vencimiento AS 
+politicas_inventario_dias_anticipacion_vencimiento, politicas_inventario.politica_rotacion AS politicas_inventario_politica_rotacion, 
+politicas_inventario.permitir_stock_negativo AS politicas_inventario_permitir_stock_negativo, politicas_inventario.activo AS 
+politicas_inventario_activo, politicas_inventario.id AS politicas_inventario_id, politicas_inventario.creado_en AS politicas_inventario_creado_en, 
+politicas_inventario.actualizado_en AS politicas_inventario_actualizado_en 
+FROM politicas_inventario
+ LIMIT ? OFFSET ?
+2026-01-19 16:31:57,673 INFO sqlalchemy.engine.Engine [generated in 0.00038s] (1, 0)
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - [generated in 0.00038s] (1, 0)
+2026-01-19 16:31:57 - src.services.inventario_service - INFO - PolÝticas de inventario ya existen
+2026-01-19 16:31:57,674 INFO sqlalchemy.engine.Engine COMMIT
+2026-01-19 16:31:57 - sqlalchemy.engine.Engine - INFO - COMMIT
+Traceback (most recent call last):
+  File "C:\Users\francisco.castaneda\almacen-pinfra\analizar_discrepancias_bd.py", line 49, in <module>
+    print(f"\u2713 Datos cargados del Excel: {len(datos_excel)} productos")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\francisco.castaneda\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 0: character maps to <undefined>
+========================================================================================================================
+AN┴LISIS COMPLETO DE DISCREPANCIAS - EXCEL vs BASE DE DATOS
+========================================================================================================================
+
+Error: 'charmap' codec can't encode character '\u2713' in position 0: character maps to <undefined>

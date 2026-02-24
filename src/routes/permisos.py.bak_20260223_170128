@@ -1,0 +1,13 @@
+"""
+Blueprint de permisos para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+permisos_bp = Blueprint("permisos", __name__)
+
+
+@permisos_bp.route("/permisos")
+def mostrar_permisos():
+    # Aquí iría la lógica para mostrar permisos
+    return render_template("permisos/listar.html")

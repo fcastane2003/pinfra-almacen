@@ -1,0 +1,13 @@
+"""
+Blueprint de auditoría para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+auditoria_bp = Blueprint("auditoria", __name__)
+
+
+@auditoria_bp.route("/auditoria")
+def mostrar_auditoria():
+    # Aquí iría la lógica para mostrar auditoría
+    return render_template("auditoria/listar.html")

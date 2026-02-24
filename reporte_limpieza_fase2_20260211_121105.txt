@@ -1,0 +1,740 @@
+REPORTE DETALLADO DE LIMPIEZA - FASE 2
+==================================================
+
+Fecha de análisis: 11/02/2026 12:11:05
+
+ESTADÍSTICAS:
+- Total archivos analizados: 411
+- Categorías analizadas: 6
+
+CANDIDATOS DETALLADOS POR CATEGORÍA:
+==================================================
+
+ARCHIVOS CONFIGURACION DUPLICADOS (2 archivos):
+--------------------------------------------------
+📁 .\.env.example
+   Nombre: .env.example
+   Razón: Archivo de configuración duplicado o antiguo
+.1f   Edad: 37 días
+
+📁 .\.env.production.example
+   Nombre: .env.production.example
+   Razón: Archivo de configuración duplicado o antiguo
+.1f   Edad: 33 días
+
+
+SCRIPTS DUPLICADOS (98 archivos):
+--------------------------------------------------
+📁 .\analisis_guantes_final.py
+   Nombre: analisis_guantes_final.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 6 días
+
+📁 .\corregir_fibra_verde.py
+   Nombre: corregir_fibra_verde.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\corregir_costos_null.py
+   Nombre: corregir_costos_null.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\corregir_lotes_facturas.py
+   Nombre: corregir_lotes_facturas.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 6 días
+
+📁 .\analizar_guantes_v2.py
+   Nombre: analizar_guantes_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 6 días
+
+📁 .\investigar_costos_null.py
+   Nombre: investigar_costos_null.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\investigar_costos_null_v2.py
+   Nombre: investigar_costos_null_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\corregir_movimientos_duplicados.py
+   Nombre: corregir_movimientos_duplicados.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_req15_req22.py
+   Nombre: investigar_req15_req22.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\validar_5_reqs.py
+   Nombre: validar_5_reqs.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_inventario_completo.py
+   Nombre: analisis_inventario_completo.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 6 días
+
+📁 .\corregir_todos_lotes.py
+   Nombre: corregir_todos_lotes.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 6 días
+
+📁 .\corregir_entregas_sin_movimiento.py
+   Nombre: corregir_entregas_sin_movimiento.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\investigar_fuentes_costo.py
+   Nombre: investigar_fuentes_costo.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_completo_productos.py
+   Nombre: analisis_completo_productos.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_discrepancias_fisico.py
+   Nombre: analisis_discrepancias_fisico.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\investigar_discrepancia.py
+   Nombre: investigar_discrepancia.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\investigar_discrepancia_v2.py
+   Nombre: investigar_discrepancia_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_movimientos_vs_facturas.py
+   Nombre: analisis_movimientos_vs_facturas.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_diferencias.py
+   Nombre: analisis_diferencias.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_detallado_problemas.py
+   Nombre: analisis_detallado_problemas.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\validar_14reqs.py
+   Nombre: validar_14reqs.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_productos_discrepantes.py
+   Nombre: analisis_productos_discrepantes.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_completo_balances.py
+   Nombre: analisis_completo_balances.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_cantidad_entregada.py
+   Nombre: corregir_cantidad_entregada.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\investigar_prod003.py
+   Nombre: investigar_prod003.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\verificar_factura_oc909.py
+   Nombre: verificar_factura_oc909.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_exceso_salidas.py
+   Nombre: corregir_exceso_salidas.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\validar_5_reqs_v2.py
+   Nombre: validar_5_reqs_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\corregir_prod008_final.py
+   Nombre: corregir_prod008_final.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_problemas_salidas.py
+   Nombre: analisis_problemas_salidas.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_fibra_v2.py
+   Nombre: investigar_fibra_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_movimientos_duplicados.py
+   Nombre: analisis_movimientos_duplicados.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_ordenes_compra.py
+   Nombre: corregir_ordenes_compra.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_todos_productos.py
+   Nombre: analisis_todos_productos.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_prod065.py
+   Nombre: verificar_prod065.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_inventario_inicial.py
+   Nombre: analisis_inventario_inicial.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_fibra_verde.py
+   Nombre: investigar_fibra_verde.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_auditoria_profundo.py
+   Nombre: analisis_auditoria_profundo.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_inventario_actual.py
+   Nombre: verificar_inventario_actual.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_lotes_costos.py
+   Nombre: investigar_lotes_costos.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\validar_cloralex_req7_v2.py
+   Nombre: validar_cloralex_req7_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_diferencias_detallado.py
+   Nombre: analisis_diferencias_detallado.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_prod065_detallado.py
+   Nombre: analisis_prod065_detallado.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_semanas_faltantes.py
+   Nombre: analisis_semanas_faltantes.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\validar_cloralex_req7.py
+   Nombre: validar_cloralex_req7.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\verificar_sincronizacion_stock.py
+   Nombre: verificar_sincronizacion_stock.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\check_req15_22.py
+   Nombre: check_req15_22.py
+   Razón: Coincide con patrón: .*_\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\investigar_prod008_final.py
+   Nombre: investigar_prod008_final.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\corregir_factura_oc909.py
+   Nombre: corregir_factura_oc909.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_uds_solicitadas.py
+   Nombre: verificar_uds_solicitadas.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_movimientos_no_considerados.py
+   Nombre: analisis_movimientos_no_considerados.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_balance_req15_22.py
+   Nombre: verificar_balance_req15_22.py
+   Razón: Coincide con patrón: .*_\d+\.py$
+.1f   Edad: 3 días
+
+📁 .\verificar_productos_error.py
+   Nombre: verificar_productos_error.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_negativos2.py
+   Nombre: investigar_negativos2.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\verificar_correccion.py
+   Nombre: verificar_correccion.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_flujo_prod065.py
+   Nombre: analisis_flujo_prod065.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\validar_2reqs_final.py
+   Nombre: validar_2reqs_final.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\comparacion_final_v2.py
+   Nombre: comparacion_final_v2.py
+   Razón: Coincide con patrón: .*_v\d+\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_detalles_factura.py
+   Nombre: corregir_detalles_factura.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_estructura_costos.py
+   Nombre: investigar_estructura_costos.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\validar_entradas_prod065.py
+   Nombre: validar_entradas_prod065.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_permisos_almacen.py
+   Nombre: verificar_permisos_almacen.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\corregir_stocks_iniciales.py
+   Nombre: corregir_stocks_iniciales.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_entradas_prod065.py
+   Nombre: analisis_entradas_prod065.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_entradas_requisicion.py
+   Nombre: analisis_entradas_requisicion.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\investigar_negativos.py
+   Nombre: investigar_negativos.py
+   Razón: Coincide con patrón: investigar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\analisis_fechas_sospechosas.py
+   Nombre: analisis_fechas_sospechosas.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\check_balance_inconsistente.py
+   Nombre: check_balance_inconsistente.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_facturas.py
+   Nombre: verificar_facturas.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\fix_all_encoding.py
+   Nombre: fix_all_encoding.py
+   Razón: Coincide con patrón: fix_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\analisis_movimientos_sospechosos.py
+   Nombre: analisis_movimientos_sospechosos.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_formula_correcta.py
+   Nombre: verificar_formula_correcta.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_facturas_sospechosas.py
+   Nombre: verificar_facturas_sospechosas.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\prueba_inventario_inicial.py
+   Nombre: prueba_inventario_inicial.py
+   Razón: Coincide con patrón: prueba_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_montos_factura.py
+   Nombre: verificar_montos_factura.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\analisis_ordenes_compra.py
+   Nombre: analisis_ordenes_compra.py
+   Razón: Coincide con patrón: analisis_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_microfibra.py
+   Nombre: verificar_microfibra.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_corregido.py
+   Nombre: verificar_reporte_corregido.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\validar_balance_req7.py
+   Nombre: validar_balance_req7.py
+   Razón: Coincide con patrón: validar_.*\.py$
+.1f   Edad: 3 días
+
+📁 .\verificar_campos_factura.py
+   Nombre: verificar_campos_factura.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_total_factura.py
+   Nombre: corregir_total_factura.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_final_actualizado.py
+   Nombre: verificar_reporte_final_actualizado.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_excel_reciente.py
+   Nombre: verificar_excel_reciente.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_movimientos_prod096.py
+   Nombre: verificar_movimientos_prod096.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_tablas_oc.py
+   Nombre: verificar_tablas_oc.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_oc909.py
+   Nombre: verificar_oc909.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\fix_encoding.py
+   Nombre: fix_encoding.py
+   Razón: Coincide con patrón: fix_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\check_inventarios_iniciales.py
+   Nombre: check_inventarios_iniciales.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_actualizado.py
+   Nombre: verificar_reporte_actualizado.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\verificar_reporte_final.py
+   Nombre: verificar_reporte_final.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\check_db_structure_report.py
+   Nombre: check_db_structure_report.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\fix_encoding2.py
+   Nombre: fix_encoding2.py
+   Razón: Coincide con patrón: fix_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\check_table_structure.py
+   Nombre: check_table_structure.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\check_db_structure.py
+   Nombre: check_db_structure.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 5 días
+
+📁 .\verificar_stocks_actuales.py
+   Nombre: verificar_stocks_actuales.py
+   Razón: Coincide con patrón: verificar_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\corregir_stock_prod096.py
+   Nombre: corregir_stock_prod096.py
+   Razón: Coincide con patrón: corregir_.*\.py$
+.1f   Edad: 0 días
+
+📁 .\check_tables.py
+   Nombre: check_tables.py
+   Razón: Coincide con patrón: check_.*\.py$
+.1f   Edad: 0 días
+
+
+SCRIPTS OBSOLETOS (29 archivos):
+--------------------------------------------------
+📁 .\investigar_costos_null.py
+   Nombre: investigar_costos_null.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_costos_null_v2.py
+   Nombre: investigar_costos_null_v2.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_req15_req22.py
+   Nombre: investigar_req15_req22.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\corregir_todos_lotes.py
+   Nombre: corregir_todos_lotes.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 6 días
+
+📁 .\investigar_fuentes_costo.py
+   Nombre: investigar_fuentes_costo.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_discrepancia.py
+   Nombre: investigar_discrepancia.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_discrepancia_v2.py
+   Nombre: investigar_discrepancia_v2.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_prod003.py
+   Nombre: investigar_prod003.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\verificar_factura_oc909.py
+   Nombre: verificar_factura_oc909.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\corregir_prod008_final.py
+   Nombre: corregir_prod008_final.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_fibra_v2.py
+   Nombre: investigar_fibra_v2.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\verificar_prod065.py
+   Nombre: verificar_prod065.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\investigar_fibra_verde.py
+   Nombre: investigar_fibra_verde.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_lotes_costos.py
+   Nombre: investigar_lotes_costos.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\analisis_prod065_detallado.py
+   Nombre: analisis_prod065_detallado.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\investigar_prod008_final.py
+   Nombre: investigar_prod008_final.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\corregir_factura_oc909.py
+   Nombre: corregir_factura_oc909.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\investigar_negativos2.py
+   Nombre: investigar_negativos2.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\investigar_estructura_costos.py
+   Nombre: investigar_estructura_costos.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\analisis_entradas_prod065.py
+   Nombre: analisis_entradas_prod065.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\investigar_negativos.py
+   Nombre: investigar_negativos.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 3 días
+
+📁 .\recalcular_stock_oc909.py
+   Nombre: recalcular_stock_oc909.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\corregir_total_factura.py
+   Nombre: corregir_total_factura.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\leer_reporte_auditoria.py
+   Nombre: leer_reporte_auditoria.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\verificar_movimientos_prod096.py
+   Nombre: verificar_movimientos_prod096.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\verificar_oc909.py
+   Nombre: verificar_oc909.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\limpiar_oc909.py
+   Nombre: limpiar_oc909.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\eliminar_movimiento_prod096.py
+   Nombre: eliminar_movimiento_prod096.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+📁 .\corregir_stock_prod096.py
+   Nombre: corregir_stock_prod096.py
+   Razón: Script obsoleto de correcciones ya aplicadas
+.1f   Edad: 0 días
+
+
+DOCUMENTACION DUPLICADA (8 archivos):
+--------------------------------------------------
+📁 .\README.md
+   Nombre: README.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 30 días
+
+📁 .\DOCUMENTACION_COMPLETA_AUDITORIA_INVENTARIO.md
+   Nombre: DOCUMENTACION_COMPLETA_AUDITORIA_INVENTARIO.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 0 días
+
+📁 .\AUDITORIA_COMPLETA_FLUJO_DATOS.md
+   Nombre: AUDITORIA_COMPLETA_FLUJO_DATOS.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 0 días
+
+📁 .\DOCUMENTACION_CAMBIOS_REALIZADOS.md
+   Nombre: DOCUMENTACION_CAMBIOS_REALIZADOS.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 0 días
+
+📁 .\logs\INFORME_AUDITORIA_DB_20260130.md
+   Nombre: INFORME_AUDITORIA_DB_20260130.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 11 días
+
+📁 .\logs\HISTORIAL_AUDITORIA_RESUMEN_20260130.md
+   Nombre: HISTORIAL_AUDITORIA_RESUMEN_20260130.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 11 días
+
+📁 .\logs\CIERRE_AUDITORIA_20260130.md
+   Nombre: CIERRE_AUDITORIA_20260130.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 11 días
+
+📁 .\logs\INFORME_AUDITORIA_DATOS_20260130.md
+   Nombre: INFORME_AUDITORIA_DATOS_20260130.md
+   Razón: Archivo de documentación (se mantendrán los más recientes)
+.1f   Edad: 11 días
+
+
+ARCHIVOS OFFICE TEMPORALES (1 archivos):
+--------------------------------------------------
+📁 .\~$REPORTE_AUDITORIA_ALMACEN_PINFRA.xlsx
+   Nombre: ~$REPORTE_AUDITORIA_ALMACEN_PINFRA.xlsx
+   Razón: Archivo temporal de Microsoft Office
+.1f   Edad: 2 días
+
+
+LOGS ANTIGUOS EXTENDIDO (4 archivos):
+--------------------------------------------------
+📁 .\logs\HISTORIAL_AUDITORIA.txt
+   Nombre: HISTORIAL_AUDITORIA.txt
+   Razón: Archivo de texto antiguo (11 días > 7 días)
+.1f   Edad: 11 días
+
+📁 .\logs\AUDITORIA_DB_FK_20260130.txt
+   Nombre: AUDITORIA_DB_FK_20260130.txt
+   Razón: Archivo de texto antiguo (11 días > 7 días)
+.1f   Edad: 11 días
+
+📁 .\logs\AUDITORIA_DB_INTEGRIDAD_20260130.txt
+   Nombre: AUDITORIA_DB_INTEGRIDAD_20260130.txt
+   Razón: Archivo de texto antiguo (11 días > 7 días)
+.1f   Edad: 11 días
+
+📁 .\logs\HISTORIAL_CORRECCIONES_20260130.txt
+   Nombre: HISTORIAL_CORRECCIONES_20260130.txt
+   Razón: Archivo de texto antiguo (11 días > 7 días)
+.1f   Edad: 11 días
+
+

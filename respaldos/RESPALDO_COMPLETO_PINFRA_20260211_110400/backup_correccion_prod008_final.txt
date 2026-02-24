@@ -1,0 +1,11 @@
+=== BACKUP Corrección PROD-008 REQ-103 ===
+Fecha corrección: 2026-02-07 16:16:25.592569
+Stock antes: 2653
+Total SALIDA antes: 1047
+Movimiento creado: ID=3523, cant=25, ref=REQ-103
+Stock ajustado: 2653 -> 2628
+
+Verificacion:
+Stock despues: 2628
+SALIDA despues: 1072
+Diferencia sal-ent: 0

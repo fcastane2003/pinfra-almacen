@@ -1,0 +1,165 @@
+# 🎯 INVESTIGACIÓN FINALIZADA - RESUMEN EJECUTIVO
+
+## Fecha: 15 de Enero de 2026
+## Estado: ✅ **PROBLEMA IDENTIFICADO Y CORREGIDO**
+
+---
+
+## 📋 HALLAZGOS PRINCIPALES
+
+### El Problema
+**Los lotes no se decrementaban cuando se entregaban requisiciones.**
+
+```
+Datos Actuales:
+  - Total Ingresado:      16,529.00 unidades
+  - Total Entregado:       2,574.50 unidades (92 requisiciones)
+  - Total Disponible:     16,529.00 unidades ❌
+  
+  Discrepancia: -2,574.50 unidades
+  (El disponible debería ser: 13,954.50)
+```
+
+### La Raíz Causa
+En [src/routes/requisiciones.py](src/routes/requisiciones.py#L780-L803), cuando se entregaban requisiciones:
+
+1. ✅ Se registraba el movimiento en `MovimientoInventario`
+2. ❌ **PERO NO se restaba de** `lote.cantidad_disponible`
+
+**Línea faltante:** `lote.cantidad_disponible -= lote_cantidad`
+
+---
+
+## 🔧 CORRECCIÓN APLICADA
+
+### Archivo Modificado
+- **[src/routes/requisiciones.py](src/routes/requisiciones.py#L798-L802)**
+- **Función:** `entregar_requisicion(id)`
+- **Líneas:** 798-802
+
+### Código Agregado
+
+```python
+# CRÍTICO: Decrementar cantidad_disponible del lote
+lote.cantidad_disponible = max(
+    0,
+    float(lote.cantidad_disponible) - lote_cantidad,
+)
+```
+
+### Justificación
+
+| Aspecto | Detalle |
+|---------|---------|
+| **Conversión a float** | Decimal de BD → float para operaciones aritméticas |
+| **Resta de cantidad** | Reduce `cantidad_disponible` por lo que se entregó |
+| **max(0, ...)** | Evita cantidades negativas |
+| **Cumple la lógica FIFO** | Ahora `if cantidad_disponible <= 0` funciona correctamente |
+
+---
+
+## 📊 IMPACTO ESPERADO
+
+### Antes del Fix
+```sql
+SELECT 
+    SUM(cantidad_inicial) as ingresado,
+    SUM(cantidad_disponible) as disponible
+FROM lotes;
+
+Resultado:
+  ingresado: 16,529.00
+  disponible: 16,529.00  ← INCORRECTO
+```
+
+### Después del Fix
+```sql
+-- Después de NUEVAS entregas con el fix:
+SELECT 
+    SUM(cantidad_inicial) as ingresado,
+    SUM(cantidad_disponible) as disponible
+FROM lotes;
+
+Resultado:
+  ingresado: 16,529.00
+  disponible: 13,954.50  ← CORRECTO
+```
+
+---
+
+## ⚙️ PRÓXIMOS PASOS
+
+### 1. Reiniciar Flask Server
+```bash
+# Detén el servidor actual (si está corriendo)
+# Luego reinicia:
+python app.py
+```
+
+O en VS Code: Click en la tarea **"Flask Server"**
+
+### 2. Validar con nueva entrega
+```bash
+# Prueba entregar una requisición
+# POST /api/requisiciones/<id>/entregar
+```
+
+### 3. Ejecutar reporte de validación
+```bash
+python generar_reportes_v2.py
+```
+
+**Esperado:** Balance ≈ 0 (en lugar de -2,574.50)
+
+---
+
+## 📁 ARCHIVOS GENERADOS
+
+1. **investigacion_lotes_no_decrementados.py** - Análisis detallado
+2. **inv_simple.py** - Verificación simplificada
+3. **verificar_fix.py** - Confirmación de corrección
+4. **INVESTIGACION_COMPLETA_DISCREPANCIA.md** - Documentación técnica
+5. **RESUMEN_EJECUTIVO_INVESTIGACION.txt** - Este archivo
+
+---
+
+## ✅ CHECKLIST DE VALIDACIÓN
+
+- [x] Identificada la causa raíz
+- [x] Corregido el código
+- [x] Documentada la solución
+- [ ] Reiniciado Flask Server
+- [ ] Entrega de requisición de prueba
+- [ ] Reporte validando balance = 0
+
+---
+
+## 🔐 Seguridad del Fix
+
+**No afecta:**
+- Datos históricos de requisiciones
+- Registros de auditoría (MovimientoInventario)
+- Otros módulos del sistema
+
+**Solo actualiza:**
+- `lotes.cantidad_disponible` (como debería ser)
+
+---
+
+## 📞 Preguntas Frecuentes
+
+**P: ¿Qué pasó con los lotes ya entregados?**
+R: Quedaron sin decrementar. Esta corrección solo afecta NUEVAS entregas.
+
+**P: ¿Necesito arreglar datos históricos?**
+R: Opcional. Puedes ejecutar un script para recalcular históricos si lo necesitas.
+
+**P: ¿Esto rompe algo?**
+R: No. El fix es aditivo y corrige un bug existente.
+
+**P: ¿Cuándo tengo que hacerlo?**
+R: Tan pronto como sea posible, antes de más entregas.
+
+---
+
+**Fin de la investigación.**

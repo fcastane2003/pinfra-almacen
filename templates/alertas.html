@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alertas - Almacén PINFRA</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+
+    <style>
+        .alert-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .alert-critical { border-left-color: #dc3545; }
+        .alert-high { border-left-color: #fd7e14; }
+        .alert-medium { border-left-color: #ffc107; }
+        .alert-low { border-left-color: #20c997; }
+
+        .priority-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .notification-bell {
+            position: relative;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .stats-card.success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stats-card.warning {
+            background: linear-gradient(135deg, #fcb045 0%, #fd1d1d 100%);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-warehouse me-2"></i>
+                Almacén PINFRA
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('main.dashboard') }}">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('inventario.inventario') }}">
+                            <i class="fas fa-boxes me-1"></i>Inventario
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('requisiciones.requisiciones') }}">
+                            <i class="fas fa-clipboard-list me-1"></i>Requisiciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('compras.compras') }}">
+                            <i class="fas fa-shopping-cart me-1"></i>Compras
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('alertas.alertas') }}">
+                            <i class="fas fa-bell me-1"></i>Alertas
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>{{ current_user.nombre if current_user else 'Usuario' }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+                                <i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-cogs me-2"></i>Panel de Control
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-sm" onclick="verificarAlertasAutomaticas()">
+                                <i class="fas fa-search me-1"></i>Verificar Alertas
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="enviarNotificaciones()">
+                                <i class="fas fa-paper-plane me-1"></i>Enviar Notificaciones
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="limpiarAlertasAntiguas()">
+                                <i class="fas fa-broom me-1"></i>Limpiar Antiguas
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="cargarEstadisticas()">
+                                <i class="fas fa-chart-bar me-1"></i>Actualizar Estadísticas
+                            </button>
+                        </div>
+
+                        <hr>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoRefresh" checked>
+                            <label class="form-check-label" for="autoRefresh">
+                                Actualización automática
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-chart-pie me-1"></i>Estadísticas
+                        </h6>
+                    </div>
+                    <div class="card-body" id="estadisticasContainer">
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2>
+                            <i class="fas fa-bell text-warning me-2"></i>
+                            Sistema de Alertas
+                        </h2>
+                        <p class="text-muted mb-0">Monitoreo y notificaciones del sistema</p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <div class="notification-bell">
+                            <button class="btn btn-outline-primary position-relative" onclick="cargarNotificaciones()">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-count" id="notificationCount" style="display: none;">0</span>
+                            </button>
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-filter me-1"></i>Filtros
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="filtrarAlertas('estado', 'ACTIVA')">Activas</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filtrarAlertas('estado', 'RESUELTA')">Resueltas</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filtrarAlertas('prioridad', 'CRITICA')">Críticas</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="filtrarAlertas('prioridad', 'ALTA')">Altas</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="limpiarFiltros()">Limpiar filtros</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas Container -->
+                <div id="alertasContainer">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Cargando alertas...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paginación -->
+                <div class="d-flex justify-content-center mt-4" id="paginacionContainer" style="display: none;">
+                    <nav aria-label="Paginación de alertas">
+                        <ul class="pagination" id="paginacion">
+                            <!-- Paginación se genera dinámicamente -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalles de alerta -->
+    <div class="modal fade" id="alertaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="alertaModalTitle">Detalles de Alerta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="alertaModalBody">
+                    <!-- Contenido se carga dinámicamente -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-success" id="btnResolverAlerta" style="display: none;">
+                        <i class="fas fa-check me-1"></i>Resolver
+                    </button>
+                    <button type="button" class="btn btn-warning" id="btnIgnorarAlerta" style="display: none;">
+                        <i class="fas fa-times me-1"></i>Ignorar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para notificaciones -->
+    <div class="modal fade" id="notificacionesModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-bell me-2"></i>Notificaciones
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="notificacionesModalBody">
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <script>
+        // Variables globales
+        let currentPage = 1;
+        let currentFilters = {};
+        let autoRefreshInterval;
+
+        // Inicialización
+        $(document).ready(function() {
+            cargarAlertas();
+            cargarEstadisticas();
+
+            // Auto-refresh cada 30 segundos si está habilitado
+            if ($('#autoRefresh').is(':checked')) {
+                autoRefreshInterval = setInterval(function() {
+                    if ($('#autoRefresh').is(':checked')) {
+                        cargarAlertas();
+                        cargarEstadisticas();
+                    }
+                }, 30000);
+            }
+
+            // Event listeners
+            $('#autoRefresh').change(function() {
+                if ($(this).is(':checked')) {
+                    autoRefreshInterval = setInterval(function() {
+                        cargarAlertas();
+                        cargarEstadisticas();
+                    }, 30000);
+                } else {
+                    clearInterval(autoRefreshInterval);
+                }
+            });
+        });
+
+        // Funciones principales
+        function cargarAlertas(pagina = 1) {
+            currentPage = pagina;
+            const params = new URLSearchParams({
+                pagina: pagina,
+                por_pagina: 10,
+                ...currentFilters
+            });
+
+            $.get(`/api/alertas/?${params}`)
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarAlertas(response.data.alertas);
+                        mostrarPaginacion(response.data.paginacion);
+                    } else {
+                        mostrarError('Error al cargar alertas: ' + response.error);
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión al cargar alertas');
+                });
+        }
+
+        function cargarEstadisticas() {
+            $.get('/api/alertas/estadisticas')
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarEstadisticas(response.data);
+                    }
+                })
+                .fail(function() {
+                    $('#estadisticasContainer').html('<p class="text-muted">Error al cargar estadísticas</p>');
+                });
+        }
+
+        function cargarNotificaciones() {
+            $.get('/api/alertas/notificaciones?solo_no_leidas=true')
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarNotificaciones(response.data);
+                        $('#notificacionesModal').modal('show');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error al cargar notificaciones');
+                });
+        }
+
+        // Funciones de visualización
+        function mostrarAlertas(alertas) {
+            const container = $('#alertasContainer');
+
+            if (alertas.length === 0) {
+                container.html(`
+                    <div class="text-center py-5">
+                        <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                        <h4 class="mt-3">Todo en orden!</h4>
+                        <p class="text-muted">No hay alertas activas en este momento.</p>
+                    </div>
+                `);
+                return;
+            }
+
+            let html = '';
+            alertas.forEach(alerta => {
+                const priorityClass = getPriorityClass(alerta.prioridad);
+                const iconClass = getAlertIcon(alerta.tipo);
+
+                html += `
+                    <div class="card alert-card ${priorityClass} mb-3 fade-in" onclick="verAlerta(${alerta.id})" style="cursor: pointer;">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="${iconClass} me-2"></i>
+                                        <h6 class="card-title mb-0">${alerta.titulo}</h6>
+                                        <span class="badge ${getPriorityBadgeClass(alerta.prioridad)} ms-2 priority-badge">
+                                            ${alerta.prioridad}
+                                        </span>
+                                    </div>
+                                    <p class="card-text text-muted small">${alerta.descripcion}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-calendar me-1"></i>
+                                            ${new Date(alerta.fecha_creacion).toLocaleString()}
+                                        </small>
+                                        <small class="text-muted">
+                                            Estado: <span class="badge bg-${alerta.estado === 'ACTIVA' ? 'danger' : 'success'}">${alerta.estado}</span>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.html(html);
+        }
+
+        function mostrarEstadisticas(stats) {
+            const container = $('#estadisticasContainer');
+
+            let html = `
+                <div class="stats-card card text-white mb-2">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-0">Alertas Hoy</h6>
+                                <h4 class="mb-0">${stats.alertas_hoy || 0}</h4>
+                            </div>
+                            <i class="fas fa-calendar-day fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-card warning card text-white mb-2">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="mb-0">Críticas Activas</h6>
+                                <h4 class="mb-0">${stats.criticas_activas || 0}</h4>
+                            </div>
+                            <i class="fas fa-exclamation-triangle fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Agregar estadísticas por estado
+            if (stats.alertas_por_estado) {
+                Object.entries(stats.alertas_por_estado).forEach(([estado, count]) => {
+                    const estadoClass = estado === 'ACTIVA' ? 'warning' : 'success';
+                    html += `
+                        <div class="stats-card ${estadoClass} card text-white mb-2">
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-0">${estado}</h6>
+                                        <h4 class="mb-0">${count}</h4>
+                                    </div>
+                                    <i class="fas fa-info-circle fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            container.html(html);
+        }
+
+        function mostrarNotificaciones(notificaciones) {
+            const container = $('#notificacionesModalBody');
+
+            if (notificaciones.length === 0) {
+                container.html('<p class="text-muted text-center">No hay notificaciones pendientes</p>');
+                $('#notificationCount').hide();
+                return;
+            }
+
+            $('#notificationCount').text(notificaciones.length).show();
+
+            let html = '<div class="list-group">';
+            notificaciones.forEach(notif => {
+                const leidaClass = notif.leida ? '' : 'list-group-item-primary';
+                html += `
+                    <div class="list-group-item ${leidaClass}" onclick="marcarLeida(${notif.id})" style="cursor: pointer;">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">${notif.alerta.titulo}</h6>
+                            <small>${new Date(notif.fecha_creacion).toLocaleDateString()}</small>
+                        </div>
+                        <p class="mb-1">${notif.alerta.descripcion}</p>
+                        <small class="text-muted">
+                            ${notif.leida ? 'Leída' : 'Sin leer'} • Prioridad: ${notif.alerta.prioridad}
+                        </small>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            container.html(html);
+        }
+
+        function mostrarPaginacion(paginacion) {
+            const container = $('#paginacionContainer');
+            const pagUl = $('#paginacion');
+
+            if (paginacion.total_paginas <= 1) {
+                container.hide();
+                return;
+            }
+
+            container.show();
+
+            let html = '';
+
+            // Anterior
+            if (paginacion.pagina_actual > 1) {
+                html += `<li class="page-item"><a class="page-link" href="#" onclick="cargarAlertas(${paginacion.pagina_actual - 1})">Anterior</a></li>`;
+            }
+
+            // Páginas
+            for (let i = Math.max(1, paginacion.pagina_actual - 2); i <= Math.min(paginacion.total_paginas, paginacion.pagina_actual + 2); i++) {
+                const activeClass = i === paginacion.pagina_actual ? 'active' : '';
+                html += `<li class="page-item ${activeClass}"><a class="page-link" href="#" onclick="cargarAlertas(${i})">${i}</a></li>`;
+            }
+
+            // Siguiente
+            if (paginacion.pagina_actual < paginacion.total_paginas) {
+                html += `<li class="page-item"><a class="page-link" href="#" onclick="cargarAlertas(${paginacion.pagina_actual + 1})">Siguiente</a></li>`;
+            }
+
+            pagUl.html(html);
+        }
+
+        // Funciones de utilidad
+        function getPriorityClass(prioridad) {
+            const classes = {
+                'CRITICA': 'alert-critical',
+                'ALTA': 'alert-high',
+                'MEDIA': 'alert-medium',
+                'BAJA': 'alert-low'
+            };
+            return classes[prioridad] || 'alert-low';
+        }
+
+        function getPriorityBadgeClass(prioridad) {
+            const classes = {
+                'CRITICA': 'bg-danger',
+                'ALTA': 'bg-warning',
+                'MEDIA': 'bg-info',
+                'BAJA': 'bg-success'
+            };
+            return classes[prioridad] || 'bg-secondary';
+        }
+
+        function getAlertIcon(tipo) {
+            const icons = {
+                'STOCK_BAJO': 'fas fa-exclamation-triangle text-warning',
+                'STOCK_CRITICO': 'fas fa-times-circle text-danger',
+                'CADUCIDAD_PROXIMA': 'fas fa-clock text-info',
+                'MOVIMIENTO_INUSUAL': 'fas fa-chart-line text-primary',
+                'EXCESO_ENTREGA': 'fas fa-plus-circle text-success'
+            };
+            return icons[tipo] || 'fas fa-bell text-secondary';
+        }
+
+        // Funciones de interacción
+        function verAlerta(alertaId) {
+            $.get(`/api/alertas/${alertaId}`)
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarDetalleAlerta(response.data);
+                        $('#alertaModal').modal('show');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error al cargar detalles de la alerta');
+                });
+        }
+
+        function mostrarDetalleAlerta(alerta) {
+            const modalBody = $('#alertaModalBody');
+            const btnResolver = $('#btnResolverAlerta');
+            const btnIgnorar = $('#btnIgnorarAlerta');
+
+            $('#alertaModalTitle').text(alerta.titulo);
+
+            let html = `
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6>Descripción</h6>
+                        <p>${alerta.descripcion}</p>
+
+                        <h6>Detalles</h6>
+                        <table class="table table-sm">
+                            <tr><td><strong>Tipo:</strong></td><td>${alerta.tipo}</td></tr>
+                            <tr><td><strong>Prioridad:</strong></td><td><span class="badge ${getPriorityBadgeClass(alerta.prioridad)}">${alerta.prioridad}</span></td></tr>
+                            <tr><td><strong>Estado:</strong></td><td><span class="badge bg-${alerta.estado === 'ACTIVA' ? 'danger' : 'success'}">${alerta.estado}</span></td></tr>
+                            <tr><td><strong>Fecha:</strong></td><td>${new Date(alerta.fecha_creacion).toLocaleString()}</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="${getAlertIcon(alerta.tipo)} fa-3x mb-3"></i>
+                                <h6>Acciones</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (alerta.datos_adicionales) {
+                html += `
+                    <h6>Datos Adicionales</h6>
+                    <pre class="bg-light p-2 rounded"><code>${JSON.stringify(alerta.datos_adicionales, null, 2)}</code></pre>
+                `;
+            }
+
+            modalBody.html(html);
+
+            // Configurar botones
+            if (alerta.estado === 'ACTIVA') {
+                btnResolver.show().off('click').click(() => resolverAlerta(alerta.id));
+                btnIgnorar.show().off('click').click(() => ignorarAlerta(alerta.id));
+            } else {
+                btnResolver.hide();
+                btnIgnorar.hide();
+            }
+        }
+
+        function resolverAlerta(alertaId) {
+            $.post(`/api/alertas/${alertaId}/resolver`)
+                .done(function(response) {
+                    if (response.success) {
+                        $('#alertaModal').modal('hide');
+                        cargarAlertas();
+                        cargarEstadisticas();
+                        mostrarExito('Alerta resuelta exitosamente');
+                    } else {
+                        mostrarError(response.error || 'Error al resolver alerta');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión');
+                });
+        }
+
+        function ignorarAlerta(alertaId) {
+            $.post(`/api/alertas/${alertaId}/ignorar`)
+                .done(function(response) {
+                    if (response.success) {
+                        $('#alertaModal').modal('hide');
+                        cargarAlertas();
+                        mostrarExito('Alerta ignorada');
+                    } else {
+                        mostrarError(response.error || 'Error al ignorar alerta');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión');
+                });
+        }
+
+        function marcarLeida(notificacionId) {
+            $.post(`/api/alertas/notificaciones/${notificacionId}/leer`)
+                .done(function() {
+                    cargarNotificaciones();
+                })
+                .fail(function() {
+                    mostrarError('Error al marcar como leída');
+                });
+        }
+
+        function filtrarAlertas(tipo, valor) {
+            currentFilters[tipo] = valor;
+            cargarAlertas(1);
+        }
+
+        function limpiarFiltros() {
+            currentFilters = {};
+            cargarAlertas(1);
+        }
+
+        // Funciones de administración
+        function verificarAlertasAutomaticas() {
+            if (!confirm('¿Desea ejecutar la verificación automática de alertas?')) return;
+
+            $.post('/api/alertas/verificar-automaticas')
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarExito(`Verificación completada. ${response.data.alertas_generadas} alertas generadas.`);
+                        cargarAlertas();
+                        cargarEstadisticas();
+                    } else {
+                        mostrarError(response.error || 'Error en verificación');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión');
+                });
+        }
+
+        function enviarNotificaciones() {
+            if (!confirm('¿Desea enviar las notificaciones pendientes?')) return;
+
+            $.post('/api/alertas/enviar-notificaciones')
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarExito(`${response.data.notificaciones_enviadas} notificaciones enviadas.`);
+                    } else {
+                        mostrarError(response.error || 'Error al enviar notificaciones');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión');
+                });
+        }
+
+        function limpiarAlertasAntiguas() {
+            const dias = prompt('¿Cuántos días de antigüedad? (por defecto 30)', '30');
+            if (!dias) return;
+
+            $.post(`/api/alertas/limpiar-antiguas?dias=${dias}`)
+                .done(function(response) {
+                    if (response.success) {
+                        mostrarExito(`${response.data.alertas_eliminadas} alertas antiguas eliminadas.`);
+                        cargarAlertas();
+                        cargarEstadisticas();
+                    } else {
+                        mostrarError(response.error || 'Error al limpiar alertas');
+                    }
+                })
+                .fail(function() {
+                    mostrarError('Error de conexión');
+                });
+        }
+
+        // Funciones de UI
+        function mostrarExito(mensaje) {
+            // Crear toast de éxito
+            const toast = $(`
+                <div class="toast align-items-center text-white bg-success border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-check-circle me-2"></i>${mensaje}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `);
+
+            $('#alertasContainer').prepend(toast);
+            const bsToast = new bootstrap.Toast(toast[0]);
+            bsToast.show();
+
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        function mostrarError(mensaje) {
+            // Crear toast de error
+            const toast = $(`
+                <div class="toast align-items-center text-white bg-danger border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-exclamation-triangle me-2"></i>${mensaje}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `);
+
+            $('#alertasContainer').prepend(toast);
+            const bsToast = new bootstrap.Toast(toast[0]);
+            bsToast.show();
+
+            setTimeout(() => toast.remove(), 5000);
+        }
+    </script>
+</body>
+</html>

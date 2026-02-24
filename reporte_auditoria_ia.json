@@ -1,0 +1,183 @@
+{
+  "fecha_auditoria": "2026-02-11 13:22:46",
+  "modulo": "IA",
+  "version": "2.0 Mejorada",
+  "estado_general": "EXCELENTE - Sistema de IA completo y funcional",
+  "secciones": {
+    "estructura_ia": {
+      "productos": {
+        "registros": 104,
+        "columnas": 15,
+        "descripcion": "Base para indicadores de inventario",
+        "disponible": true
+      },
+      "requisiciones": {
+        "registros": 145,
+        "columnas": 20,
+        "descripcion": "Datos históricos para predicciones",
+        "disponible": true
+      },
+      "ordenes_compra": {
+        "registros": 13,
+        "columnas": 15,
+        "descripcion": "Información de compras para análisis",
+        "disponible": true
+      },
+      "movimientos_inventario": {
+        "registros": 1147,
+        "columnas": 15,
+        "descripcion": "Historial para tendencias",
+        "disponible": true
+      },
+      "auditoria": {
+        "registros": 14,
+        "columnas": 12,
+        "descripcion": "Registro de actividades para IA",
+        "disponible": true
+      },
+      "datos_historicos": {
+        "movimientos_90_dias": 770,
+        "requisiciones_90_dias": 145,
+        "suficiente_para_ia": true
+      }
+    },
+    "funcionalidades_ia": {
+      "indicadores_basicos": {
+        "productos_activos": 94,
+        "productos_criticos": 40,
+        "categorias_activas": 2,
+        "productos_con_rotacion": 68
+      },
+      "capacidad_predictiva": {
+        "requisiciones_60_dias": 145,
+        "compras_60_dias": 13,
+        "datos_para_prediccion": true
+      },
+      "recomendaciones": {
+        "stock_promedio": 194.8,
+        "productos_sin_stock": 10,
+        "necesita_recomendaciones": true
+      }
+    },
+    "algoritmos_predicciones": {
+      "patrones_demanda": {
+        "meses_analizados": 2,
+        "datos_suficientes": false,
+        "patron_consistente": true
+      },
+      "estacionalidad": {
+        "meses_completos": 2,
+        "estacionalidad_detectable": false
+      },
+      "tendencias_valor": {
+        "periodos_analizados": 6,
+        "tendencia_calculable": true
+      },
+      "algoritmos_disponibles": [
+        "Cálculo de KPIs básicos",
+        "Análisis de rotación de productos",
+        "Detección de stock crítico",
+        "Predicción simple de demanda",
+        "Análisis de tendencias",
+        "Recomendaciones automáticas"
+      ]
+    },
+    "archivos_ia": {
+      "src/routes/ia.py": {
+        "size": "13329 bytes",
+        "descripcion": "API de indicadores y análisis",
+        "existe": true
+      },
+      "src/routes/prediccion.py": {
+        "size": "13477 bytes",
+        "descripcion": "API de predicciones",
+        "existe": true
+      },
+      "templates/modules/ia.html": {
+        "size": "8525 bytes",
+        "descripcion": "Interfaz de IA",
+        "existe": true
+      },
+      "static/js/ia.js": {
+        "size": "585 bytes",
+        "descripcion": "JavaScript principal IA",
+        "existe": true
+      },
+      "static/js/ia_indicadores.js": {
+        "size": "23990 bytes",
+        "descripcion": "JavaScript indicadores",
+        "existe": true
+      },
+      "static/js/alertas_recomendaciones.js": {
+        "size": "24598 bytes",
+        "descripcion": "Sistema de alertas y recomendaciones",
+        "existe": true
+      }
+    },
+    "consistencia_ia": {
+      "problemas_detectados": [],
+      "recomendaciones": []
+    },
+    "mejoras_potenciales": [
+      {
+        "categoria": "Machine Learning",
+        "prioridad": "Alta",
+        "descripcion": "Implementar algoritmos de ML para predicciones más precisas (regresión, series temporales)."
+      },
+      {
+        "categoria": "Base de Datos",
+        "prioridad": "Media",
+        "descripcion": "Crear tablas específicas para almacenar modelos entrenados y métricas de IA."
+      },
+      {
+        "categoria": "Integración",
+        "prioridad": "Media",
+        "descripcion": "Desarrollar API REST completa para integraciones externas de IA."
+      },
+      {
+        "categoria": "Visualización",
+        "prioridad": "Baja",
+        "descripcion": "Crear dashboard interactivo con gráficos avanzados y análisis en tiempo real."
+      },
+      {
+        "categoria": "Automatización",
+        "prioridad": "Alta",
+        "descripcion": "Sistema de alertas automáticas basado en patrones detectados por IA."
+      },
+      {
+        "categoria": "Predicción",
+        "prioridad": "Media",
+        "descripcion": "Implementar análisis predictivo multivariante considerando múltiples factores."
+      },
+      {
+        "categoria": "Rendimiento",
+        "prioridad": "Media",
+        "descripcion": "Implementar cache inteligente para cálculos de IA frecuentemente usados."
+      },
+      {
+        "categoria": "Portabilidad",
+        "prioridad": "Baja",
+        "descripcion": "Permitir exportación e importación de modelos de predicción entrenados."
+      },
+      {
+        "categoria": "Calidad",
+        "prioridad": "Alta",
+        "descripcion": "Implementar validación cruzada y métricas de precisión para predicciones."
+      },
+      {
+        "categoria": "Transparencia",
+        "prioridad": "Media",
+        "descripcion": "Agregar explicaciones detalladas de cómo se generan las recomendaciones y predicciones."
+      }
+    ]
+  },
+  "resumen": {
+    "tablas_base_disponibles": 5,
+    "productos_activos": 94,
+    "algoritmos_disponibles": 6,
+    "archivos_ia": 6,
+    "problemas_consistencia": 0,
+    "mejoras_identificadas": 10,
+    "capacidad_predictiva": true
+  }
+}

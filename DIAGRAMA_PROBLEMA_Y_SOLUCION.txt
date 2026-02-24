@@ -1,0 +1,181 @@
+================================================================================
+DIAGRAMA VISUAL: PROBLEMA Y SOLUCIÓN
+================================================================================
+
+FLUJO INCORRECTO (ANTES DEL FIX):
+═════════════════════════════════════════════════════════════════════════════
+
+  REQUISICION CON 100 UNIDADES DEL PRODUCTO ABC
+  ↓
+  Sistema selecciona LOTE-42 (FIFO)
+  LOTE-42: cantidad_disponible = 500.00
+  ↓
+  ✓ Se registra MovimientoInventario:
+    tipo=SALIDA, cantidad=100, lote_id=42
+  ↓
+  ❌ NO se actualiza LOTE-42.cantidad_disponible
+  LOTE-42: cantidad_disponible = 500.00  ← SIGUE IGUAL (INCORRECTO)
+  ↓
+  Condición if lote.cantidad_disponible <= 0:
+    → NUNCA se cumple porque nunca se decrementa
+  ↓
+  RESULTADO: Balance = -2,574.50 ❌
+
+═════════════════════════════════════════════════════════════════════════════
+
+
+FLUJO CORRECTO (DESPUÉS DEL FIX):
+═════════════════════════════════════════════════════════════════════════════
+
+  REQUISICION CON 100 UNIDADES DEL PRODUCTO ABC
+  ↓
+  Sistema selecciona LOTE-42 (FIFO)
+  LOTE-42: cantidad_disponible = 500.00
+  ↓
+  ✓ Se registra MovimientoInventario:
+    tipo=SALIDA, cantidad=100, lote_id=42
+  ↓
+  ✅ NUEVO: SE ACTUALIZA LOTE-42.cantidad_disponible
+    lote.cantidad_disponible = max(0, 500.00 - 100)
+    LOTE-42: cantidad_disponible = 400.00  ✓ CORRECTO
+  ↓
+  Condición if lote.cantidad_disponible <= 0:
+    → Aquí SÍ se ejecuta cuando cantidad_disponible llega a 0
+    → Se marca fecha_salida, ubicacion_salida
+  ↓
+  RESULTADO: Balance = 0 ✅
+
+═════════════════════════════════════════════════════════════════════════════
+
+
+COMPARATIVA DE DATOS:
+════════════════════════════════════════════════════════════════════════════
+
+                    ANTES (INCORRECTO)    │    DESPUÉS (CORRECTO)
+  ────────────────────────────────────────┼──────────────────────────────
+  Total Ingresado:       16,529.00        │    16,529.00
+  Total Entregado:        2,574.50        │     2,574.50
+  Total Disponible:      16,529.00  ❌    │    13,954.50  ✅
+  ────────────────────────────────────────┼──────────────────────────────
+  Balance:               -2,574.50  ❌    │         0.00  ✅
+  
+  Ecuación:
+    Ingresado = Entregado + Disponible
+    
+    ANTES: 16,529 ≠ 2,574.50 + 16,529 = 19,103.50 ❌
+    DESPUÉS: 16,529 = 2,574.50 + 13,954.50 ✅
+
+════════════════════════════════════════════════════════════════════════════
+
+
+CAMBIO DE CÓDIGO - VISTA DETALLADA:
+════════════════════════════════════════════════════════════════════════════
+
+Ubicación: src/routes/requisiciones.py, línea ~798
+
+  ANTES:
+  ─────
+  777 │  lotes_data = json.loads(detalle.lotes_utilizados)
+  778 │  for lote_info in lotes_data:
+  779 │      lote_id = lote_info.get("lote_id")
+  780 │      lote_cantidad = float(lote_info.get("cantidad", 0))
+  781 │      
+  782 │      if lote_id:
+  783 │          lote = Lote.query.get(lote_id)
+  784 │          if lote:
+  785 │              movimiento_lote = MovimientoInventario(...)
+  786 │              db.session.add(movimiento_lote)
+  787 │              
+  788 │              if lote.cantidad_disponible <= 0:  ❌ NUNCA ENTRA
+  789 │                  lote.fecha_salida = datetime.now()
+  790 │                  ...
+
+  
+  DESPUÉS:
+  ───────
+  777 │  lotes_data = json.loads(detalle.lotes_utilizados)
+  778 │  for lote_info in lotes_data:
+  779 │      lote_id = lote_info.get("lote_id")
+  780 │      lote_cantidad = float(lote_info.get("cantidad", 0))
+  781 │      
+  782 │      if lote_id:
+  783 │          lote = Lote.query.get(lote_id)
+  784 │          if lote:
+  785 │              movimiento_lote = MovimientoInventario(...)
+  786 │              db.session.add(movimiento_lote)
+  787 │              
+  788 │              # ✅ NUEVO: Decrementar cantidad_disponible
+  789 │              lote.cantidad_disponible = max(
+  790 │                  0,
+  791 │                  float(lote.cantidad_disponible) - lote_cantidad,
+  792 │              )
+  793 │              
+  794 │              if lote.cantidad_disponible <= 0:  ✅ AHORA SÍ ENTRA
+  795 │                  lote.fecha_salida = datetime.now()
+  796 │                  ...
+
+════════════════════════════════════════════════════════════════════════════
+
+
+EJEMPLO CON NÚMEROS REALES:
+════════════════════════════════════════════════════════════════════════════
+
+Producto: TORNILLO_M8
+Requisición: REQ-2025-00145
+Cantidad: 250 unidades
+
+LOTE utilizado:
+  ID: 42
+  Código: LOT-2025-001
+  Cantidad Inicial: 500.00
+  Cantidad Disponible (antes): 500.00
+
+PROCESAMIENTO:
+
+  ANTES (Incorrecto):
+    1. REQ registra 250 unidades de LOT-42
+    2. MovimientoInventario: tipo=SALIDA, cantidad=250
+    3. LOTE-42.cantidad_disponible = 500.00  ← NO CAMBIÓ
+    4. if 500 <= 0: false  (no entra)
+    5. Falta actualizar fecha_salida
+    6. Balance roto ❌
+
+  DESPUÉS (Correcto):
+    1. REQ registra 250 unidades de LOT-42
+    2. MovimientoInventario: tipo=SALIDA, cantidad=250
+    3. LOTE-42.cantidad_disponible = max(0, 500 - 250) = 250.00 ✓
+    4. if 250 <= 0: false  (no entra, aún hay stock)
+    5. Lote está parcialmente consumido
+    6. Balance correcto ✅
+
+  Si se entregan las 250 restantes:
+    1. LOTE-42.cantidad_disponible = max(0, 250 - 250) = 0.00
+    2. if 0 <= 0: true  (ENTRA)
+    3. Se marca fecha_salida = ahora
+    4. se marca ubicacion_salida = "Requisición REQ-2025-00146"
+    5. Lote completamente consumido ✓
+
+════════════════════════════════════════════════════════════════════════════
+
+
+IMPACTO EN OTROS MÓDULOS:
+════════════════════════════════════════════════════════════════════════════
+
+✅ NO AFECTA:
+  • Movimientos históricos en MovimientoInventario (ya se registraban)
+  • Estados de requisiciones (siguen siendo Entregada/Completada)
+  • Auditoría de entregas
+  • Cálculos de PEPS/FIFO (ahora funcionan correctamente)
+
+🔄 AFECTA SOLAMENTE:
+  • lotes.cantidad_disponible (ahora se actualiza al entregar)
+  • Reportes que calculan stock disponible (ahora mostrarán valores reales)
+  • Validaciones de stock (ahora correctas)
+
+⚠️  NOTA IMPORTANTE:
+  Los lotes YA entregados quedaron sin decrementar.
+  Esto es histórico y depende de tu estrategia:
+  • Opción A: Dejarlos así (es solo histórico)
+  • Opción B: Script para recalcular históricos (si lo necesitas)
+
+════════════════════════════════════════════════════════════════════════════

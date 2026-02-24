@@ -1,0 +1,13 @@
+"""
+Blueprint de reportes para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+reportes_bp = Blueprint("reportes", __name__)
+
+
+@reportes_bp.route("/reportes")
+def mostrar_reportes():
+    # Aquí iría la lógica para mostrar reportes
+    return render_template("reportes/listar.html")

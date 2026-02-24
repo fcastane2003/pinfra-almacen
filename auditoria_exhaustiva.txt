@@ -1,0 +1,88 @@
+==================================================================================================================================
+AUDITORIA EXHAUSTIVA Y COMPLETA DE TODOS LOS MODULOS
+==================================================================================================================================
+
+Fecha: 2026-01-19 17:46:58
+
+1. MODULO DE PRODUCTOS
+----------------------------------------------------------------------------------------------------------------------------------
+  Total de productos activos: 104
+  Productos inactivos: 0
+  Productos con stock negativo: 24
+  Productos con stock cero: 13
+
+2. MODULO DE ORDENES DE COMPRA
+----------------------------------------------------------------------------------------------------------------------------------
+  OC-859               Items: 1     Monto: $   10,320.68
+  OC-865               Items: 1     Monto: $    4,324.00
+  OC-890               Items: 1     Monto: $   13,068.41
+  OC-891               Items: 1     Monto: $    6,902.50
+  OC-892               Items: 1     Monto: $    3,712.00
+  OC-894               Items: 1     Monto: $   14,820.02
+  OC-908               Items: 1     Monto: $   13,910.64
+  OC-909               Items: 1     Monto: $    7,764.50
+  OC-910               Items: 1     Monto: $    7,011.00
+  OC-926               Items: 1     Monto: $   15,484.54
+  OC-927               Items: 1     Monto: $    9,047.00
+  OC-INICIAL           Items: 1     Monto: $  -57,908.73
+  TOTAL                      Monto: $   48,456.56
+
+3. MODULO DE REQUISICIONES
+----------------------------------------------------------------------------------------------------------------------------------
+  Requisiciones completadas: 92
+  Requisiciones pendientes: 0
+  Total cantidad entregada: 2574 unidades
+  Total cantidad solicitada: 2574 unidades
+
+4. BALANCE GENERAL DE INVENTARIO
+----------------------------------------------------------------------------------------------------------------------------------
+  OC-INICIAL (Inventario Base): 1880 unidades
+  Otras OC (Compras posteriores): 16000 unidades
+  Requisiciones Entregadas: 2574 unidades
+  Stock Calculado: 15305 unidades
+  Stock Real en BD: 15305 unidades
+  Diferencia: 0 unidades
+  ESTADO: OK - Balance verificado
+
+5. PRODUCTOS CON POSIBLES PROBLEMAS
+----------------------------------------------------------------------------------------------------------------------------------
+
+  a) STOCK NEGATIVO (24 productos):
+     PROD-065        Papel Higienico (Rollo) Dalia                      Stock: -519
+     PROD-008        Bolsa Alta 50r 60x60                               Stock: -476
+     PROD-074        Toalla (Rollo) PETALO                              Stock: -140
+     PROD-067        Pastillas media luna sanitisantes                  Stock: -58
+     PROD-080        Lampara Led MR-16                                  Stock: -40
+     PROD-081        Lampara FLC Lineal                                 Stock: -25
+     PROD-072        Shampoo  para manos (g)                            Stock: -20
+     PROD-053        Limpiador para serpentines (Mant)                  Stock: -15
+     PROD-038        Hipoclorito al 10%                                 Stock: -10
+     PROD-040        Jabon con cloro (g)                                Stock: -9
+     PROD-068        Pino del Bosque                                    Stock: -8
+     PROD-037        Guantes Rojo 8                                     Stock: -5
+     PROD-089        Franela Roja                                       Stock: -5
+     PROD-090        Franela Gris                                       Stock: -5
+     PROD-079        Jerga Carpe                                        Stock: -4
+     PROD-082        LUM SOB TECH                                       Stock: -4
+     PROD-083        LUM BL FLAT                                        Stock: -4
+     PROD-027        Escoba plastico grande                             Stock: -2
+     PROD-092        Disco de piso Canela 19                            Stock: -2
+     PROD-003        Ajax Amonia (g)                                    Stock: -1
+     ... y 4 más
+
+  c) DISCREPANCIAS EN BALANCE:
+     No hay discrepancias detectadas
+
+6. ANALISIS DE VALOR DE INVENTARIO
+----------------------------------------------------------------------------------------------------------------------------------
+  Valor de inventario positivo: $23,108.60
+  Valor de deuda por stock negativo: $-28,672.23
+  Valor neto de inventario: $-5,563.63
+
+7. RECOMENDACIONES Y SIGUIENTES PASOS
+----------------------------------------------------------------------------------------------------------------------------------
+  - Investigar 24 productos con stock negativo
+
+==================================================================================================================================
+FIN DE AUDITORIA - 2026-01-19 17:46:58
+==================================================================================================================================

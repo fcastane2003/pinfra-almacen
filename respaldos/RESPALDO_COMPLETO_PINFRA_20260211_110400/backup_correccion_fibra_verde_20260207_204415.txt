@@ -1,0 +1,22 @@
+BACKUP CORRECCION FIBRA VERDE - 2026-02-07 20:44:15.488285
+============================================================
+
+--- PRODUCTOS ANTES ---
+  ID=31, SKU=PROD-031, Nombre=Fibra Verde, Stock=75, CostoProm=6.470000000000001
+  ID=63, SKU=PROD-063, Nombre=Micro Fibra Verde, Stock=21, CostoProm=9.369411764705882
+
+--- REQUISICIONES_DETALLE ANTES ---
+  DetID=1134, ReqID=1, ProdID=31, Sol=1, Ent=1
+  DetID=1152, ReqID=3, ProdID=31, Sol=1, Ent=1
+
+--- MOVIMIENTOS_INVENTARIO ANTES ---
+  MovID=2579, Tipo=SALIDA, ProdID=31, Cant=1, Costo=6.470000000000001, RefTipo=requisicion, RefID=1, Obs=Entrega requisicion REQ-061025-001
+  MovID=2597, Tipo=SALIDA, ProdID=31, Cant=1, Costo=6.470000000000001, RefTipo=requisicion, RefID=3, Obs=Entrega requisicion REQ-061025-003
+
+--- CAMBIOS REALIZADOS ---
+DetID 1134 (REQ-1): producto_id 31→63
+DetID 1152 (REQ-3): producto_id 31→63
+MovID 2579 (REQ-1): producto_id 31→63, costo actualizado
+MovID 2597 (REQ-3): producto_id 31→63, costo actualizado
+PROD-031: stock 75→77 (+2)
+PROD-063: stock 21→19 (-2)

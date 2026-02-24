@@ -1,0 +1,93 @@
+"""
+Blueprint de inventario para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
+from src.models.inventario import Producto
+from src.models.base import db
+
+inventario_bp = Blueprint("inventario", __name__)
+
+
+# Endpoint para frontend AJAX: devuelve JSON
+@inventario_bp.route("/productos")
+def productos_json_api():
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Producto.query.paginate(page=page, per_page=per_page, error_out=False)
+    data = []
+    for prod in query.items:
+        data.append(
+            {
+                "id": prod.id,
+                "nombre": prod.nombre,
+                "codigo": prod.codigo,
+                "cantidad_actual": prod.cantidad_actual,
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@inventario_bp.route("/inventario")
+def listar_productos():
+    productos = Producto.query.all()
+    return render_template("inventario/listar.html", productos=productos)
+
+
+# Endpoint para frontend AJAX: devuelve JSON
+@inventario_bp.route("/inventario/productos")
+def productos_json():
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Producto.query.paginate(page=page, per_page=per_page, error_out=False)
+    data = []
+    for prod in query.items:
+        data.append(
+            {
+                "id": prod.id,
+                "nombre": prod.nombre,
+                "codigo": prod.codigo,
+                "cantidad_actual": prod.cantidad_actual,
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@inventario_bp.route("/inventario/agregar", methods=["GET", "POST"])
+def agregar_producto():
+    if request.method == "POST":
+        nombre = request.form.get("nombre")
+        codigo = request.form.get("codigo")
+        cantidad = request.form.get("cantidad")
+        producto = Producto(nombre=nombre, codigo=codigo, cantidad_actual=cantidad)
+        db.session.add(producto)
+        db.session.commit()
+        flash("Producto agregado", "success")
+        return redirect(url_for("inventario.listar_productos"))
+    return render_template("inventario/agregar.html")
+
+
+@inventario_bp.route("/inventario/editar/<int:id>", methods=["GET", "POST"])
+def editar_producto(id):
+    producto = Producto.query.get_or_404(id)
+    if request.method == "POST":
+        producto.nombre = request.form.get("nombre")
+        producto.codigo = request.form.get("codigo")
+        producto.cantidad_actual = request.form.get("cantidad")
+        db.session.commit()
+        flash("Producto actualizado", "info")
+        return redirect(url_for("inventario.listar_productos"))
+    return render_template("inventario/editar.html", producto=producto)
+
+
+@inventario_bp.route("/inventario/eliminar/<int:id>", methods=["POST"])
+def eliminar_producto(id):
+    producto = Producto.query.get_or_404(id)
+    db.session.delete(producto)
+    db.session.commit()
+    flash("Producto eliminado", "warning")
+    return redirect(url_for("inventario.listar_productos"))

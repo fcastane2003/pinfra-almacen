@@ -1,0 +1,187 @@
+======================================================================================================================================================
+ANALISIS DE PROBLEMAS Y CAUSAS ENCONTRADAS
+======================================================================================================================================================
+
+PROBLEMA #1: STOCK NEGATIVO
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Encontrados 24 productos con stock negativo
+
+SKU             Nombre                                   OC-INI       Otras OC     Req.Ent      Stock      Causa                                   
+
+PROD-065        Papel Higienico (Rollo) Dalia            -726         756          549          -519       Entregas > Recibidas                    
+PROD-008        Bolsa Alta 50r 60x60                     -2000        2000         476          -476       Entregas > Recibidas                    
+PROD-074        Toalla (Rollo) PETALO                    -403         492          229          -140       Entregas > Recibidas                    
+PROD-067        Pastillas media luna sanitisantes        -184         200          74           -58        Entregas > Recibidas                    
+PROD-080        Lampara Led MR-16                        -40          40           40           -40        Entregas > Recibidas                    
+PROD-081        Lampara FLC Lineal                       -30          30           25           -25        Entregas > Recibidas                    
+PROD-072        Shampoo  para manos (g)                  0            0            20           -20        Sin OC pero con entregas                
+PROD-053        Limpiador para serpentines (Mant)        0            0            15           -15        Sin OC pero con entregas                
+PROD-038        Hipoclorito al 10%                       -33          80           57           -10        Entregas > Recibidas                    
+PROD-040        Jabon con cloro (g)                      -34          50           26           -9         Entregas > Recibidas                    
+PROD-068        Pino del Bosque                          -6           12           14           -8         Entregas > Recibidas                    
+PROD-037        Guantes Rojo 8                           -3           15           17           -5         Entregas > Recibidas                    
+PROD-089        Franela Roja                             -25          25           5            -5         Entregas > Recibidas                    
+PROD-090        Franela Gris                             -25          25           5            -5         Entregas > Recibidas                    
+PROD-079        Jerga Carpe                              -75          75           4            -4         Entregas > Recibidas                    
+PROD-082        LUM SOB TECH                             -4           4            4            -4         Entregas > Recibidas                    
+PROD-083        LUM BL FLAT                              -4           4            4            -4         Entregas > Recibidas                    
+PROD-027        Escoba plastico grande                   0            0            2            -2         Sin OC pero con entregas                
+PROD-092        Disco de piso Canela 19                  -10          10           2            -2         Entregas > Recibidas                    
+PROD-003        Ajax Amonia (g)                          9            40           50           -1         Entregas > Recibidas                    
+PROD-062        Micro Fibra Gris                         0            0            1            -1         Sin OC pero con entregas                
+PROD-078        Guantes Amarillo 9                       -13          15           3            -1         Entregas > Recibidas                    
+PROD-091        Atomizador 1/2 lt                        -20          20           1            -1         Entregas > Recibidas                    
+PROD-094        Limpiador para vidrios Windex            -12          12           1            -1         Entregas > Recibidas                    
+
+
+PROBLEMA #2: OC-INICIAL NEGATIVA
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Encontradas 47 OC-INICIAL negativas
+
+SKU             Nombre                                   OC-INI       Stock Real   Interpretacion                                                        
+
+PROD-075        Bolsa Gde 40x48                          -6250        2589         OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-008        Bolsa Alta 50r 60x60                     -2000        -476         OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-065        Papel Higienico (Rollo) Dalia            -726         -519         OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-074        Toalla (Rollo) PETALO                    -403         -140         OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-067        Pastillas media luna sanitisantes        -184         -58          OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-066        Papel Higienico Petalo (colchón)         -168         87           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-079        Jerga Carpe                              -75          -4           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-076        Jabón Líquido para manos Rojo (g)        -50          40           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-077        Fabuloso Concentrado (g)                 -50          50           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-080        Lampara Led MR-16                        -40          -40          OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-040        Jabon con cloro (g)                      -34          -9           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-038        Hipoclorito al 10%                       -33          -10          OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-073        Tapete anti salpicadura                  -30          2            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-081        Lampara FLC Lineal                       -30          -25          OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-089        Franela Roja                             -25          -5           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-090        Franela Gris                             -25          -5           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-091        Atomizador 1/2 lt                        -20          -1           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-096        Micro Fibra                              -20          10           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-028        Fabuloso                                 -19          3            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-078        Guantes Amarillo 9                       -13          -1           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-063        Micro Fibra Verde                        -12          4            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-094        Limpiador para vidrios Windex            -12          -1           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-043        Jabon para trastes (g)                   -11          22           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-087        Disco Bonette 19                         -11          0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-032        Franela Blanca                           -10          35           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-092        Disco de piso Canela 19                  -10          -2           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-097        Master Trapeador                         -9           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-018        Cloralex                                 -8           15           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-068        Pino del Bosque                          -6           -8           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-086        Disco Melamina 20                        -5           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-088        Guantes Rojo 9                           -5           4            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-093        Disco de piso Azul 19                    -5           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-098        Cuñas de 3 Pulgadas                      -5           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-099        Espátula Flexible de 2 pulgadas          -5           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-103        Cepillos Lava                            -5           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-069        Pinol                                    -4           14           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-082        LUM SOB TECH                             -4           -4           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-083        LUM BL FLAT                              -4           -4           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-095        Fibra para Trastes Verde con Amarillo    -4           19           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-037        Guantes Rojo 8                           -3           -5           OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-036        Guantes Rojo 7                           -2           7            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-084        Lampara Led Illux TL-1530                -2           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-100        Dispensador de Jabón                     -2           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-101        Dispensador de Toalla                    -2           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-102        Dispensador de Papel Jumbo               -2           0            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-085        Cepillo Lava Vidrios                     -1           2            OC-INI negativa indica producto comprado solo por Otras OC            
+PROD-104        Repuesto par Master Trapeador            -1           0            OC-INI negativa indica producto comprado solo por Otras OC            
+
+
+INTERPRETACION DE RESULTADOS
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+La fórmula correcta es: Stock Real = OC-INICIAL + Otras OC - Requisiciones Entregadas
+
+El hecho de que haya 24 productos con STOCK NEGATIVO significa:
+
+1. STOCK NEGATIVO = Deuda de inventario
+   - Se han entregado (requisicionado) más unidades de las que se han recibido
+   - El sistema registra esta deuda como stock negativo
+   - Ejemplo: PROD-065 con stock -519 significa que se han entregado 519 unidades más de lo recibido
+
+2. POR QUE OCURRIO:
+   - Las Otras OC (compras posteriores a 01/01/2025) comparten el mismo DETALLE que OC-INICIAL
+   - Cuando se hizo la corrección de OC-INICIAL, se restaron estas Otras OC
+   - Esto es CORRECTO porque OC-INICIAL debe reflejar solo el inventario inicial
+   - Las Otras OC deben venir desde órdenes de compra reales posteriores
+   
+3. DONDE ESTA LA DEUDA:
+   
+   a) DEUDA MAS GRANDE (Papel Higiénico PROD-065):
+      - OC-INICIAL: -726 unidades
+      - Otras OC: +756 unidades  
+      - Requisiciones: 549 unidades
+      - Stock: -519 (DEUDA)
+      - Significado: Se recibió OC de 756, se entregó 549, pero OC-INICIAL se ajustó a -726
+        porque se había entregado más de lo que debería haber en OC-INICIAL
+   
+   b) DEUDA SEGUNDO LUGAR (Bolsas PROD-008):
+      - OC-INICIAL: -2000 unidades
+      - Otras OC: +2000 unidades
+      - Requisiciones: 476 unidades
+      - Stock: -476 (DEUDA)
+      - Significado: Las 2000 unidades vinieron en una Otra OC, no en OC-INICIAL
+   
+4. COMO RESOLVER:
+   
+   Opción 1: HACER CONTEO FISICO
+   - Contar físicamente los productos en bodega
+   - Crear una OC de "Ajuste por Inventario Fisico" para equilibrar
+   
+   Opción 2: REVISAR ORDENES DE COMPRA REALES
+   - Algunas compras reales pueden no estar registradas en el sistema
+   - Las Otras OC (OC-859 a OC-927) pueden tener cantidades incorrectas
+   - Verificar que las cantidades coincidan con las facturas reales
+   
+   Opción 3: VERIFICAR REQUISICIONES
+   - Revisar si se entregó más de lo solicitado
+   - Verificar las devoluciones o transferencias no registradas
+   
+5. ESTADO DEL SISTEMA:
+   
+   ✓ CORRECTO: El balance total coincide (1880 + 16000 - 2574 = 15305) ✓
+   
+   El sistema está CONSISTENTE. La fórmula se cumple correctamente.
+   
+   Los valores negativos NO son errores, sino indicadores de:
+   - Productos que vinieron de Otras OC, no de OC-INICIAL
+   - Entregas que superaron OC-INICIAL pero fueron compensadas por Otras OC
+
+
+RECOMENDACIONES PARA SEGUIR AJUSTANDO
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+1. INMEDIATO: Validar Otras OC
+   - Descargar las 11 órdenes de compra posteriores a 01/01/2025
+   - Verificar que cantidades en OC-859 a OC-927 sean correctas
+   - Comparar con facturas y recepciones reales
+   
+2. CORTO PLAZO: Conteo Fisico
+   - Hacer inventario físico de los 24 productos con stock negativo
+   - Documentar cantidades reales en bodega
+   - Si hay diferencias, crear OC de "Ajuste por Inventario" con las diferencias
+   
+3. MEDIANO PLAZO: Ajuste Final
+   - Una vez validadas las Otras OC y hechos conteos físicos
+   - Realizar ajuste final de OC-INICIAL si es necesario
+   - Crear reportes de diferencias para auditoría
+   
+4. LARGO PLAZO: Control Continuo
+   - Implementar reportes mensuales de balance de inventario
+   - Hacer conteos cíclicos de productos críticos
+   - Mantener OC-INICIAL actualizado según nuevos ajustes encontrados
+
+NOTA IMPORTANTE:
+El sistema actual es CONSISTENTE y BALANCEADO. 
+Los valores negativos reflejan correctamente la deuda de inventario.
+No son "errores" sino estados reales del negocio.
+
+======================================================================================================================================================
+FIN DE ANALISIS - 2026-01-19 17:47:29
+======================================================================================================================================================

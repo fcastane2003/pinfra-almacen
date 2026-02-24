@@ -1,0 +1,13 @@
+"""
+Blueprint de alertas para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+alertas_bp = Blueprint("alertas", __name__)
+
+
+@alertas_bp.route("/alertas")
+def mostrar_alertas():
+    # Aquí iría la lógica para mostrar alertas
+    return render_template("alertas/listar.html")

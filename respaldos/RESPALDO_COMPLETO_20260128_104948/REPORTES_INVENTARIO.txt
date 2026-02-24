@@ -1,0 +1,44 @@
+================================================================================
+AUDITORIA DE FLUJO DE INVENTARIO
+================================================================================
+
+REPORTE 1: INVENTARIO INICIAL
+--------------------------------------------------------------------------------
+
+OC Inicial: OC-INICIAL
+Fecha: 2025-01-01
+Proveedor: 5
+Lotes encontrados: 0
+No hay lotes asociados a esta OC
+
+
+REPORTE 2: OC/FACTURA ACTUAL
+--------------------------------------------------------------------------------
+
+Total lotes: 91
+Total ingresado: 16529.00
+Total disponible: 16529.00
+Total consumido: 0.00
+
+
+REPORTE 3: REQUISICIONES ENTREGADAS
+--------------------------------------------------------------------------------
+
+Requisiciones entregadas: 92
+Total entregado: 2574.50
+
+
+VALIDACION DEL FLUJO
+--------------------------------------------------------------------------------
+
+Ingresado:   16529.00
+Entregado:   2574.50
+Disponible:  16529.00
+
+Balance (debe ser ~0): -2574.50
+
+[!] ALERTA: Discrepancia de 2574.50 unidades
+
+================================================================================
+Reporte completado
+================================================================================

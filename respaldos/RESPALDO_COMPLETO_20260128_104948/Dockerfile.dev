@@ -1,0 +1,29 @@
+FROM python:3.14-slim
+
+WORKDIR /app
+
+# Instalar dependencias de desarrollo
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copiar archivos
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install pytest pytest-cov black flake8
+
+COPY . .
+
+# Exponer puerto
+EXPOSE 5000
+
+# Configurar variables
+ENV FLASK_APP=app.py \
+    PYTHONUNBUFFERED=1 \
+    FLASK_ENV=development
+
+# Modo desarrollo con auto-reload
+CMD ["flask", "run", "--host=0.0.0.0"]

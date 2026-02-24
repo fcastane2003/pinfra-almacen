@@ -1,0 +1,200 @@
+REPORTE DE VALIDACIÓN INTEGRAL DEL SISTEMA
+============================================================
+
+Fecha de validación: 24/02/2026 13:36:28
+
+MODULOS PYTHON
+--------------------------------------------------
+• pandas:
+  - estado: OK
+  - version: 3.0.0
+
+• sqlite3:
+  - estado: OK
+  - version: 2.6.0
+
+• openpyxl:
+  - estado: OK
+  - version: 3.1.5
+
+• xlsxwriter:
+  - estado: OK
+  - version: 3.2.9
+
+• flask:
+  - estado: OK
+  - version: OK
+
+• werkzeug:
+  - estado: ERROR
+  - error: module 'werkzeug' has no attribute '__version__'
+
+• jinja2:
+  - estado: OK
+  - version: 3.1.6
+
+
+BASE DATOS
+--------------------------------------------------
+• productos:
+  - estado: OK
+  - registros: 104
+
+• movimientos_inventario:
+  - estado: OK
+  - registros: 1279
+
+• requisiciones:
+  - estado: OK
+  - registros: 164
+
+• ordenes_compra:
+  - estado: OK
+  - registros: 14
+
+• facturas:
+  - estado: OK
+  - registros: 14
+
+• usuarios:
+  - estado: OK
+  - registros: 15
+
+• roles:
+  - estado: OK
+  - registros: 9
+
+• lotes:
+  - estado: OK
+  - registros: 230
+
+• entregas:
+  - estado: OK
+  - registros: 106
+
+• auditoria:
+  - estado: OK
+  - registros: 14
+
+• productos_resumen:
+  - total_productos: 104
+  - total_stock: 19628
+
+
+ARCHIVOS CRITICOS
+--------------------------------------------------
+• app.py:
+  - estado: OK
+  - tamano: 8645
+  - fecha_mod: 2026-01-22 18:48:43.538682
+  - edad_dias: 32
+  - descripcion: Aplicación principal Flask
+
+• config.py:
+  - estado: OK
+  - tamano: 2931
+  - fecha_mod: 2026-01-12 12:04:06.875964
+  - edad_dias: 43
+  - descripcion: Configuración del sistema
+
+• requirements.txt:
+  - estado: OK
+  - tamano: 1536
+  - fecha_mod: 2026-01-12 12:33:51.302462
+  - edad_dias: 43
+  - descripcion: Dependencias Python
+
+• actualizar_inventario_inicial.py:
+  - estado: OK
+  - tamano: 6510
+  - fecha_mod: 2026-02-11 10:29:33.059609
+  - edad_dias: 13
+  - descripcion: Gestión inventario inicial
+
+• recalcular_stocks_facturas.py:
+  - estado: OK
+  - tamano: 3032
+  - fecha_mod: 2026-02-11 09:31:42.374617
+  - edad_dias: 13
+  - descripcion: Recálculo de stocks
+
+• generar_reporte_excel_inventario.py:
+  - estado: OK
+  - tamano: 13082
+  - fecha_mod: 2026-02-11 01:49:29.758695
+  - edad_dias: 13
+  - descripcion: Reportes Excel
+
+• generar_reporte_auditoria.py:
+  - estado: OK
+  - tamano: 7144
+  - fecha_mod: 2026-01-21 18:39:18.213579
+  - edad_dias: 33
+  - descripcion: Reportes auditoría
+
+• comparar_reportes.py:
+  - estado: OK
+  - tamano: 2395
+  - fecha_mod: 2026-02-11 10:50:22.833143
+  - edad_dias: 13
+  - descripcion: Comparación reportes
+
+• almacen_pinfra.db:
+  - estado: OK
+  - tamano: 1724416
+  - fecha_mod: 2026-02-24 13:36:22.848686
+  - edad_dias: 0
+  - descripcion: Base de datos SQLite
+
+
+FUNCIONALIDAD APP
+--------------------------------------------------
+• import_app:
+  - estado: OK
+  - mensaje: App importada correctamente
+
+• rutas:
+  - estado: OK
+  - total_rutas: 238
+  - rutas: [{'ruta': '/api/auth/test-login', 'metodos': ['POST', 'OPTIONS'], 'endpoint': 'auth.test_login'}, {'ruta': '/api/auth/login', 'metodos': ['POST', 'OPTIONS'], 'endpoint': 'auth.login'}, {'ruta': '/api/auth/refresh', 'metodos': ['POST', 'OPTIONS'], 'endpoint': 'auth.refresh'}, {'ruta': '/api/auth/logout', 'metodos': ['POST', 'OPTIONS'], 'endpoint': 'auth.logout'}, {'ruta': '/api/auth/me', 'metodos': ['GET', 'OPTIONS', 'HEAD'], 'endpoint': 'auth.get_current_user'}]
+
+
+REPORTES
+--------------------------------------------------
+• generar_reporte_excel_inventario.py:
+  - estado: OK
+  - mensaje: Sintaxis correcta
+
+• generar_reporte_auditoria.py:
+  - estado: OK
+  - mensaje: Sintaxis correcta
+
+• comparar_reportes.py:
+  - estado: OK
+  - mensaje: Sintaxis correcta
+
+• reporte_REPORTE_AUDITORIA_ALMACEN_PINFRA.xlsx:
+  - estado: OK
+  - tamano: 11926
+
+• reporte_reporte_inventario_completo_20260211_102953.xlsx:
+  - estado: INFO
+  - mensaje: Reporte no generado aun
+
+
+INTEGRIDAD DATOS
+--------------------------------------------------
+• consistencia_stock:
+  - total_stock: 19628
+  - total_entregas: 0
+  - total_solicitado: 5017.0
+
+• productos_negativos:
+  - estado: ✅ OK
+  - cantidad: 0
+
+• movimientos_huerfanos:
+  - estado: ✅ OK
+  - cantidad: 0
+
+

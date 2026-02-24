@@ -1,0 +1,4 @@
+sku,producto_id,mov_id,cantidad_anterior,cantidad_correcta,stock_anterior
+PROD-065,65,2763,63,60,2
+PROD-073,73,3261,6,4,36
+PROD-074,74,2877,30,18,153

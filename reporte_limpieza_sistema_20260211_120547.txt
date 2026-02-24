@@ -1,0 +1,101 @@
+REPORTE DETALLADO DE LIMPIEZA DEL SISTEMA
+==================================================
+
+Fecha de análisis: 11/02/2026 12:05:47
+
+ESTADÍSTICAS GENERALES:
+- Total archivos: 437
+- Total carpetas: 36
+.1f
+ARCHIVOS POR TIPO:
+666666666666666666666666666
+
+CANDIDATOS DETALLADOS A ELIMINACIÓN:
+==================================================
+
+RESPALDOS_ANTIGUOS (12 archivos):
+----------------------------------------
+📁 .\instance\almacen_pinfra_BACKUP_LEGACY_20260204_090151.db
+   Nombre: almacen_pinfra_BACKUP_LEGACY_20260204_090151.db
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 7 días
+
+📁 .\instance\almacen_pinfra_RESPALDO_COMPLETO_20260204_093107.db
+   Nombre: almacen_pinfra_RESPALDO_COMPLETO_20260204_093107.db
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 7 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400.zip
+   Nombre: RESPALDO_COMPLETO_PINFRA_20260211_110400.zip
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 0 días
+
+📁 .\backup_correccion_costos_20260208_001453.json
+   Nombre: backup_correccion_costos_20260208_001453.json
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_correccion_costos_20260208_001453.json
+   Nombre: backup_correccion_costos_20260208_001453.json
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\scripts\respaldo_completo.py
+   Nombre: respaldo_completo.py
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 29 días
+
+📁 .\respaldo_completo_sistema.py
+   Nombre: respaldo_completo_sistema.py
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 0 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_correccion_fibra_verde_20260207_204415.txt
+   Nombre: backup_correccion_fibra_verde_20260207_204415.txt
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_correccion_global_20260207_160737.txt
+   Nombre: backup_correccion_global_20260207_160737.txt
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_correccion_prod008_final.txt
+   Nombre: backup_correccion_prod008_final.txt
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_cantidad_entregada_20260207_153712.txt
+   Nombre: backup_cantidad_entregada_20260207_153712.txt
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+📁 .\respaldos\RESPALDO_COMPLETO_PINFRA_20260211_110400\backup_exceso_salidas_20260207_160934.txt
+   Nombre: backup_exceso_salidas_20260207_160934.txt
+   Razón: Respaldo antiguo (se mantendrán solo los más recientes)
+.1f   Edad: 3 días
+
+
+ARCHIVOS_SIN_USO (4 archivos):
+----------------------------------------
+📁 .\sqlite\sqlite3_analyzer.exe
+   Nombre: sqlite3_analyzer.exe
+   Razón: Instalador/ejecutable (.exe)
+.1f   Edad: 77 días
+
+📁 .\sqlite\sqlite3.exe
+   Nombre: sqlite3.exe
+   Razón: Instalador/ejecutable (.exe)
+.1f   Edad: 77 días
+
+📁 .\sqlite\sqldiff.exe
+   Nombre: sqldiff.exe
+   Razón: Instalador/ejecutable (.exe)
+.1f   Edad: 77 días
+
+📁 .\sqlite\sqlite3_rsync.exe
+   Nombre: sqlite3_rsync.exe
+   Razón: Instalador/ejecutable (.exe)
+.1f   Edad: 77 días
+
+

@@ -1,0 +1,13 @@
+"""
+Blueprint de dashboard para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+dashboard_bp = Blueprint("dashboard", __name__)
+
+
+@dashboard_bp.route("/dashboard")
+def mostrar_dashboard():
+    # Aquí iría la lógica para mostrar el dashboard
+    return render_template("dashboard/listar.html")

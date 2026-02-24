@@ -1,0 +1,556 @@
+{
+  "fecha_auditoria": "2026-02-11 13:03:34",
+  "modulo": "Compras",
+  "version": "2.0",
+  "estado_general": "EXCELENTE - Módulo funcional con datos reales",
+  "secciones": {
+    "estructura_bd": {
+      "proveedores": {
+        "registros": 6,
+        "columnas": [
+          {
+            "nombre": "codigo",
+            "tipo": "VARCHAR(20)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "VARCHAR(200)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "contacto",
+            "tipo": "VARCHAR(100)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "email",
+            "tipo": "VARCHAR(100)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "telefono",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "cuenta_bancaria",
+            "tipo": "VARCHAR(50)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "terminos_pago",
+            "tipo": "VARCHAR(50)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "dias_entrega",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "activo",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "ordenes_compra": {
+        "registros": 13,
+        "columnas": [
+          {
+            "nombre": "numero",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "proveedor_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "fecha_creacion",
+            "tipo": "DATE",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "fecha_estimada_entrega",
+            "tipo": "DATE",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "fecha_entrega_real",
+            "tipo": "DATE",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "estado",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "total",
+            "tipo": "NUMERIC(12, 2)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "creado_por_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "aprobado_por_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "fecha_aprobacion",
+            "tipo": "DATETIME",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "observaciones",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "evidencia_orden_ruta",
+            "tipo": "VARCHAR(500)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "ordenes_compra_detalle": {
+        "registros": 128,
+        "columnas": [
+          {
+            "nombre": "orden_compra_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "producto_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "cantidad",
+            "tipo": "NUMERIC(10, 2)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "costo_unitario",
+            "tipo": "NUMERIC(12, 6)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "facturas": {
+        "registros": 13,
+        "columnas": [
+          {
+            "nombre": "numero_factura",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "numero_serie",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "proveedor_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "orden_compra_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "fecha_factura",
+            "tipo": "DATE",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "fecha_recepcion",
+            "tipo": "DATE",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "total",
+            "tipo": "NUMERIC(12, 2)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "estado",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "procesada_inventario",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "recibido_por_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "observaciones",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "archivo_factura_ruta",
+            "tipo": "VARCHAR(255)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "evidencia_factura_ruta",
+            "tipo": "VARCHAR(500)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "facturas_detalle": {
+        "registros": 128,
+        "columnas": [
+          {
+            "nombre": "factura_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "producto_id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "cantidad",
+            "tipo": "NUMERIC(10, 2)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "precio_unitario",
+            "tipo": "NUMERIC(10, 2)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "monto",
+            "tipo": "NUMERIC(10, 2)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "estado",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "observaciones",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      }
+    },
+    "flujos_datos": {
+      "ordenes_compra": {
+        "total": 13,
+        "pendientes": 0,
+        "recibidas": 0,
+        "canceladas": 0,
+        "proveedores_activos": 5
+      },
+      "ordenes_detalle": {
+        "total_detalles": 128,
+        "ordenes_con_detalles": 13,
+        "cantidad_total": 16349
+      },
+      "facturas": {
+        "total": 13,
+        "pagadas": 0,
+        "pendientes": 0,
+        "monto_total": 120344.19648599999
+      },
+      "inventario": {
+        "movimientos_por_compras": 0,
+        "entradas_totales": 0
+      }
+    },
+    "permisos_roles": {
+      "roles_acceso": [],
+      "permisos_modulo": {
+        "crear_orden": [
+          "admin",
+          "compras",
+          "gerente"
+        ],
+        "editar_orden": [
+          "admin",
+          "compras",
+          "gerente"
+        ],
+        "eliminar_orden": [
+          "admin",
+          "gerente"
+        ],
+        "ver_ordenes": [
+          "admin",
+          "compras",
+          "gerente",
+          "supervisor"
+        ],
+        "crear_factura": [
+          "admin",
+          "compras",
+          "gerente"
+        ],
+        "gestionar_proveedores": [
+          "admin",
+          "compras",
+          "gerente"
+        ]
+      }
+    },
+    "archivos_modulo": {
+      "backend": {
+        "ruta": "src/routes/compras.py",
+        "existe": true,
+        "tamano_kb": 67.89
+      },
+      "modelos": {
+        "ruta": "src/models/compras.py",
+        "existe": true,
+        "tamano_kb": 6.0
+      },
+      "template": {
+        "ruta": "templates/modules/compras.html",
+        "existe": true,
+        "tamano_kb": 22.46
+      },
+      "javascript": {
+        "ruta": "static/js/compras.js",
+        "existe": true,
+        "tamano_kb": 38.46
+      },
+      "total_tamano_kb": 134.81
+    },
+    "funcionalidades": {
+      "ordenes_compra": {
+        "crear": true,
+        "editar": true,
+        "eliminar": true,
+        "listar": true,
+        "filtrar": true,
+        "paginacion": true,
+        "exportar_pdf": true,
+        "cambiar_estado": true,
+        "estados_soportados": [
+          "Completada"
+        ]
+      },
+      "proveedores": {
+        "gestionar": true,
+        "listar": true,
+        "crear": true,
+        "editar": true,
+        "activos": 6
+      },
+      "facturas": {
+        "crear": true,
+        "vincular_orden": true,
+        "calcular_totales": true,
+        "gestionar_estados": true
+      },
+      "integracion_inventario": {
+        "actualizar_stock": true,
+        "registrar_movimientos": true,
+        "manejo_lotes": true
+      },
+      "interfaz_usuario": {
+        "modales": true,
+        "formularios": true,
+        "estadisticas": true,
+        "notificaciones": true,
+        "responsive": true
+      }
+    },
+    "mejoras_potenciales": [
+      {
+        "categoria": "Interfaz",
+        "prioridad": "Baja",
+        "descripcion": "Agregar columna de 'Área' en la tabla de órdenes para mejor organización."
+      },
+      {
+        "categoria": "Reportes",
+        "prioridad": "Media",
+        "descripcion": "Implementar reportes de compras por período y proveedor."
+      },
+      {
+        "categoria": "Validaciones",
+        "prioridad": "Media",
+        "descripcion": "Agregar validación de stock mínimo antes de crear órdenes de compra."
+      },
+      {
+        "categoria": "Automatización",
+        "prioridad": "Baja",
+        "descripcion": "Implementar notificaciones automáticas para órdenes próximas a vencer."
+      },
+      {
+        "categoria": "Rendimiento",
+        "prioridad": "Baja",
+        "descripcion": "Optimizar consultas de listado de órdenes con índices en campos de búsqueda."
+      },
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Media",
+        "descripcion": "Implementar logs de auditoría para cambios en órdenes y facturas."
+      }
+    ]
+  },
+  "resumen": {
+    "ordenes_compra": 13,
+    "proveedores": 6,
+    "facturas": 13,
+    "archivos_analizados": 4,
+    "mejoras_identificadas": 6
+  }
+}

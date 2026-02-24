@@ -1,0 +1,85 @@
+"""
+Blueprint de autenticación para el sistema de almacén PINFRA
+"""
+
+from flask import (
+    Blueprint,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash,
+    session,
+    jsonify,
+)
+from src.models.usuarios import Usuario
+from src.models.base import db
+
+auth_bp = Blueprint("auth", __name__)
+
+
+# Endpoint para autenticación AJAX
+@auth_bp.route("/login", methods=["POST"])
+def api_login():
+    print("[LOGIN] DEBUG EXTREMO: request.method:", request.method)
+    print("[LOGIN] DEBUG EXTREMO: request.path:", request.path)
+    print("[LOGIN] DEBUG EXTREMO: request.url:", request.url)
+    print("[LOGIN] DEBUG EXTREMO: request.headers:", dict(request.headers))
+    print("[LOGIN] DEBUG EXTREMO: request.data:", request.data)
+    print("[LOGIN] DEBUG EXTREMO: request.form:", dict(request.form))
+    try:
+        print(
+            "[LOGIN] DEBUG EXTREMO: request.get_json(force=True):",
+            request.get_json(force=True),
+        )
+    except Exception as e:
+        print("[LOGIN] ERROR get_json(force=True):", e)
+    data = request.get_json(force=True)
+    username = data.get("username")
+    password = data.get("password")
+    print(f"[LOGIN] Intentando login para username: {username}")
+    usuario = Usuario.query.filter_by(username=username).first()
+    if usuario:
+        print(
+            f"[LOGIN] Usuario encontrado: {usuario.username} {usuario.email} {usuario.activo}"
+        )
+        password_valid = usuario.check_password(password)
+        print(f"[LOGIN] check_password {password}: {password_valid}")
+        if password_valid and usuario.activo:
+            print(f"[LOGIN] Login exitoso para usuario: {usuario.username}")
+            return jsonify(
+                {
+                    "success": True,
+                    "message": "Login exitoso",
+                    "usuario": {
+                        "id": usuario.id,
+                        "username": usuario.username,
+                        "nombre": usuario.nombre,
+                        "rol": usuario.rol.nombre if usuario.rol else None,
+                        "email": usuario.email,
+                        "activo": usuario.activo,
+                    },
+                }
+            )
+        else:
+            print(
+                f"[LOGIN] Login fallido para username: {username} (contraseña inválida o usuario inactivo)"
+            )
+            return jsonify({"success": False, "message": "Credenciales inválidas"}), 401
+    else:
+        print(
+            f"[LOGIN] Login fallido para username: {username} (usuario no encontrado)"
+        )
+        return jsonify({"success": False, "message": "Credenciales inválidas"}), 401
+
+
+@auth_bp.route("/login", methods=["GET"])
+def login():
+    return render_template("login.html")
+
+
+@auth_bp.route("/logout")
+def logout():
+    session.pop("usuario_id", None)
+    flash("Sesión cerrada", "info")
+    return redirect(url_for("auth.login"))

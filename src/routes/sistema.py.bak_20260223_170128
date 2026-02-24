@@ -1,0 +1,13 @@
+"""
+Blueprint de sistema para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+sistema_bp = Blueprint("sistema", __name__)
+
+
+@sistema_bp.route("/sistema")
+def mostrar_sistema():
+    # Aquí iría la lógica para mostrar información del sistema
+    return render_template("sistema/listar.html")

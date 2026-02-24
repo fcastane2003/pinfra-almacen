@@ -1,0 +1,161 @@
+
+================================================================================
+RESUMEN VISUAL: LOS 3 REPORTES QUE SOLICITASTE
+================================================================================
+
+REPORTE 1: INVENTARIO INICIAL
+═════════════════════════════════════════════════════════════════════════════
+
+  ┌─ OC-INICIAL ─────────────────────────────────────────┐
+  │ Fecha: 2025-01-01                                    │
+  │ Proveedor: 5                                         │
+  │ Lotes asociados: 0 ⚠️ (FALTA LINKEAR)                │
+  │ Cantidad: 0 unidades                                 │
+  └────────────────────────────────────────────────────────┘
+
+  Status: ⚠️ PROBLEMA DETECTADO
+  Motivo: OC-INICIAL no tiene lotes vinculados
+
+
+REPORTE 2: OC/FACTURA INGRESADAS
+═════════════════════════════════════════════════════════════════════════════
+
+  Lotes Ingresados por OC/Factura:
+  
+    Total Lotes:                91
+    ├─ Producto A:            15 lotes ✓
+    ├─ Producto B:            12 lotes ✓
+    ├─ Producto C:            ... (etc)
+    └─ Total:                 91 lotes
+  
+  Cantidades:
+  ┌────────────────────────────────────┐
+  │ Total Ingresado:  16,529.00 unid.  │
+  │ Total Disponible: 16,529.00 unid.  │
+  │ Total Consumido:       0.00 unid.  │
+  └────────────────────────────────────┘
+
+  Status: ✓ INGRESOS CORRECTOS
+  Motivo: Las OC/Facturas se registraron sin problemas
+
+
+REPORTE 3: REQUISICIONES ENTREGADAS
+═════════════════════════════════════════════════════════════════════════════
+
+  Requisiciones Procesadas (Estado: Entregada/Completada):
+  
+    Total Requisiciones: 92
+    Ejemplos:
+    ├─ REQ-2025-00001: 100.00 unid ✓
+    ├─ REQ-2025-00002:  50.00 unid ✓
+    ├─ REQ-2025-00003: 125.50 unid ✓
+    └─ ... (89 requisiciones más)
+  
+  Cantidades:
+  ┌────────────────────────────────────┐
+  │ Total Entregado: 2,574.50 unid.    │
+  │ 92 requisiciones completadas       │
+  └────────────────────────────────────┘
+
+  Status: ✓ ENTREGAS REGISTRADAS
+  Motivo: Las requisiciones se procesaron correctamente
+
+
+BALANCE GENERAL
+═════════════════════════════════════════════════════════════════════════════
+
+  Ingresado:       16,529.00
+  - Entregado:     - 2,574.50
+  ─────────────────────────────
+  = Debería ser:    13,954.50
+  
+  Realidad:        16,529.00 ❌
+  
+  Discrepancia:    -2,574.50 ❌
+
+  ¿Por qué? Porque cantidad_disponible NO se decrementaba (BUG)
+  
+  SOLUCIÓN: ✅ APLICADA EN CÓDIGO
+
+
+DIAGRAMA DEL SISTEMA ACTUAL
+═════════════════════════════════════════════════════════════════════════════
+
+  INGRESO DE PRODUCTOS (OC/FACTURA)
+          ↓
+    [91 Lotes Creados]
+    cantidad_inicial = 16,529.00
+    cantidad_disponible = 16,529.00 ← Nunca cambió (BUG)
+          ↓
+  REQUISICIONES ENTREGADAS (92 entregas)
+          ↓
+    ✓ Se registró en MovimientoInventario
+    ❌ NO se decrementó cantidad_disponible ← BUG ENCONTRADO
+          ↓
+  RESULTADO: Balance = -2,574.50 ❌
+
+
+STATUS DEL FIX
+═════════════════════════════════════════════════════════════════════════════
+
+  ANTES:
+    for lote in lotes:
+        movimiento = MovimientoInventario(...)  ✓
+        db.session.add(movimiento)              ✓
+        # FALTABA ESTO:
+        # lote.cantidad_disponible -= cantidad   ❌
+        if lote.cantidad_disponible <= 0:       ❌ (nunca entra)
+            lote.fecha_salida = now()           ❌
+
+  DESPUÉS (FIX APLICADO):
+    for lote in lotes:
+        movimiento = MovimientoInventario(...)  ✓
+        db.session.add(movimiento)              ✓
+        # AGREGADO:
+        lote.cantidad_disponible = max(         ✅ NUEVO
+            0,
+            cantidad_disponible - cantidad
+        )
+        if lote.cantidad_disponible <= 0:       ✅ AHORA FUNCIONA
+            lote.fecha_salida = now()           ✅
+
+
+PRÓXIMA ENTREGA (CON FIX)
+═════════════════════════════════════════════════════════════════════════════
+
+  Cuando hagas otra entrega:
+  
+  Lote-42:
+    cantidad_disponible ANTES: 500.00
+    Se entrega:                 100.00
+    ↓
+    LOTE-42.cantidad_disponible = 500.00 - 100.00 = 400.00 ✅
+    
+    Si se entregan las 400 restantes:
+    → cantidad_disponible = 0.00
+    → Se marca fecha_salida
+    → Lote completamente consumido ✓
+
+================================================================================
+CONCLUSIÓN
+================================================================================
+
+✅ Los 3 reportes solicitados han sido GENERADOS:
+   1. Inventario Inicial (OC-INICIAL)
+   2. OC/Factura (91 lotes, 16,529.00 unidades)
+   3. Requisiciones Entregadas (92 requisiciones, 2,574.50 unidades)
+
+⚠️ Se detectó un BUG importante:
+   Los lotes NO se decrementaban al entregar requisiciones
+
+✅ EL FIX HA SIDO APLICADO:
+   Se agregaron 4 líneas en src/routes/requisiciones.py
+   Ahora cantidad_disponible se decrementa correctamente
+
+✅ FLASK SERVER REINICIADO:
+   Con el código corregido
+
+🔄 PRÓXIMO PASO:
+   Prueba con una nueva entrega para validar que funciona
+
+================================================================================

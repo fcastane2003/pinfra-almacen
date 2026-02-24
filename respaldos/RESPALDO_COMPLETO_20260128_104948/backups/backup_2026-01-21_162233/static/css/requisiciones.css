@@ -1,0 +1,571 @@
+/* ================================================
+   ESTILOS PROFESIONALES PARA MODAL DE REQUISICIONES
+   ================================================ */
+
+/* Configuración general del modal */
+#modalRequisicion .modal-dialog {
+    max-width: 1100px !important;
+    margin-top: 2rem;
+}
+
+.modal-requisicion-profesional {
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: none;
+    overflow: hidden;
+}
+
+/* ========== HEADER DEL MODAL ========== */
+.modal-header-requisicion {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    border: none;
+    padding: 2rem;
+    border-bottom: 4px solid #1a2f5a;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-header-requisicion::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.modal-header-requisicion .modal-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0.5rem 0 0 0;
+    font-weight: 400;
+}
+
+.modal-header-requisicion .btn-close-white {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-header-requisicion .btn-close-white:hover {
+    opacity: 1;
+}
+
+.modal-header-requisicion .btn-close-white:focus {
+    opacity: 1;
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* ========== BODY DEL MODAL ========== */
+.modal-body-requisicion {
+    padding: 2.5rem;
+    background: #f9fafb;
+    max-height: calc(90vh - 250px);
+    overflow-y: auto;
+}
+
+/* ========== SECCIONES ========== */
+.section-requisicion {
+    background: white;
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.section-requisicion:hover {
+    border-color: #2a5298;
+    box-shadow: 0 4px 12px rgba(42, 82, 152, 0.1);
+}
+
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 1.25rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.section-requisicion:hover .section-title {
+    color: #2a5298;
+    border-bottom-color: #2a5298;
+}
+
+/* ========== FORM GROUPS ========== */
+.form-group-requisicion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label-requisicion {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.required {
+    color: #ef4444;
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+
+.form-control-requisicion,
+.form-select-requisicion {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+    color: #374151;
+}
+
+.form-control-requisicion:focus,
+.form-select-requisicion:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    background: white;
+}
+
+.form-control-requisicion::placeholder {
+    color: #9ca3af;
+}
+
+/* ========== SECCIÓN DE PRODUCTOS ========== */
+.section-header-productos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-agregar-producto-abajo {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    width: 100%;
+    margin-top: 1rem;
+    gap: 0.5rem;
+}
+
+.btn-agregar-producto-abajo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-agregar-producto-abajo:active {
+    transform: translateY(0);
+}
+
+/* ========== TABLA DE PRODUCTOS ========== */
+.tabla-productos-header {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr 1fr 1fr 1.2fr 1fr;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: linear-gradient(135deg, #a8c5dd 0%, #7ba8c7 100%);
+    border-radius: 8px 8px 0 0;
+    font-weight: 700;
+    color: white;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 3px solid #5a8db0;
+    align-items: center;
+}
+
+.tabla-productos-header > div {
+    text-align: center;
+    padding: 0.3rem 0;
+}
+
+.col-sku, .col-stock, .col-unidad, .col-accion {
+    text-align: center;
+}
+
+.col-nombre, .col-descripcion {
+    text-align: left;
+}
+
+.col-cantidad {
+    text-align: center;
+}
+
+.productos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 0.75rem;
+    background: white;
+    min-height: 120px;
+}
+
+/* Estilos para filas de productos */
+.row-producto {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.5fr 1fr 1fr 1.2fr 1fr;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.row-producto:hover {
+    border-color: #2a5298;
+    box-shadow: 0 4px 12px rgba(42, 82, 152, 0.08);
+    background: #f9fafb;
+}
+
+.row-producto input,
+.row-producto select {
+    padding: 0.65rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.row-producto input:focus,
+.row-producto select:focus {
+    outline: none;
+    border-color: #2a5298;
+    box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.1);
+}
+
+.row-producto input[readonly] {
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.btn-eliminar-producto {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 38px;
+}
+
+.btn-eliminar-producto:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+}
+
+/* ========== FOOTER DEL MODAL ========== */
+.modal-footer-requisicion {
+    background: white;
+    border-top: 2px solid #e5e7eb;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.btn-cancelar {
+    background: #e5e7eb;
+    color: #374151;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.btn-cancelar:hover {
+    background: #d1d5db;
+    transform: translateY(-2px);
+}
+
+.btn-guardar {
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(42, 82, 152, 0.3);
+}
+
+.btn-guardar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 82, 152, 0.4);
+}
+
+.btn-guardar:active {
+    transform: translateY(0);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .modal-requisicion-profesional {
+        border-radius: 8px;
+    }
+
+    .modal-body-requisicion {
+        padding: 1.5rem;
+    }
+
+    .section-requisicion {
+        padding: 1.25rem;
+    }
+
+    .tabla-productos-header,
+    .row-producto {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem;
+    }
+
+    .tabla-productos-header > div,
+    .row-producto > div {
+        text-align: left !important;
+    }
+
+    .tabla-productos-header::before {
+        content: attr(data-label);
+    }
+
+    .section-header-productos {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-agregar-producto {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-footer-requisicion {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancelar,
+    .btn-guardar {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ========== ANIMACIONES ========== */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-requisicion-profesional {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* Scroll personalizado */
+.modal-body-requisicion::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body-requisicion::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.modal-body-requisicion::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.modal-body-requisicion::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+#modalRequisicion #productosContainer .row {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    align-items: flex-end;
+}
+
+#modalRequisicion #productosContainer .row:last-child {
+    border-bottom: none;
+}
+
+#modalRequisicion #productosContainer .col-md-2 {
+    flex: 0 0 15% !important;
+}
+
+#modalRequisicion #productosContainer .col-md-3 {
+    flex: 0 0 25% !important;
+}
+
+#modalRequisicion #productosContainer .col-md-1 {
+    flex: 0 0 8% !important;
+}
+
+#modalRequisicion .form-control[readonly] {
+    background-color: #f5f5f5;
+    cursor: default;
+}
+
+#modalRequisicion .btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#modalRequisicion .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+#modalRequisicion .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#modalRequisicion .btn-secondary {
+    background-color: #6c757d;
+}
+
+#modalRequisicion .btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+#modalRequisicion .btn-danger {
+    padding: 0.5rem !important;
+}
+
+#modalRequisicion .modal-footer {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Headers de la tabla de productos */
+#modalRequisicion .row[style*="background: #f8f9fa"] {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%) !important;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #333;
+    padding: 12px 10px !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    #modalRequisicion .modal-dialog {
+        width: 95% !important;
+        max-width: 100% !important;
+    }
+    
+    #modalRequisicion .row > [class*='col-'] {
+        min-width: 100px;
+        flex: 1 1 calc(50% - 0.5rem) !important;
+    }
+    
+    #modalRequisicion #productosContainer .col-md-2,
+    #modalRequisicion #productosContainer .col-md-3,
+    #modalRequisicion #productosContainer .col-md-1 {
+        flex: 1 1 auto !important;
+    }
+    
+    #modalRequisicion .modal-body {
+        padding: 1rem;
+    }
+}
+
+/* Animación de aparición */
+#modalRequisicion.show .modal-dialog {
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}

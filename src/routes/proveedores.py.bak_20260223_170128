@@ -1,0 +1,99 @@
+"""
+Blueprint de proveedores para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
+from src.models.compras import Proveedor
+from src.models.base import db
+
+proveedores_bp = Blueprint("proveedores", __name__)
+
+
+# Endpoint para frontend AJAX: devuelve JSON
+@proveedores_bp.route("/proveedores")
+def proveedores_json_api():
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Proveedor.query.paginate(page=page, per_page=per_page, error_out=False)
+    data = []
+    for prov in query.items:
+        data.append(
+            {
+                "id": prov.id,
+                "nombre": prov.nombre,
+                "contacto": prov.contacto,
+                "telefono": prov.telefono,
+                "email": prov.email,
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@proveedores_bp.route("/proveedores")
+def listar_proveedores():
+    proveedores = Proveedor.query.all()
+    return render_template("proveedores/listar.html", proveedores=proveedores)
+
+
+# Endpoint para frontend AJAX: devuelve JSON
+@proveedores_bp.route("/proveedores/proveedores")
+def proveedores_json():
+    page = request.args.get("page", default=1, type=int)
+    per_page = request.args.get("per_page", default=10, type=int)
+    query = Proveedor.query.paginate(page=page, per_page=per_page, error_out=False)
+    data = []
+    for prov in query.items:
+        data.append(
+            {
+                "id": prov.id,
+                "nombre": prov.nombre,
+                "contacto": prov.contacto,
+                "telefono": prov.telefono,
+                "email": prov.email,
+            }
+        )
+    return jsonify(
+        {"data": data, "pages": query.pages, "current_page": query.page, "error": None}
+    )
+
+
+@proveedores_bp.route("/proveedores/agregar", methods=["GET", "POST"])
+def agregar_proveedor():
+    if request.method == "POST":
+        nombre = request.form.get("nombre")
+        contacto = request.form.get("contacto")
+        telefono = request.form.get("telefono")
+        email = request.form.get("email")
+        proveedor = Proveedor(
+            nombre=nombre, contacto=contacto, telefono=telefono, email=email
+        )
+        db.session.add(proveedor)
+        db.session.commit()
+        flash("Proveedor agregado", "success")
+        return redirect(url_for("proveedores.listar_proveedores"))
+    return render_template("proveedores/agregar.html")
+
+
+@proveedores_bp.route("/proveedores/editar/<int:id>", methods=["GET", "POST"])
+def editar_proveedor(id):
+    proveedor = Proveedor.query.get_or_404(id)
+    if request.method == "POST":
+        proveedor.nombre = request.form.get("nombre")
+        proveedor.contacto = request.form.get("contacto")
+        proveedor.telefono = request.form.get("telefono")
+        proveedor.email = request.form.get("email")
+        db.session.commit()
+        flash("Proveedor actualizado", "info")
+        return redirect(url_for("proveedores.listar_proveedores"))
+    return render_template("proveedores/editar.html", proveedor=proveedor)
+
+
+@proveedores_bp.route("/proveedores/eliminar/<int:id>", methods=["POST"])
+def eliminar_proveedor(id):
+    proveedor = Proveedor.query.get_or_404(id)
+    db.session.delete(proveedor)
+    db.session.commit()
+    flash("Proveedor eliminado", "warning")
+    return redirect(url_for("proveedores.listar_proveedores"))

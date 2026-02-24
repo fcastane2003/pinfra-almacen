@@ -1,0 +1,341 @@
+<!-- Sidebar Navigation - Responsive -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <button type="button" class="btn-close sidebar-toggle d-md-none" id="sidebarToggle" aria-label="Cerrar sidebar"></button>
+        <h5 class="mb-0" style="color: #003366; font-weight: 700;">
+            <i class="fas fa-cube me-2"></i>Módulos
+        </h5>
+    </div>
+    
+    <ul class="sidebar-menu">
+        <!-- Todos los módulos ocultos por defecto, se muestran según permisos del rol -->
+        <li class="sidebar-item" data-modulo="inventario" style="display:none;">
+            <a href="/inventario" class="sidebar-link">
+                <i class="fas fa-boxes"></i>
+                <span>Inventario</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="requisiciones" style="display:none;">
+            <a href="/requisiciones" class="sidebar-link">
+                <i class="fas fa-list-check"></i>
+                <span>Requisiciones</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="captura-requisiciones" style="display:none;">
+            <a href="/captura-requisiciones" class="sidebar-link">
+                <i class="fas fa-bolt"></i>
+                <span>Captura Requisiciones</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="compras" style="display:none;">
+            <a href="/compras" class="sidebar-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Compras</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="proveedores" style="display:none;">
+            <a href="/proveedores" class="sidebar-link">
+                <i class="fas fa-handshake"></i>
+                <span>Proveedores</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="reportes" style="display:none;">
+            <a href="/reportes" class="sidebar-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="usuarios" style="display:none;">
+            <a href="/usuarios" class="sidebar-link">
+                <i class="fas fa-users"></i>
+                <span>Usuarios</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="permisos" style="display:none;">
+            <a href="/permisos" class="sidebar-link">
+                <i class="fas fa-lock"></i>
+                <span>Permisos</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="configuracion" style="display:none;">
+            <a href="/configuracion" class="sidebar-link">
+                <i class="fas fa-cog"></i>
+                <span>Configuración</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="ia" style="display:none;">
+            <a href="/ia" class="sidebar-link">
+                <i class="fas fa-brain"></i>
+                <span>IA</span>
+            </a>
+        </li>
+        
+        <li class="sidebar-item" data-modulo="alertas" style="display:none;">
+            <a href="/alertas-recomendaciones" class="sidebar-link">
+                <i class="fas fa-bell"></i>
+                <span>Alertas</span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <a href="#" class="sidebar-link text-danger" onclick="logout(); return false;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Salir</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Sidebar Overlay (para móvil) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<style>
+    /* Sidebar Styling */
+    .sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        border-right: 1px solid #e9ecef;
+        position: fixed;
+        left: -280px;
+        top: 0;
+        height: 100vh;
+        z-index: 1030;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .sidebar-header {
+        padding: 1.5rem;
+        background: white;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .sidebar-toggle {
+        border: none;
+        background: none;
+        color: #003366;
+        cursor: pointer;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+        padding: 1rem 0;
+        margin: 0;
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .sidebar-item {
+        margin: 0;
+        display: none !important; /* Oculto por defecto hasta que JS lo muestre */
+    }
+    
+    .sidebar-item.modulo-visible {
+        display: block !important; /* Clase para mostrar módulos permitidos */
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-link:hover {
+        background-color: rgba(0,102,204,0.05);
+        border-left-color: #0066CC;
+        color: #0066CC;
+    }
+
+    .sidebar-link.active {
+        background-color: rgba(0,102,204,0.1);
+        border-left-color: #0066CC;
+        color: #0066CC;
+        font-weight: 600;
+    }
+
+    .sidebar-link i {
+        width: 24px;
+        margin-right: 12px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .sidebar-link span {
+        flex: 1;
+    }
+
+    .sidebar-footer {
+        padding: 1rem;
+        border-top: 1px solid #e9ecef;
+        background: white;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        z-index: 1020;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    /* Desktop styles */
+    @media (min-width: 768px) {
+        .sidebar {
+            position: sticky;
+            left: 0;
+            width: 280px;
+            top: 0;
+            height: calc(100vh - 0px);
+            border-right: 1px solid #e9ecef;
+            box-shadow: 1px 0 4px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-header button {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            display: none !important;
+        }
+
+        body {
+            margin-left: 0;
+        }
+
+        main {
+            margin-left: 0;
+        }
+    }
+
+    /* Mobile styles */
+    @media (max-width: 767.98px) {
+        body.sidebar-open {
+            overflow: hidden;
+        }
+
+        main {
+            margin-left: 0;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const toggle = document.getElementById('sidebarToggle');
+        const hamburger = document.querySelector('.navbar-toggler');
+
+        // Marcar el link activo basado en la URL actual
+        const currentPath = window.location.pathname;
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        
+        sidebarLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPath || (currentPath.startsWith('/dashboard') && href === '/dashboard')) {
+                link.classList.add('active');
+            }
+        });
+
+        // Toggle sidebar
+        if (toggle) {
+            toggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+                overlay.classList.toggle('show');
+            });
+        }
+
+        // Cerrar sidebar al hacer click en overlay
+        if (overlay) {
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+        }
+
+        // Cerrar sidebar al hacer click en un link
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.remove('show');
+                    overlay.classList.remove('show');
+                }
+            });
+        });
+        
+        // ===== CONTROL DE MÓDULOS POR ROL =====
+        // Mapeo de módulos permitidos por rol
+        const MODULOS_POR_ROL = {
+            'Administrador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
+            'Coordinador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
+            'Almacén': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'alertas'],
+            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'captura-requisiciones'],
+            'Auxiliar de Intendencia': ['requisiciones', 'captura-requisiciones'],
+            'Mantenimiento': ['requisiciones', 'captura-requisiciones'],
+            'Compras': ['inventario', 'compras', 'proveedores', 'reportes']
+        };
+        
+        // Obtener rol del usuario desde localStorage
+        function getRolUsuario() {
+            try {
+                const usuario = localStorage.getItem('usuario');
+                if (usuario) {
+                    const usuarioObj = JSON.parse(usuario);
+                    return usuarioObj.rol || 'Auxiliar';
+                }
+            } catch (e) {
+                console.error('Error obteniendo rol:', e);
+            }
+            return 'Auxiliar';
+        }
+        
+        // Filtrar módulos según el rol
+        const rol = getRolUsuario();
+        const modulosPermitidos = MODULOS_POR_ROL[rol] || ['requisiciones'];
+        
+        console.log('🔐 Rol del usuario:', rol);
+        console.log('📍 Módulos permitidos:', modulosPermitidos);
+        
+        // Mostrar solo los módulos permitidos
+        const moduloElements = document.querySelectorAll('[data-modulo]');
+        moduloElements.forEach(element => {
+            const moduloId = element.getAttribute('data-modulo');
+            if (modulosPermitidos.includes(moduloId)) {
+                element.classList.add('modulo-visible');  // Agregar clase para mostrar
+                console.log('✅', moduloId, ': Visible');
+            } else {
+                element.classList.remove('modulo-visible');  // Mantener oculto
+            }
+        });
+    });
+</script>

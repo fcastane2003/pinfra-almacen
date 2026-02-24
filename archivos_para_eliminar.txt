@@ -1,0 +1,35 @@
+# Archivos candidatos a eliminar (no forman parte del sistema de archivo principal):
+
+# Modelos
+src/models/alertas_old.py
+src/models/archivo.py
+src/models/alertas.py
+src/models/usuarios.py
+src/models/requisiciones.py
+src/models/reportes.py
+src/models/inventario.py
+src/models/compras.py
+src/models/base.py
+src/models/auditoria.py
+
+# Rutas
+src/routes/ia.py
+src/routes/inventario.py
+src/routes/dashboard.py
+src/routes/modulos.py
+src/routes/configuracion.py
+src/routes/compras.py
+src/routes/auth.py
+src/routes/auditoria.py
+src/routes/alertas_old.py
+src/routes/alertas.py
+src/routes/acceso.py
+src/routes/permisos.py
+src/routes/prediccion.py
+src/routes/usuarios.py
+src/routes/sistema.py
+src/routes/requisiciones.py
+src/routes/reportes_peps.py
+src/routes/reportes_auditoria.py
+src/routes/reportes.py
+src/routes/proveedores.py

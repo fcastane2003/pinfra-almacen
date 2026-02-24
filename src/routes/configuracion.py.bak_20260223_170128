@@ -1,0 +1,13 @@
+"""
+Blueprint de configuración para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+configuracion_bp = Blueprint("configuracion", __name__)
+
+
+@configuracion_bp.route("/configuracion")
+def mostrar_configuracion():
+    # Aquí iría la lógica para mostrar configuración
+    return render_template("configuracion/listar.html")

@@ -1,0 +1,289 @@
+{
+  "fecha_auditoria": "2026-02-11 13:06:49",
+  "modulo": "Reportes",
+  "version": "2.0 Mejorada",
+  "estado_general": "EXCELENTE - Módulo completo con análisis avanzados",
+  "secciones": {
+    "funcionalidades": {
+      "reportes_basicos": {
+        "inventario_pdf": true,
+        "inventario_excel": true,
+        "movimientos_pdf": true,
+        "movimientos_excel": true,
+        "requisiciones_pdf": true,
+        "requisiciones_excel": true,
+        "compras_pdf": true,
+        "compras_excel": true
+      },
+      "reportes_avanzados": {
+        "analisis_peps_fifo": true,
+        "valuacion_comparativa": true,
+        "alertas_inventario": true,
+        "reportes_auditoria": true,
+        "kpis_gerenciales": true,
+        "flujos_cadena_suministro": true
+      },
+      "exportacion": {
+        "pdf_reportlab": true,
+        "excel_openpyxl": true,
+        "formatos_multiples": true,
+        "descargas_automaticas": true
+      },
+      "filtros_busqueda": {
+        "por_fechas": true,
+        "por_categorias": true,
+        "por_estados": true,
+        "por_usuarios": true,
+        "rangos_numericos": true
+      },
+      "visualizacion": {
+        "graficos_chartjs": true,
+        "estadisticas_dashboard": true,
+        "tablas_interactivas": true,
+        "kpis_resumen": true
+      },
+      "servicios": {
+        "servicio_reportes_valuacion.py": true,
+        "servicio_reporte_auditoria.py": true
+      }
+    },
+    "tipos_reportes": {
+      "inventario": {
+        "descripcion": "Reportes de estado actual del inventario",
+        "formatos": [
+          "PDF",
+          "Excel"
+        ],
+        "filtros": [
+          "categoría",
+          "stock",
+          "proveedor"
+        ],
+        "endpoints": [
+          "/api/reportes/inventario/pdf",
+          "/api/reportes/inventario/excel"
+        ],
+        "registros_disponibles": 104
+      },
+      "movimientos": {
+        "descripcion": "Historial de movimientos de inventario",
+        "formatos": [
+          "PDF",
+          "Excel"
+        ],
+        "filtros": [
+          "fecha",
+          "tipo_movimiento",
+          "usuario"
+        ],
+        "endpoints": [
+          "/api/reportes/movimientos/pdf",
+          "/api/reportes/movimientos/excel"
+        ],
+        "registros_disponibles": 1147
+      },
+      "requisiciones": {
+        "descripcion": "Reportes de requisiciones y entregas",
+        "formatos": [
+          "PDF",
+          "Excel"
+        ],
+        "filtros": [
+          "estado",
+          "fecha",
+          "usuario"
+        ],
+        "endpoints": [
+          "/api/reportes/requisiciones/pdf",
+          "/api/reportes/requisiciones/excel"
+        ],
+        "registros_disponibles": 145
+      },
+      "compras": {
+        "descripcion": "Reportes de órdenes de compra y facturas",
+        "formatos": [
+          "PDF",
+          "Excel"
+        ],
+        "filtros": [
+          "proveedor",
+          "estado",
+          "fecha"
+        ],
+        "endpoints": [
+          "/api/reportes/compras/pdf",
+          "/api/reportes/compras/excel"
+        ],
+        "registros_disponibles": 13
+      },
+      "auditoria": {
+        "descripcion": "Reportes de auditoría de requisiciones",
+        "formatos": [
+          "Excel"
+        ],
+        "filtros": [
+          "rango_numeros",
+          "completo"
+        ],
+        "endpoints": [
+          "/api/reportes-auditoria/generar"
+        ]
+      },
+      "peps_valuacion": {
+        "descripcion": "Análisis PEPS/FIFO y valuación de inventario",
+        "formatos": [
+          "JSON"
+        ],
+        "filtros": [
+          "producto_id"
+        ],
+        "endpoints": [
+          "/api/reportes-peps/analisis-peps",
+          "/api/reportes-peps/valuacion-comparativa"
+        ]
+      }
+    },
+    "archivos_modulo": {
+      "backend_principal": {
+        "ruta": "src/routes/reportes.py",
+        "existe": true,
+        "tamano_kb": 142.19
+      },
+      "backend_auditoria": {
+        "ruta": "src/routes/reportes_auditoria.py",
+        "existe": true,
+        "tamano_kb": 5.36
+      },
+      "backend_peps": {
+        "ruta": "src/routes/reportes_peps.py",
+        "existe": true,
+        "tamano_kb": 5.64
+      },
+      "servicio_valuacion": {
+        "ruta": "src/services/servicio_reportes_valuacion.py",
+        "existe": true,
+        "tamano_kb": 18.12
+      },
+      "servicio_auditoria": {
+        "ruta": "src/services/servicio_reporte_auditoria.py",
+        "existe": true,
+        "tamano_kb": 11.06
+      },
+      "template": {
+        "ruta": "templates/modules/reportes.html",
+        "existe": true,
+        "tamano_kb": 16.48
+      },
+      "javascript": {
+        "ruta": "static/js/reportes.js",
+        "existe": true,
+        "tamano_kb": 62.17
+      },
+      "total_tamano_kb": 261.02
+    },
+    "generacion_reportes": {
+      "librerias": {
+        "reportlab": "Para generación de PDFs",
+        "openpyxl": "Para generación de Excel",
+        "flask": "Para APIs REST",
+        "sqlalchemy": "Para consultas a BD",
+        "reportlab_status": "✅ Disponible",
+        "openpyxl_status": "✅ Disponible"
+      },
+      "formatos_soportados": [
+        "PDF",
+        "Excel",
+        "JSON"
+      ],
+      "caracteristicas_pdf": [
+        "Tablas con estilos",
+        "Encabezados y pies de página",
+        "Paginación automática",
+        "Formatos de fecha y moneda"
+      ],
+      "caracteristicas_excel": [
+        "Múltiples hojas",
+        "Formatos condicionales",
+        "Fórmulas automáticas",
+        "Estilos y bordes"
+      ]
+    },
+    "kpis_estadisticas": {
+      "inventario": {
+        "total_productos": 104,
+        "stock_total": 20259,
+        "costo_promedio": 69.82,
+        "productos_bajo_stock": 40
+      },
+      "requisiciones": {
+        "total": 145,
+        "entregadas": 0,
+        "pendientes": 0,
+        "tiempo_promedio_entrega_dias": 0.1
+      },
+      "compras": {
+        "total_ordenes": 13,
+        "proveedores_activos": 5,
+        "monto_total": 119102.13002600001
+      }
+    },
+    "mejoras_potenciales": [
+      {
+        "categoria": "Visualización",
+        "prioridad": "Media",
+        "descripcion": "Implementar dashboard con actualización en tiempo real de KPIs principales."
+      },
+      {
+        "categoria": "Automatización",
+        "prioridad": "Media",
+        "descripcion": "Sistema de reportes programados automáticos por email."
+      },
+      {
+        "categoria": "Inteligencia",
+        "prioridad": "Alta",
+        "descripcion": "Integrar análisis predictivo para pronóstico de demanda y rotación de inventario."
+      },
+      {
+        "categoria": "Flexibilidad",
+        "prioridad": "Baja",
+        "descripcion": "Permitir a usuarios crear reportes personalizados con campos seleccionables."
+      },
+      {
+        "categoria": "Formatos",
+        "prioridad": "Baja",
+        "descripcion": "Agregar exportación a formatos adicionales (CSV, XML, JSON)."
+      },
+      {
+        "categoria": "Visualización",
+        "prioridad": "Media",
+        "descripcion": "Implementar gráficos más avanzados (heatmaps, scatter plots, tendencias)."
+      },
+      {
+        "categoria": "Monitoreo",
+        "prioridad": "Alta",
+        "descripcion": "Sistema de alertas inteligentes basado en umbrales configurables."
+      },
+      {
+        "categoria": "Integración",
+        "prioridad": "Media",
+        "descripcion": "API REST completa para integración con otros sistemas."
+      },
+      {
+        "categoria": "Rendimiento",
+        "prioridad": "Media",
+        "descripcion": "Implementar cache de reportes para mejorar tiempos de respuesta."
+      },
+      {
+        "categoria": "Histórico",
+        "prioridad": "Baja",
+        "descripcion": "Almacenar y consultar reportes históricos generados."
+      }
+    ]
+  },
+  "resumen": {
+    "tipos_reportes": 6,
+    "archivos_analizados": 7,
+    "mejoras_identificadas": 10,
+    "kpis_disponibles": 3
+  }
+}

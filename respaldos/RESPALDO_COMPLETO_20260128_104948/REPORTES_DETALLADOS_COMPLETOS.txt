@@ -1,0 +1,490 @@
+====================================================================================================
+REPORTES DETALLADOS DE FLUJO DE INVENTARIO
+Fecha: 15 de January de 2026 17:18:28
+====================================================================================================
+
+
+
+====================================================================================================
+REPORTE 1: INVENTARIO INICIAL - COMO INICIAN LOS PRODUCTOS
+====================================================================================================
+
+OC INICIAL ENCONTRADA: OC-INICIAL
+Lotes asociados: 0
+
+----------------------------------------------------------------------------------------------------
+LISTADO DE PRODUCTOS - INVENTARIO INICIAL
+----------------------------------------------------------------------------------------------------
+ID    PRODUCTO                                      CANTIDAD INICIAL     COSTO UNITARIO 
+----------------------------------------------------------------------------------------------------
+1     Aceite lustrador para madera atomizador                  5.00 unid             1.00
+2     Aceite lustrador para madera botella                     5.00 unid             1.00
+3     Ajax amonia (g)                                         43.00 unid            10.02
+4     Ajax polvo                                               5.00 unid             1.00
+5     Alcohol en gel galon 10 (g) (Mant)                      19.00 unid             1.00
+6     Alcohol en gel galon 20 (g) (Mant)                      11.00 unid             1.00
+7     Aspiradoras (Mant)                                       4.00 unid             1.00
+91    Atomizador 1/2 lt                                        9.00 unid            18.50
+8     Bolsa Alta 50r 60x60                                     0.00 unid             0.00
+75    Bolsa Alta 50r 60x60                                  1544.00 unid             0.45
+9     Bolsa chica 20r 24x24                                11867.00 unid             1.00
+10    Bolsa chica 30r 24x24                                  750.00 unid             1.00
+11    Bolsa mediana 10r                                      250.00 unid             1.00
+12    Bomba destapacaños                                       6.00 unid             6.57
+13    Bote de basura residuos peligrosos (Mant)                7.00 unid             1.00
+14    Botes de basura chicos                                  93.00 unid             1.00
+15    Botes de basura grandes                                  7.00 unid             1.00
+85    Cepillo Lava Vidrios                                     2.00 unid           189.00
+16    Cepillo pelo de camello (vidrios)                        3.00 unid             1.00
+103   Cepillos Lava                                            5.00 unid           189.00
+18    Cloralex                                                42.00 unid             6.25
+19    Cubeta Verde                                             3.00 unid             1.00
+98    Cuñas de 3 Pulgadas                                      0.00 unid             0.00
+41    Desengrasante Solvoplus HP (Mant)                       19.00 unid             1.00
+20    Detergente en Polvo                                      1.00 unid             1.00
+21    Disco Bonet Blanco                                       1.00 unid             1.00
+22    Disco Bonet Canela                                       0.00 unid             0.00
+23    Disco Bonet Negro                                        3.00 unid             1.00
+24    Disco Bonet Verde                                        9.00 unid             1.00
+87    Disco Bonette 19                                         6.00 unid           184.83
+86    Disco Melamina 20                                        0.00 unid             0.00
+93    Disco de piso Azul 19                                    5.00 unid           114.90
+92    Disco de piso Canela 19                                  4.00 unid           114.90
+100   Dispensador de Jabón                                     2.00 unid           241.00
+102   Dispensador de Papel Jumbo                               2.00 unid           238.00
+101   Dispensador de Toalla                                    2.00 unid           239.00
+25    Easy off                                                 4.00 unid             1.00
+26    Escoba de mijo                                          20.00 unid            13.16
+27    Escoba plastico grande                                   0.00 unid             0.00
+17    Escoba plástico Hechicera                               14.00 unid             9.75
+99    Espátula Flexible de 2 pulgadas                          0.00 unid             0.00
+28    Fabuloso                                                29.00 unid            16.38
+77    Fabuloso Concentrado (g)                                53.00 unid            18.00
+29    Fibra Blanca                                            83.00 unid             5.22
+30    Fibra Negra                                             83.00 unid             8.60
+31    Fibra Verde                                             68.00 unid             5.87
+95    Fibra para Trastes Verde con Amarillo                    8.00 unid            13.08
+32    Franela Blanca                                          35.00 unid             7.73
+90    Franela Gris                                            25.00 unid            11.77
+89    Franela Roja                                            25.00 unid            11.77
+33    Guantes Amarillo 7                                      54.00 unid             5.09
+34    Guantes Amarillo 8                                      40.00 unid             3.55
+78    Guantes Amarillo 9                                      13.00 unid            23.92
+36    Guantes Rojo 7                                           3.00 unid             9.19
+37    Guantes Rojo 8                                          13.00 unid             9.18
+88    Guantes Rojo 9                                          14.00 unid            23.92
+35    Guantes de nitrilo (Mant)                               66.00 unid             1.00
+38    Hipoclorito al 10%                                      72.00 unid             9.68
+39    Hipoclorito al 13% (Mant)                               20.00 unid             1.00
+40    Jabon con cloro (g)                                     43.00 unid            26.18
+42    Jabon para Alfombras 10 kg Polvo                         3.00 unid             1.00
+43    Jabon para trastes (g)                                  30.00 unid            29.00
+76    Jabón Líquido para manos Rojo (g)                       50.00 unid            24.00
+44    Jalador para Piso                                        6.00 unid             1.00
+45    Jalador para vidrios                                     4.00 unid             1.00
+79    Jerga Carpe                                             40.00 unid            12.00
+83    LUM BL FLAT                                              0.00 unid             0.00
+82    LUM SOB TECH                                             0.00 unid             0.00
+81    Lampara FLC Lineal                                      20.00 unid            67.55
+84    Lampara Led Illux TL-1530                                0.00 unid             0.00
+80    Lampara Led MR-16                                        0.00 unid             0.00
+46    Limpia vidrios (g)                                      30.00 unid             1.00
+47    Limpiador multiusos (fabuloso g)                         4.00 unid             1.00
+48    Limpiador p/acero inoxidable                             1.00 unid             1.00
+49    Limpiador para madera - Pledge                          16.00 unid            37.00
+50    Limpiador para piso de madera - Bruce                    2.00 unid             1.00
+51    Limpiador para piso de madera - DU CHATEAU               2.00 unid             1.00
+52    Limpiador para pisos de madera - Alex                   13.00 unid             1.00
+53    Limpiador para serpentines (Mant)                        0.00 unid             0.00
+94    Limpiador para vidrios Windex                            2.00 unid            45.00
+54    Masetas de mimbre (Mant)                                 7.00 unid             1.00
+55    Masetas de plastico color café (Mant)                   10.00 unid             1.00
+97    Master Trapeador                                         9.00 unid           128.00
+56    Mechudo                                                 17.00 unid             1.00
+57    Mechudo rojo                                             4.00 unid             1.00
+96    Micro Fibra                                             30.00 unid            11.00
+58    Micro Fibra Amarilla                                    40.00 unid             5.65
+59    Micro Fibra Amarilla (ch)                                5.00 unid             1.00
+60    Micro Fibra Azul                                        33.00 unid             8.69
+61    Micro Fibra Blanca                                       3.00 unid             1.00
+62    Micro Fibra Gris                                         0.00 unid             0.00
+63    Micro Fibra Verde                                       24.00 unid             8.69
+64    Mop                                                      2.00 unid             1.00
+65    Papel Higienico (Rollo) Dalia                           33.00 unid            17.26
+66    Papel Higienico Petalo (colchón)                       294.00 unid             3.08
+67    Pastillas media luna sanitisantes                       42.00 unid             8.42
+68    Pino del Bosque                                          4.00 unid            10.29
+69    Pinol                                                   27.00 unid             8.13
+70    Recojedor metalico                                       7.00 unid             1.00
+104   Repuesto par Master Trapeador                            1.00 unid            59.00
+71    Sanitizante Biodegradable Fercom (Mant)                 65.00 unid             1.00
+72    Shampoo  para manos (g)                                  0.00 unid             0.00
+73    Tapete anti salpicadura                                 12.00 unid            22.38
+74    Toalla (Rollo) PETALO                                  118.00 unid            44.35
+----------------------------------------------------------------------------------------------------
+TOTAL INVENTARIO INICIAL:        16529.00 unidades
+----------------------------------------------------------------------------------------------------
+
+
+
+====================================================================================================
+REPORTE 2: OC/FACTURA - PRODUCTOS INGRESADOS POR COMPRAS
+====================================================================================================
+
+Listado de productos ingresados mediante ordenes de compra
+
+----------------------------------------------------------------------------------------------------
+LISTADO DE PRODUCTOS - CANTIDAD INGRESADA
+----------------------------------------------------------------------------------------------------
+ID    PRODUCTO                                      CANTIDAD INGRESADA   COSTO UNITARIO 
+----------------------------------------------------------------------------------------------------
+1     Aceite lustrador para madera atomizador                  5.00 unid             1.00
+2     Aceite lustrador para madera botella                     5.00 unid             1.00
+3     Ajax amonia (g)                                         43.00 unid            10.02
+4     Ajax polvo                                               5.00 unid             1.00
+5     Alcohol en gel galon 10 (g) (Mant)                      19.00 unid             1.00
+6     Alcohol en gel galon 20 (g) (Mant)                      11.00 unid             1.00
+7     Aspiradoras (Mant)                                       4.00 unid             1.00
+91    Atomizador 1/2 lt                                        9.00 unid            18.50
+75    Bolsa Alta 50r 60x60                                  1544.00 unid             0.45
+9     Bolsa chica 20r 24x24                                11867.00 unid             1.00
+10    Bolsa chica 30r 24x24                                  750.00 unid             1.00
+11    Bolsa mediana 10r                                      250.00 unid             1.00
+12    Bomba destapacaños                                       6.00 unid             6.57
+13    Bote de basura residuos peligrosos (Mant)                7.00 unid             1.00
+14    Botes de basura chicos                                  93.00 unid             1.00
+15    Botes de basura grandes                                  7.00 unid             1.00
+85    Cepillo Lava Vidrios                                     2.00 unid           189.00
+16    Cepillo pelo de camello (vidrios)                        3.00 unid             1.00
+103   Cepillos Lava                                            5.00 unid           189.00
+18    Cloralex                                                42.00 unid             6.25
+19    Cubeta Verde                                             3.00 unid             1.00
+41    Desengrasante Solvoplus HP (Mant)                       19.00 unid             1.00
+20    Detergente en Polvo                                      1.00 unid             1.00
+21    Disco Bonet Blanco                                       1.00 unid             1.00
+23    Disco Bonet Negro                                        3.00 unid             1.00
+24    Disco Bonet Verde                                        9.00 unid             1.00
+87    Disco Bonette 19                                         6.00 unid           184.83
+93    Disco de piso Azul 19                                    5.00 unid           114.90
+92    Disco de piso Canela 19                                  4.00 unid           114.90
+100   Dispensador de Jabón                                     2.00 unid           241.00
+102   Dispensador de Papel Jumbo                               2.00 unid           238.00
+101   Dispensador de Toalla                                    2.00 unid           239.00
+25    Easy off                                                 4.00 unid             1.00
+26    Escoba de mijo                                          20.00 unid            13.16
+17    Escoba plástico Hechicera                               14.00 unid             9.75
+28    Fabuloso                                                29.00 unid            16.38
+77    Fabuloso Concentrado (g)                                53.00 unid            18.00
+29    Fibra Blanca                                            83.00 unid             5.22
+30    Fibra Negra                                             83.00 unid             8.60
+31    Fibra Verde                                             68.00 unid             5.87
+95    Fibra para Trastes Verde con Amarillo                    8.00 unid            13.08
+32    Franela Blanca                                          35.00 unid             7.73
+90    Franela Gris                                            25.00 unid            11.77
+89    Franela Roja                                            25.00 unid            11.77
+33    Guantes Amarillo 7                                      54.00 unid             5.09
+34    Guantes Amarillo 8                                      40.00 unid             3.55
+78    Guantes Amarillo 9                                      13.00 unid            23.92
+36    Guantes Rojo 7                                           3.00 unid             9.19
+37    Guantes Rojo 8                                          13.00 unid             9.18
+88    Guantes Rojo 9                                          14.00 unid            23.92
+35    Guantes de nitrilo (Mant)                               66.00 unid             1.00
+38    Hipoclorito al 10%                                      72.00 unid             9.68
+39    Hipoclorito al 13% (Mant)                               20.00 unid             1.00
+40    Jabon con cloro (g)                                     43.00 unid            26.18
+42    Jabon para Alfombras 10 kg Polvo                         3.00 unid             1.00
+43    Jabon para trastes (g)                                  30.00 unid            29.00
+76    Jabón Líquido para manos Rojo (g)                       50.00 unid            24.00
+44    Jalador para Piso                                        6.00 unid             1.00
+45    Jalador para vidrios                                     4.00 unid             1.00
+79    Jerga Carpe                                             40.00 unid            12.00
+81    Lampara FLC Lineal                                      20.00 unid            67.55
+46    Limpia vidrios (g)                                      30.00 unid             1.00
+47    Limpiador multiusos (fabuloso g)                         4.00 unid             1.00
+48    Limpiador p/acero inoxidable                             1.00 unid             1.00
+49    Limpiador para madera - Pledge                          16.00 unid            37.00
+50    Limpiador para piso de madera - Bruce                    2.00 unid             1.00
+51    Limpiador para piso de madera - DU CHATEAU               2.00 unid             1.00
+52    Limpiador para pisos de madera - Alex                   13.00 unid             1.00
+94    Limpiador para vidrios Windex                            2.00 unid            45.00
+54    Masetas de mimbre (Mant)                                 7.00 unid             1.00
+55    Masetas de plastico color café (Mant)                   10.00 unid             1.00
+97    Master Trapeador                                         9.00 unid           128.00
+56    Mechudo                                                 17.00 unid             1.00
+57    Mechudo rojo                                             4.00 unid             1.00
+96    Micro Fibra                                             30.00 unid            11.00
+58    Micro Fibra Amarilla                                    40.00 unid             5.65
+59    Micro Fibra Amarilla (ch)                                5.00 unid             1.00
+60    Micro Fibra Azul                                        33.00 unid             8.69
+61    Micro Fibra Blanca                                       3.00 unid             1.00
+63    Micro Fibra Verde                                       24.00 unid             8.69
+64    Mop                                                      2.00 unid             1.00
+65    Papel Higienico (Rollo) Dalia                           33.00 unid            17.26
+66    Papel Higienico Petalo (colchón)                       294.00 unid             3.08
+67    Pastillas media luna sanitisantes                       42.00 unid             8.42
+68    Pino del Bosque                                          4.00 unid            10.29
+69    Pinol                                                   27.00 unid             8.13
+70    Recojedor metalico                                       7.00 unid             1.00
+104   Repuesto par Master Trapeador                            1.00 unid            59.00
+71    Sanitizante Biodegradable Fercom (Mant)                 65.00 unid             1.00
+73    Tapete anti salpicadura                                 12.00 unid            22.38
+74    Toalla (Rollo) PETALO                                  118.00 unid            44.35
+----------------------------------------------------------------------------------------------------
+TOTAL INGRESADO:        16529.00 unidades
+----------------------------------------------------------------------------------------------------
+
+
+
+====================================================================================================
+REPORTE 3: REQUISICIONES ENTREGADAS - PRODUCTOS DESCONTADOS DEL STOCK
+====================================================================================================
+
+Resumen consolidado POR PRODUCTO (no por requisicion)
+
+----------------------------------------------------------------------------------------------------
+LISTADO DE PRODUCTOS - CANTIDAD DESCONTADA EN REQUISICIONES
+----------------------------------------------------------------------------------------------------
+ID    PRODUCTO                                      CANTIDAD DESCONTADA  # REQUISICIONES
+----------------------------------------------------------------------------------------------------
+65    Papel Higienico (Rollo) Dalia                          549.00 unid               14
+9     Bolsa chica 20r 24x24                                  495.00 unid               29
+8     Bolsa Alta 50r 60x60                                   476.00 unid               46
+74    Toalla (Rollo) PETALO                                  229.00 unid               15
+75    Bolsa Alta 50r 60x60                                   161.00 unid               12
+67    Pastillas media luna sanitisantes                       74.00 unid               20
+47    Limpiador multiusos (fabuloso g)                        62.00 unid               56
+38    Hipoclorito al 10%                                      57.00 unid               54
+3     Ajax amonia (g)                                         50.00 unid               48
+80    Lampara Led MR-16                                       40.00 unid                2
+66    Papel Higienico Petalo (colchón)                        33.00 unid                2
+10    Bolsa chica 30r 24x24                                   30.00 unid                1
+40    Jabon con cloro (g)                                     25.50 unid               38
+81    Lampara FLC Lineal                                      25.00 unid                2
+72    Shampoo  para manos (g)                                 20.00 unid                1
+31    Fibra Verde                                             19.00 unid               18
+37    Guantes Rojo 8                                          17.00 unid               16
+53    Limpiador para serpentines (Mant)                       15.00 unid                1
+28    Fabuloso                                                14.00 unid               14
+68    Pino del Bosque                                         14.00 unid               14
+18    Cloralex                                                13.00 unid               13
+34    Guantes Amarillo 8                                      12.00 unid               11
+56    Mechudo                                                 12.00 unid               10
+76    Jabón Líquido para manos Rojo (g)                       10.00 unid                1
+46    Limpia vidrios (g)                                       9.00 unid                9
+60    Micro Fibra Azul                                         8.00 unid                8
+73    Tapete anti salpicadura                                  8.00 unid                1
+30    Fibra Negra                                              7.00 unid                7
+43    Jabon para trastes (g)                                   7.00 unid                5
+69    Pinol                                                    6.00 unid                6
+32    Franela Blanca                                           5.00 unid                3
+90    Franela Gris                                             5.00 unid                5
+89    Franela Roja                                             5.00 unid                5
+52    Limpiador para pisos de madera - Alex                    5.00 unid                2
+61    Micro Fibra Blanca                                       5.00 unid                5
+79    Jerga Carpe                                              4.00 unid                1
+83    LUM BL FLAT                                              4.00 unid                1
+82    LUM SOB TECH                                             4.00 unid                1
+63    Micro Fibra Verde                                        4.00 unid                4
+26    Escoba de mijo                                           3.00 unid                2
+17    Escoba plástico Hechicera                                3.00 unid                3
+29    Fibra Blanca                                             3.00 unid                3
+78    Guantes Amarillo 9                                       3.00 unid                2
+58    Micro Fibra Amarilla                                     3.00 unid                3
+2     Aceite lustrador para madera botella                     2.00 unid                2
+12    Bomba destapacaños                                       2.00 unid                2
+19    Cubeta Verde                                             2.00 unid                2
+92    Disco de piso Canela 19                                  2.00 unid                2
+27    Escoba plastico grande                                   2.00 unid                2
+91    Atomizador 1/2 lt                                        1.00 unid                1
+41    Desengrasante Solvoplus HP (Mant)                        1.00 unid                1
+20    Detergente en Polvo                                      1.00 unid                1
+95    Fibra para Trastes Verde con Amarillo                    1.00 unid                1
+33    Guantes Amarillo 7                                       1.00 unid                1
+36    Guantes Rojo 7                                           1.00 unid                1
+88    Guantes Rojo 9                                           1.00 unid                1
+44    Jalador para Piso                                        1.00 unid                1
+49    Limpiador para madera - Pledge                           1.00 unid                1
+94    Limpiador para vidrios Windex                            1.00 unid                1
+62    Micro Fibra Gris                                         1.00 unid                1
+----------------------------------------------------------------------------------------------------
+TOTAL DESCONTADO:         2574.50 unidades
+----------------------------------------------------------------------------------------------------
+
+
+
+====================================================================================================
+BALANCE GENERAL - POR PRODUCTO
+====================================================================================================
+
+ID    PRODUCTO                                 INICIAL         ENTREGADO       DISPONIBLE     
+----------------------------------------------------------------------------------------------------
+1     Aceite lustrador para madera atomizador          5.00           0.00           5.00
+2     Aceite lustrador para madera botella             5.00           2.00           3.00
+3     Ajax amonia (g)                                 43.00          50.00          -7.00
+4     Ajax polvo                                       5.00           0.00           5.00
+5     Alcohol en gel galon 10 (g) (Mant)              19.00           0.00          19.00
+6     Alcohol en gel galon 20 (g) (Mant)              11.00           0.00          11.00
+7     Aspiradoras (Mant)                               4.00           0.00           4.00
+91    Atomizador 1/2 lt                                9.00           1.00           8.00
+8     Bolsa Alta 50r 60x60                             0.00         476.00        -476.00
+75    Bolsa Alta 50r 60x60                          1544.00         161.00        1383.00
+9     Bolsa chica 20r 24x24                        11867.00         495.00       11372.00
+10    Bolsa chica 30r 24x24                          750.00          30.00         720.00
+11    Bolsa mediana 10r                              250.00           0.00         250.00
+12    Bomba destapacaños                               6.00           2.00           4.00
+13    Bote de basura residuos peligrosos (Mant)         7.00           0.00           7.00
+14    Botes de basura chicos                          93.00           0.00          93.00
+15    Botes de basura grandes                          7.00           0.00           7.00
+85    Cepillo Lava Vidrios                             2.00           0.00           2.00
+16    Cepillo pelo de camello (vidrios)                3.00           0.00           3.00
+103   Cepillos Lava                                    5.00           0.00           5.00
+18    Cloralex                                        42.00          13.00          29.00
+19    Cubeta Verde                                     3.00           2.00           1.00
+98    Cuñas de 3 Pulgadas                              0.00           0.00           0.00
+41    Desengrasante Solvoplus HP (Mant)               19.00           1.00          18.00
+20    Detergente en Polvo                              1.00           1.00           0.00
+21    Disco Bonet Blanco                               1.00           0.00           1.00
+22    Disco Bonet Canela                               0.00           0.00           0.00
+23    Disco Bonet Negro                                3.00           0.00           3.00
+24    Disco Bonet Verde                                9.00           0.00           9.00
+87    Disco Bonette 19                                 6.00           0.00           6.00
+86    Disco Melamina 20                                0.00           0.00           0.00
+93    Disco de piso Azul 19                            5.00           0.00           5.00
+92    Disco de piso Canela 19                          4.00           2.00           2.00
+100   Dispensador de Jabón                             2.00           0.00           2.00
+102   Dispensador de Papel Jumbo                       2.00           0.00           2.00
+101   Dispensador de Toalla                            2.00           0.00           2.00
+25    Easy off                                         4.00           0.00           4.00
+26    Escoba de mijo                                  20.00           3.00          17.00
+27    Escoba plastico grande                           0.00           2.00          -2.00
+17    Escoba plástico Hechicera                       14.00           3.00          11.00
+99    Espátula Flexible de 2 pulgadas                  0.00           0.00           0.00
+28    Fabuloso                                        29.00          14.00          15.00
+77    Fabuloso Concentrado (g)                        53.00           0.00          53.00
+29    Fibra Blanca                                    83.00           3.00          80.00
+30    Fibra Negra                                     83.00           7.00          76.00
+31    Fibra Verde                                     68.00          19.00          49.00
+95    Fibra para Trastes Verde con Amarillo            8.00           1.00           7.00
+32    Franela Blanca                                  35.00           5.00          30.00
+90    Franela Gris                                    25.00           5.00          20.00
+89    Franela Roja                                    25.00           5.00          20.00
+33    Guantes Amarillo 7                              54.00           1.00          53.00
+34    Guantes Amarillo 8                              40.00          12.00          28.00
+78    Guantes Amarillo 9                              13.00           3.00          10.00
+36    Guantes Rojo 7                                   3.00           1.00           2.00
+37    Guantes Rojo 8                                  13.00          17.00          -4.00
+88    Guantes Rojo 9                                  14.00           1.00          13.00
+35    Guantes de nitrilo (Mant)                       66.00           0.00          66.00
+38    Hipoclorito al 10%                              72.00          57.00          15.00
+39    Hipoclorito al 13% (Mant)                       20.00           0.00          20.00
+40    Jabon con cloro (g)                             43.00          25.50          17.50
+42    Jabon para Alfombras 10 kg Polvo                 3.00           0.00           3.00
+43    Jabon para trastes (g)                          30.00           7.00          23.00
+76    Jabón Líquido para manos Rojo (g)               50.00          10.00          40.00
+44    Jalador para Piso                                6.00           1.00           5.00
+45    Jalador para vidrios                             4.00           0.00           4.00
+79    Jerga Carpe                                     40.00           4.00          36.00
+83    LUM BL FLAT                                      0.00           4.00          -4.00
+82    LUM SOB TECH                                     0.00           4.00          -4.00
+81    Lampara FLC Lineal                              20.00          25.00          -5.00
+84    Lampara Led Illux TL-1530                        0.00           0.00           0.00
+80    Lampara Led MR-16                                0.00          40.00         -40.00
+46    Limpia vidrios (g)                              30.00           9.00          21.00
+47    Limpiador multiusos (fabuloso g)                 4.00          62.00         -58.00
+48    Limpiador p/acero inoxidable                     1.00           0.00           1.00
+49    Limpiador para madera - Pledge                  16.00           1.00          15.00
+50    Limpiador para piso de madera - Bruce            2.00           0.00           2.00
+51    Limpiador para piso de madera - DU CHATEAU         2.00           0.00           2.00
+52    Limpiador para pisos de madera - Alex           13.00           5.00           8.00
+53    Limpiador para serpentines (Mant)                0.00          15.00         -15.00
+94    Limpiador para vidrios Windex                    2.00           1.00           1.00
+54    Masetas de mimbre (Mant)                         7.00           0.00           7.00
+55    Masetas de plastico color café (Mant)           10.00           0.00          10.00
+97    Master Trapeador                                 9.00           0.00           9.00
+56    Mechudo                                         17.00          12.00           5.00
+57    Mechudo rojo                                     4.00           0.00           4.00
+96    Micro Fibra                                     30.00           0.00          30.00
+58    Micro Fibra Amarilla                            40.00           3.00          37.00
+59    Micro Fibra Amarilla (ch)                        5.00           0.00           5.00
+60    Micro Fibra Azul                                33.00           8.00          25.00
+61    Micro Fibra Blanca                               3.00           5.00          -2.00
+62    Micro Fibra Gris                                 0.00           1.00          -1.00
+63    Micro Fibra Verde                               24.00           4.00          20.00
+64    Mop                                              2.00           0.00           2.00
+65    Papel Higienico (Rollo) Dalia                   33.00         549.00        -516.00
+66    Papel Higienico Petalo (colchón)               294.00          33.00         261.00
+67    Pastillas media luna sanitisantes               42.00          74.00         -32.00
+68    Pino del Bosque                                  4.00          14.00         -10.00
+69    Pinol                                           27.00           6.00          21.00
+70    Recojedor metalico                               7.00           0.00           7.00
+104   Repuesto par Master Trapeador                    1.00           0.00           1.00
+71    Sanitizante Biodegradable Fercom (Mant)         65.00           0.00          65.00
+72    Shampoo  para manos (g)                          0.00          20.00         -20.00
+73    Tapete anti salpicadura                         12.00           8.00           4.00
+74    Toalla (Rollo) PETALO                          118.00         229.00        -111.00
+----------------------------------------------------------------------------------------------------
+TOTAL                                                16529.00        2574.50       13954.50
+----------------------------------------------------------------------------------------------------
+
+VALIDACION: Inicial = Entregado + Disponible
+  16529.00 = 2574.50 + 13954.50
+  Balance: 0.00
+  STATUS: CORRECTO
+
+
+
+====================================================================================================
+PRODUCTOS SIN MOVIMIENTO EN REQUISICIONES
+====================================================================================================
+
+44 productos sin entregas:
+
+  Aceite lustrador para madera atomizador                  5.00 unidades en stock
+  Ajax polvo                                               5.00 unidades en stock
+  Alcohol en gel galon 10 (g) (Mant)                      19.00 unidades en stock
+  Alcohol en gel galon 20 (g) (Mant)                      11.00 unidades en stock
+  Aspiradoras (Mant)                                       4.00 unidades en stock
+  Bolsa mediana 10r                                      250.00 unidades en stock
+  Bote de basura residuos peligrosos (Mant)                7.00 unidades en stock
+  Botes de basura chicos                                  93.00 unidades en stock
+  Botes de basura grandes                                  7.00 unidades en stock
+  Cepillo Lava Vidrios                                     2.00 unidades en stock
+  Cepillo pelo de camello (vidrios)                        3.00 unidades en stock
+  Cepillos Lava                                            5.00 unidades en stock
+  Cuñas de 3 Pulgadas                                      0.00 unidades en stock
+  Disco Bonet Blanco                                       1.00 unidades en stock
+  Disco Bonet Canela                                       0.00 unidades en stock
+  Disco Bonet Negro                                        3.00 unidades en stock
+  Disco Bonet Verde                                        9.00 unidades en stock
+  Disco Bonette 19                                         6.00 unidades en stock
+  Disco Melamina 20                                        0.00 unidades en stock
+  Disco de piso Azul 19                                    5.00 unidades en stock
+  Dispensador de Jabón                                     2.00 unidades en stock
+  Dispensador de Papel Jumbo                               2.00 unidades en stock
+  Dispensador de Toalla                                    2.00 unidades en stock
+  Easy off                                                 4.00 unidades en stock
+  Espátula Flexible de 2 pulgadas                          0.00 unidades en stock
+  Fabuloso Concentrado (g)                                53.00 unidades en stock
+  Guantes de nitrilo (Mant)                               66.00 unidades en stock
+  Hipoclorito al 13% (Mant)                               20.00 unidades en stock
+  Jabon para Alfombras 10 kg Polvo                         3.00 unidades en stock
+  Jalador para vidrios                                     4.00 unidades en stock
+  Lampara Led Illux TL-1530                                0.00 unidades en stock
+  Limpiador p/acero inoxidable                             1.00 unidades en stock
+  Limpiador para piso de madera - Bruce                    2.00 unidades en stock
+  Limpiador para piso de madera - DU CHATEAU               2.00 unidades en stock
+  Masetas de mimbre (Mant)                                 7.00 unidades en stock
+  Masetas de plastico color café (Mant)                   10.00 unidades en stock
+  Master Trapeador                                         9.00 unidades en stock
+  Mechudo rojo                                             4.00 unidades en stock
+  Micro Fibra                                             30.00 unidades en stock
+  Micro Fibra Amarilla (ch)                                5.00 unidades en stock
+  Mop                                                      2.00 unidades en stock
+  Recojedor metalico                                       7.00 unidades en stock
+  Repuesto par Master Trapeador                            1.00 unidades en stock
+  Sanitizante Biodegradable Fercom (Mant)                 65.00 unidades en stock
+
+
+====================================================================================================
+FIN DEL REPORTE
+====================================================================================================

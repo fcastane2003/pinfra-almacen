@@ -1,0 +1,13 @@
+"""
+Blueprint de acceso para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+acceso_bp = Blueprint("acceso", __name__)
+
+
+@acceso_bp.route("/acceso")
+def mostrar_acceso():
+    # Aquí iría la lógica para mostrar acceso
+    return render_template("acceso/listar.html")

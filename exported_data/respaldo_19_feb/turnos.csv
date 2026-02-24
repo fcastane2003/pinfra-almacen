@@ -1,0 +1,3 @@
+nombre,hora_inicio,hora_fin,activo,id,creado_en,actualizado_en
+Matutino,07:00,15:00,1,1,2026-01-10 12:41:18.037549,2026-01-10 12:41:18.037559
+Vespertino,15:00,23:00,1,2,2026-01-10 12:41:18.045810,2026-01-10 12:41:18.045818

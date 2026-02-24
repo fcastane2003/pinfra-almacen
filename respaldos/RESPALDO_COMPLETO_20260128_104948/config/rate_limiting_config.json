@@ -1,0 +1,39 @@
+{
+  "2fa_endpoints": {
+    "enable_2fa": {
+      "per_ip": 20,
+      "per_user": 5,
+      "lockout_threshold": 3,
+      "lockout_duration_minutes": 10
+    },
+    "verify_totp": {
+      "per_ip": 30,
+      "per_user": 10,
+      "lockout_threshold": 5,
+      "lockout_duration_minutes": 15
+    },
+    "verify_login": {
+      "per_ip": 30,
+      "per_user": 10,
+      "lockout_threshold": 5,
+      "lockout_duration_minutes": 15
+    },
+    "status": {
+      "per_ip": 60,
+      "per_user": 20,
+      "lockout_threshold": null
+    },
+    "disable_2fa": {
+      "per_ip": 10,
+      "per_user": 5,
+      "lockout_threshold": 3,
+      "lockout_duration_minutes": 10
+    },
+    "recovery_codes": {
+      "per_ip": 10,
+      "per_user": 3,
+      "lockout_threshold": 3,
+      "lockout_duration_minutes": 10
+    }
+  }
+}

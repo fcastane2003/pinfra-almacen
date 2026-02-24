@@ -1,0 +1,993 @@
+{% extends "base.html" %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+
+
+{% block title %}Almacén PINFRA{% endblock %}
+
+
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" style="border-bottom: 3px solid #0066CC;">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/dashboard" style="font-weight: 700; color: #003366;">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="50" height="50" class="me-2 logo-circular">
+
+            <span style="color: #003366; font-size: 1.3rem;">Almacén PINFRA</span>
+
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <span class="nav-link" style="color: #003366;"><i class="fas fa-user-circle me-1"></i> <span id="usuarioNombre"></span></span>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <button class="btn btn-outline-primary btn-sm ms-2" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<div class="container-fluid" style="background-color: #f5f7fa; min-height: 100vh;">
+
+    <!-- Bienvenida -->
+
+    <div class="row mt-5 mb-5">
+
+        <div class="col-12">
+
+            <div class="card dashboard-welcome-card" style="border: none; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #0066CC 0%, #004499 100%); box-shadow: 0 8px 24px rgba(0,102,204,0.2);">
+
+                <div class="card-body text-center text-white py-5 px-4">
+
+                    <h2 class="mb-3" style="font-weight: 700; font-size: 2rem;"><i class="fas fa-chart-line me-2"></i><span id="mensajeBienvenida">Bienvenido al Almacén PINFRA</span></h2>
+
+                    <p class="mb-0 lead" style="font-size: 1.1rem; opacity: 0.95;">Sistema Integral de Gestión de Inventario</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Estadísticas Principales -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card h-100" style="border-left: 4px solid #003366; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-boxes" style="font-size: 2.5rem; color: #003366;"></i>
+
+                    <h6 class="card-title mt-3 mb-2" style="color: #666;">Total Productos</h6>
+
+                    <h3 id="totalProductos" style="color: #003366; font-weight: bold;">0</h3>
+
+                    <small class="text-muted">En inventario</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card h-100" style="border-left: 4px solid #FFC107; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; color: #FFC107;"></i>
+
+                    <h6 class="card-title mt-3 mb-2" style="color: #666;">Stock Bajo</h6>
+
+                    <h3 id="stockBajo" style="color: #FFC107; font-weight: bold;">0</h3>
+
+                    <small class="text-muted">Requieren reorden</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card h-100" style="border-left: 4px solid #28A745; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-clipboard-check" style="font-size: 2.5rem; color: #28A745;"></i>
+
+                    <h6 class="card-title mt-3 mb-2" style="color: #666;">Requisiciones</h6>
+
+                    <h3 id="requisiciones" style="color: #28A745; font-weight: bold;">0</h3>
+
+                    <small class="text-muted">Activas</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+
+            <div class="card h-100" style="border-left: 4px solid #17A2B8; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-users" style="font-size: 2.5rem; color: #17A2B8;"></i>
+
+                    <h6 class="card-title mt-3 mb-2" style="color: #666;">Usuarios</h6>
+
+                    <h3 id="usuarios" style="color: #17A2B8; font-weight: bold;">0</h3>
+
+                    <small class="text-muted">Sistema</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Filtros Dashboard -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-2">
+            <label for="filtroFecha" class="form-label">Fecha desde:</label>
+            <input type="date" id="filtroFecha" class="form-control" />
+        </div>
+        <div class="col-lg-3 col-md-6 mb-2">
+            <label for="filtroArea" class="form-label">Área:</label>
+            <select id="filtroArea" class="form-select">
+                <option value="">Todas</option>
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-2">
+            <label for="filtroUsuario" class="form-label">Usuario:</label>
+            <select id="filtroUsuario" class="form-select">
+                <option value="">Todos</option>
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-2 d-flex align-items-end">
+            <button class="btn btn-primary w-100" onclick="cargarKPIs()"><i class="fas fa-filter me-1"></i>Aplicar Filtros</button>
+        </div>
+    </div>
+    <!-- Gráficas de KPIs -->
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title" style="color: #003366; font-weight: 600;">Rotación de Inventario (Top 10)</h6>
+                    <canvas id="graficaRotacion" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-title" style="color: #003366; font-weight: 600;">Requisiciones por Estado</h6>
+                    <canvas id="graficaRequisiciones" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Módulos Principales - Grid Cards -->
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+
+    <div class="row mb-4 mt-5">
+
+        <div class="col-12">
+
+            <h4 style="color: #003366; margin-bottom: 2rem; font-weight: 700;"><i class="fas fa-cube me-2"></i>Módulos del Sistema</h4>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="row g-4 mb-5">
+
+        <!-- Inventario -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="inventario">
+
+            <a href="/inventario" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,51,102,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(0,51,102,0.05) 0%, rgba(0,102,204,0.05) 100%);">
+
+                        <div style="font-size: 3rem; color: #003366; margin-bottom: 1rem;">
+
+                            <i class="fas fa-warehouse"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #003366; font-weight: 700; margin-bottom: 0.5rem;">Inventario</h5>
+
+                        <p class="text-muted small mb-3">Gestión de productos y stock</p>
+
+                        <span class="badge bg-primary" style="background-color: #0066CC !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Requisiciones -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="requisiciones">
+
+            <a href="/requisiciones" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(40,167,69,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(40,167,69,0.05) 0%, rgba(40,167,69,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #28A745; margin-bottom: 1rem;">
+
+                            <i class="fas fa-list-check"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #28A745; font-weight: 700; margin-bottom: 0.5rem;">Requisiciones</h5>
+
+                        <p class="text-muted small mb-3">Crear y aprobar requisiciones</p>
+
+                        <span class="badge" style="background-color: #28A745 !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Compras -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="compras">
+
+            <a href="/compras" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(255,193,7,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(255,193,7,0.05) 0%, rgba(255,193,7,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #FFC107; margin-bottom: 1rem;">
+
+                            <i class="fas fa-shopping-cart"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #FFC107; font-weight: 700; margin-bottom: 0.5rem;">Compras</h5>
+
+                        <p class="text-muted small mb-3">Órdenes de compra y proveedores</p>
+
+                        <span class="badge" style="background-color: #FFC107 !important; color: #333;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Proveedores -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="proveedores">
+
+            <a href="/proveedores" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,51,102,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(0,51,102,0.05) 0%, rgba(0,102,204,0.05) 100%);">
+
+                        <div style="font-size: 3rem; color: #003366; margin-bottom: 1rem;">
+
+                            <i class="fas fa-handshake"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #003366; font-weight: 700; margin-bottom: 0.5rem;">Proveedores</h5>
+
+                        <p class="text-muted small mb-3">Gestión de proveedores y contactos</p>
+
+                        <span class="badge bg-primary" style="background-color: #0066CC !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Reportes -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="reportes">
+
+            <a href="/reportes" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(23,162,184,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(23,162,184,0.05) 0%, rgba(23,162,184,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #17A2B8; margin-bottom: 1rem;">
+
+                            <i class="fas fa-chart-bar"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #17A2B8; font-weight: 700; margin-bottom: 0.5rem;">Reportes</h5>
+
+                        <p class="text-muted small mb-3">Análisis e informes del sistema</p>
+
+                        <span class="badge" style="background-color: #17A2B8 !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Usuarios -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="usuarios">
+
+            <a href="/usuarios" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(220,53,69,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(220,53,69,0.05) 0%, rgba(220,53,69,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #DC3545; margin-bottom: 1rem;">
+
+                            <i class="fas fa-user-tie"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #DC3545; font-weight: 700; margin-bottom: 0.5rem;">Usuarios</h5>
+
+                        <p class="text-muted small mb-3">Gestión de cuentas y permisos</p>
+
+                        <span class="badge bg-danger">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Permisos -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="permisos">
+
+            <a href="/permisos" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(220,53,69,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(220,53,69,0.05) 0%, rgba(220,53,69,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #DC3545; margin-bottom: 1rem;">
+
+                            <i class="fas fa-lock"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #DC3545; font-weight: 700; margin-bottom: 0.5rem;">Permisos</h5>
+
+                        <p class="text-muted small mb-3">Control de accesos y roles</p>
+
+                        <span class="badge bg-danger">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Configuración -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="configuracion">
+
+            <a href="/configuracion" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(108,117,125,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(108,117,125,0.05) 0%, rgba(108,117,125,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #6C757D; margin-bottom: 1rem;">
+
+                            <i class="fas fa-cog"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #6C757D; font-weight: 700; margin-bottom: 0.5rem;">Configuración</h5>
+
+                        <p class="text-muted small mb-3">Parámetros del sistema y auditoría</p>
+
+                        <span class="badge" style="background-color: #6C757D !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- IA -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="ia">
+
+            <a href="/ia" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(102,16,242,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(102,16,242,0.05) 0%, rgba(102,16,242,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #6610F2; margin-bottom: 1rem;">
+
+                            <i class="fas fa-brain"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #6610F2; font-weight: 700; margin-bottom: 0.5rem;">IA</h5>
+
+                        <p class="text-muted small mb-3">Inteligencia artificial y análisis</p>
+
+                        <span class="badge" style="background-color: #6610F2 !important;">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- Alertas y Recomendaciones -->
+
+        <div class="col-lg-4 col-md-6 col-sm-12" data-modulo="alertas">
+
+            <a href="/alertas-recomendaciones" class="text-decoration-none">
+
+                <div class="card h-100 module-card" style="border: none; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(220,53,69,0.1);">
+
+                    <div class="card-body text-center py-5" style="background: linear-gradient(135deg, rgba(220,53,69,0.05) 0%, rgba(220,53,69,0.08) 100%);">
+
+                        <div style="font-size: 3rem; color: #DC3545; margin-bottom: 1rem;">
+
+                            <i class="fas fa-bell"></i>
+
+                        </div>
+
+                        <h5 class="card-title" style="color: #DC3545; font-weight: 700; margin-bottom: 0.5rem;">Alertas</h5>
+
+                        <p class="text-muted small mb-3">Notificaciones y recomendaciones IA</p>
+
+                        <span class="badge bg-danger">Acceder →</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+    <!-- Pie de página -->
+
+    <div class="row mt-5 mb-4">
+
+        <div class="col-12">
+
+            <div class="card bg-light" style="border: none; border-top: 2px solid #003366;">
+
+                <div class="card-body text-center text-muted py-3">
+
+                    <p class="mb-0"><i class="fas fa-info-circle"></i> Sistema de Gestión de Almacén PINFRA v2.0 - © 2025</p>
+
+                    <small>Todos los derechos reservados</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<style>
+
+.module-card {
+
+    transition: all 0.3s ease !important;
+
+    cursor: pointer;
+
+}
+
+
+
+.module-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15) !important;
+
+}
+
+
+
+.card {
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
+
+}
+
+
+
+a.module-card-scroll:hover {
+
+    text-decoration: none;
+
+}
+
+
+
+a.module-card-scroll:hover .card {
+
+    transform: translateY(-8px) scale(1.02);
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25) !important;
+
+}
+
+
+
+/* Animación de carga */
+
+@keyframes fadeInUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+
+.stat-card {
+
+    animation: fadeInUp 0.6s ease-out forwards;
+
+}
+
+
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+
+
+.module-card-scroll {
+
+    animation: fadeInUp 0.6s ease-out forwards;
+
+}
+
+
+
+.module-card-scroll:nth-child(1) { animation-delay: 0.2s; }
+
+.module-card-scroll:nth-child(2) { animation-delay: 0.3s; }
+
+.module-card-scroll:nth-child(3) { animation-delay: 0.4s; }
+
+.module-card-scroll:nth-child(4) { animation-delay: 0.5s; }
+
+.module-card-scroll:nth-child(5) { animation-delay: 0.6s; }
+
+.module-card-scroll:nth-child(6) { animation-delay: 0.7s; }
+
+
+
+/* Smooth scrolling */
+
+.modules-scroll-container {
+
+    scroll-behavior: smooth;
+
+}
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+</style>
+
+
+
+<script>
+
+// Si viene token en la URL, guardarlo en localStorage
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const tokenFromUrl = urlParams.get('token');
+
+if (tokenFromUrl) {
+
+    localStorage.setItem('token', tokenFromUrl);
+
+    // Limpiar la URL del token por seguridad
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+}
+
+
+
+// Cargar datos del usuario
+
+const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+if (usuario) {
+
+    document.getElementById('usuarioNombre').textContent = usuario.nombre;
+
+    // Personalizar mensaje de bienvenida
+
+    const mensajeBienvenida = document.getElementById('mensajeBienvenida');
+
+    if (mensajeBienvenida) {
+
+        const saludoTiempo = obtenerSaludoSegunHora();
+
+        mensajeBienvenida.textContent = `${saludoTiempo}, ${usuario.nombre}`;
+
+    }
+
+} else {
+
+    window.location.href = '/';
+
+}
+
+
+
+// Agregar token a todos los enlaces de módulos
+
+function agregarTokenAEnlaces() {
+
+    const token = localStorage.getItem('token');
+
+    if (!token) return;
+
+    
+
+    const enlaces = document.querySelectorAll('a[href^="/"]');
+
+    enlaces.forEach(enlace => {
+
+        const href = enlace.getAttribute('href');
+
+        // Evitar agregar token a rutas públicas
+
+        if (href === '/' || href === '/login') return;
+
+        // Evitar agregar token si ya tiene
+
+        if (href.includes('token=')) return;
+
+        
+
+        const nuevoHref = href.includes('?') 
+
+            ? `${href}&token=${token}`
+
+            : `${href}?token=${token}`;
+
+        enlace.setAttribute('href', nuevoHref);
+
+    });
+
+}
+
+
+
+// Ejecutar al cargar
+
+agregarTokenAEnlaces();
+
+
+
+// Función para obtener saludo según la hora del día
+
+function obtenerSaludoSegunHora() {
+
+    const hora = new Date().getHours();
+
+    if (hora >= 5 && hora < 12) {
+
+        return '¡Buenos días!';
+
+    } else if (hora >= 12 && hora < 18) {
+
+        return '¡Buenas tardes!';
+
+    } else {
+
+        return '¡Buenas noches!';
+
+    }
+
+}
+
+
+
+// Cargar estadísticas desde la API
+
+async function loadDashboardStats() {
+
+    try {
+
+        const token = localStorage.getItem('token');
+
+        console.log('📊 Token en localStorage:', token ? token.substring(0, 20) + '...' : 'VACÍO');
+
+        
+
+        const headers = {
+
+            'Content-Type': 'application/json',
+
+            'Authorization': `Bearer ${token}`
+
+        };
+
+
+
+        console.log('📍 Cargando estadísticas con headers:', Object.keys(headers));
+
+        
+
+        const [invResp, reqResp, usuResp] = await Promise.all([
+
+            fetch('/api/inventario/estadisticas', { headers }),
+
+            fetch('/api/requisiciones/estadisticas', { headers }),
+
+            fetch('/api/usuarios/usuarios', { headers })
+
+        ]);
+
+
+
+        console.log('📊 Respuestas: inventario=' + invResp.status + ', requisiciones=' + reqResp.status + ', usuarios=' + usuResp.status);
+
+
+
+        if (invResp.ok) {
+
+            const invData = await invResp.json();
+
+            document.getElementById('totalProductos').textContent = invData.total_productos || '0';
+
+            document.getElementById('stockBajo').textContent = invData.stock_bajo || '0';
+
+        }
+
+
+
+        if (reqResp.ok) {
+
+            const reqData = await reqResp.json();
+
+            document.getElementById('requisiciones').textContent = reqData.total_requisiciones || '0';
+
+        }
+
+
+
+        if (usuResp.ok) {
+
+            const usuData = await usuResp.json();
+
+            document.getElementById('usuarios').textContent = usuData.total || '0';
+
+        }
+
+    } catch (error) {
+
+        console.error('Error cargando estadísticas:', error);
+
+    }
+
+}
+
+
+
+// Mejoras de interactividad para el slider
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const container = document.getElementById('modulesContainer');
+
+    
+
+    // Agregar animación de hover a los módulos - SOLO si el container existe
+
+    if (container) {
+
+        const moduleCards = container.querySelectorAll('a.module-card-scroll');
+
+        moduleCards.forEach(card => {
+
+            card.addEventListener('mouseenter', function() {
+
+                this.style.opacity = '1';
+
+            });
+
+            card.addEventListener('mouseleave', function() {
+
+                this.style.opacity = '1';
+
+            });
+
+        });
+
+    }
+
+
+
+    // Cargar estadísticas al iniciar
+
+    loadDashboardStats();
+
+
+
+    // Refrescar estadísticas cada 30 segundos
+
+    setInterval(loadDashboardStats, 30000);
+
+});
+
+
+
+// Función para cerrar sesión
+
+function logout() {
+
+    localStorage.removeItem('token');
+
+    localStorage.removeItem('refresh_token');
+
+    localStorage.removeItem('usuario');
+
+    window.location.href = '/';
+
+}
+
+</script>
+
+{% endblock %}
+

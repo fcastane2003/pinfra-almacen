@@ -1,0 +1,13 @@
+"""
+Blueprint de módulos para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+modulos_bp = Blueprint("modulos", __name__)
+
+
+@modulos_bp.route("/modulos")
+def mostrar_modulos():
+    # Aquí iría la lógica para mostrar módulos
+    return render_template("modulos/listar.html")

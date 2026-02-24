@@ -1,145 +1,160 @@
 """
-Modelos - Compras y Facturas
-Almacén PINFRA v2.0
+Modelos de compras, proveedores, facturas y precios históricos para el sistema de almacén PINFRA
 """
-from src.models.base import BaseModel, db
+
+from src.models.base import db, BaseModel
 from datetime import datetime
+from sqlalchemy.orm import synonym
+import warnings
 
 
-class Proveedor(BaseModel):
-    """Modelo de Proveedor"""
-    __tablename__ = 'proveedores'
-    
-    codigo = db.Column(db.String(20), unique=True, nullable=False)
-    nombre = db.Column(db.String(200), nullable=False)
+class Proveedor(db.Model, BaseModel):
+    __tablename__ = "proveedores"
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(100), unique=True, nullable=False)
     contacto = db.Column(db.String(100))
+    telefono = db.Column(db.String(50))
     email = db.Column(db.String(100))
-    telefono = db.Column(db.String(20))
-    cuenta_bancaria = db.Column(db.String(50))
-    terminos_pago = db.Column(db.String(50))
-    dias_entrega = db.Column(db.Integer, default=5)
-    activo = db.Column(db.Boolean, default=True)
-    
-    # Relaciones
-    ordenes_compra = db.relationship('OrdenCompra', backref='proveedor', cascade='all, delete-orphan')
+    ordenes = db.relationship("OrdenCompra", backref="proveedor", lazy=True)
 
 
-class OrdenCompra(BaseModel):
-    """Modelo de Orden de Compra"""
-    __tablename__ = 'ordenes_compra'
-    
-    numero = db.Column(db.String(50), unique=True, nullable=False)  # ORD-20241210-001
-    proveedor_id = db.Column(db.Integer, db.ForeignKey('proveedores.id'), nullable=False)
-    
-    fecha_creacion = db.Column(db.Date, nullable=False)
-    fecha_estimada_entrega = db.Column(db.Date)
-    fecha_entrega_real = db.Column(db.Date)
-    
-    estado = db.Column(db.String(20))  # Creada, Aprobada, Facturada, Completada
-    total = db.Column(db.Numeric(12, 2))
-    
-    creado_por_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
-    aprobado_por_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
-    fecha_aprobacion = db.Column(db.DateTime)
+class OrdenCompra(db.Model, BaseModel):
+    __tablename__ = "ordenes_compra"
+    id = db.Column(db.Integer, primary_key=True)
+    folio = db.Column(db.String(50), unique=True, nullable=False)
+    proveedor_id = db.Column(db.Integer, db.ForeignKey("proveedores.id"))
+    monto_total = db.Column(db.Float, default=0)
+    estado = db.Column(db.String(50), default="Pendiente")
+    creado_en = db.Column(db.DateTime, default=datetime.utcnow)
+    # Compatibilidad con código que usa `fecha_creacion`
+    fecha_creacion = synonym("creado_en")
+    # Compatibilidad: algunos módulos usan `numero` y `total`
+    numero = synonym("folio")
+    total = synonym("monto_total")
+    usuario_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"))
+    area_id = db.Column(db.Integer, db.ForeignKey("areas.id"))
+    # Relación opcional a Usuario para acceso directo si el modelo Usuario existe
+    usuario = db.relationship("Usuario", foreign_keys=[usuario_id], uselist=False)
+
+    # Compatibilidad: algunos módulos esperan `creado_por` (id del usuario que creó)
+    @property
+    def creado_por(self):
+        return self.usuario_id
+
+    productos = db.relationship("OrdenCompraDetalle", backref="orden_compra", lazy=True)
+
+    # Compatibilidad: alias `detalles` usado en partes del código
+    @property
+    def detalles(self):
+        return self.productos
+
+    # Mapeo de columna `observaciones` existente en la BD
     observaciones = db.Column(db.Text)
-    
-    # Evidencias de Orden de Compra
-    evidencia_orden_ruta = db.Column(db.String(500))  # Ruta(s) de imágenes de la OC física
-    
-    # Relaciones
-    creado_por = db.relationship('Usuario', foreign_keys=[creado_por_id], backref='ordenes_compra_creadas')
-    aprobado_por = db.relationship('Usuario', foreign_keys=[aprobado_por_id], backref='ordenes_compra_aprobadas')
-    detalles = db.relationship('OrdenCompraDetalle', backref='orden', cascade='all, delete-orphan')
 
 
-class OrdenCompraDetalle(BaseModel):
-    """Modelo de Detalle de Orden de Compra"""
-    __tablename__ = 'ordenes_compra_detalle'
-    
-    orden_compra_id = db.Column(db.Integer, db.ForeignKey('ordenes_compra.id'), nullable=False)
-    producto_id = db.Column(db.Integer, db.ForeignKey('productos.id'), nullable=False)
-    
-    cantidad = db.Column(db.Numeric(10, 2), nullable=False)
-    costo_unitario = db.Column(db.Numeric(12, 6), nullable=False)
-    
-    # Relaciones
-    producto = db.relationship('Producto', backref='ordenes_compra_detalles')
+class OrdenCompraDetalle(db.Model, BaseModel):
+    __tablename__ = "orden_compra_detalles"
+    id = db.Column(db.Integer, primary_key=True)
+    orden_compra_id = db.Column(db.Integer, db.ForeignKey("ordenes_compra.id"))
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
+    cantidad = db.Column(db.Float, nullable=False)
+    precio_unitario = db.Column(db.Float, nullable=False)
 
 
-class Factura(BaseModel):
-    """Modelo de Factura de Proveedor"""
-    __tablename__ = 'facturas'
-    
-    numero_factura = db.Column(db.String(50), unique=True, nullable=False)
-    numero_serie = db.Column(db.String(20))
-    
-    proveedor_id = db.Column(db.Integer, db.ForeignKey('proveedores.id'), nullable=False)
-    orden_compra_id = db.Column(db.Integer, db.ForeignKey('ordenes_compra.id'))
-    
-    fecha_factura = db.Column(db.Date, nullable=False)
-    fecha_recepcion = db.Column(db.Date, nullable=False)
-    total = db.Column(db.Numeric(12, 2), default=0)
-    
-    estado = db.Column(db.String(20), default='Borrador')  # Borrador, Completada, Anulada
-    procesada_inventario = db.Column(db.Boolean, default=False)
-    
-    recibido_por_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
-    observaciones = db.Column(db.Text)
-    archivo_factura_ruta = db.Column(db.String(255))
-    
-    # Evidencias de Factura (imágenes)
-    evidencia_factura_ruta = db.Column(db.String(500))  # Ruta(s) de imágenes de la factura física
-    
-    # Relaciones
-    proveedor = db.relationship('Proveedor', backref='facturas')
-    orden_compra = db.relationship('OrdenCompra', backref='facturas')
-    recibido_por = db.relationship('Usuario', backref='facturas_recibidas')
-    detalles = db.relationship('FacturaDetalle', backref='factura', cascade='all, delete-orphan')
+class Factura(db.Model, BaseModel):
+    __tablename__ = "facturas"
+    id = db.Column(db.Integer, primary_key=True)
+    folio = db.Column(db.String(50), unique=True, nullable=False)
+    orden_compra_id = db.Column(db.Integer, db.ForeignKey("ordenes_compra.id"))
+    monto_total = db.Column(db.Float, default=0)
+    estado_pago = db.Column(db.String(50), default="Pendiente")
+    fecha_emision = db.Column(db.DateTime, default=datetime.utcnow)
+    # Compatibilidad con código y consultas que usan `fecha_factura`
+    fecha_factura = synonym("fecha_emision")
+    # Compatibilidad con nombres anteriores
+    numero_factura = synonym("folio")
+    total = synonym("monto_total")
+    fecha_vencimiento = db.Column(db.DateTime)
+    detalles = db.relationship("FacturaDetalle", backref="factura", lazy=True)
+    # Relación a la orden de compra asociada (compatibilidad)
+    orden_compra = db.relationship(
+        "OrdenCompra", backref="facturas", foreign_keys=[orden_compra_id]
+    )
+
+    # Compatibilidad: exponer `proveedor` y `proveedor_id` a partir de la orden asociada
+    @property
+    def proveedor(self):
+        if self.orden_compra:
+            return self.orden_compra.proveedor
+        return None
+
+    @property
+    def proveedor_id(self):
+        if self.orden_compra:
+            return self.orden_compra.proveedor_id
+        return None
+
+    # Compatibilidad: exponer `estado` y `fecha_recepcion` esperados por serializadores antiguos
+    @property
+    def estado(self):
+        return self.estado_pago
+
+    @property
+    def fecha_recepcion(self):
+        # A falta de una columna explícita, usar la fecha de emisión como recepción
+        return self.fecha_emision
+
+    @property
+    def procesada_inventario(self):
+        # Flag de compatibilidad; si no existe en la BD asumimos False
+        return False
+
+    @property
+    def observaciones(self):
+        # Compatibilidad: devolver cadena vacía si no existe la columna
+        return ""
+
+    # Normalización: exponer `estado_pago` como nombre canónico y mantener `estado`
+    # como alias con aviso deprecatorio.
+    @property
+    def estado_pago_alias(self):
+        warnings.warn(
+            "`Factura.estado` está deprecado; use `estado_pago`.", DeprecationWarning
+        )
+        return self.estado_pago
+
+    @estado_pago_alias.setter
+    def estado_pago_alias(self, value):
+        warnings.warn(
+            "`Factura.estado` está deprecado; use `estado_pago`.", DeprecationWarning
+        )
+        self.estado_pago = value
+
+    @property
+    def recibido_por(self):
+        # Compatibilidad: id/usuario que recibió la factura; devolver None si no existe
+        return None
 
 
-class FacturaDetalle(BaseModel):
-    """Modelo de Detalle de Factura"""
-    __tablename__ = 'facturas_detalle'
-    
-    factura_id = db.Column(db.Integer, db.ForeignKey('facturas.id'), nullable=False)
-    producto_id = db.Column(db.Integer, db.ForeignKey('productos.id'), nullable=False)
-    
-    cantidad = db.Column(db.Numeric(10, 2), nullable=False)
-    precio_unitario = db.Column(db.Numeric(10, 2), nullable=False)
-    monto = db.Column(db.Numeric(10, 2), default=0)
-    
-    estado = db.Column(db.String(20), default='Recibido')  # Recibido, Parcial, Pendiente
-    observaciones = db.Column(db.Text)
-    
-    # Relaciones
-    producto = db.relationship('Producto', backref='facturas_detalles')
-    
-    def calcular_monto(self):
-        """Calcula monto automáticamente"""
-        self.monto = float(self.cantidad) * float(self.precio_unitario)
-        return float(self.monto)
+class FacturaDetalle(db.Model, BaseModel):
+    __tablename__ = "factura_detalles"
+    id = db.Column(db.Integer, primary_key=True)
+    factura_id = db.Column(db.Integer, db.ForeignKey("facturas.id"))
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
+    cantidad = db.Column(db.Float, nullable=False)
+    precio_unitario = db.Column(db.Float, nullable=False)
 
 
-class MovimientoInventario(BaseModel):
-    """Modelo de Movimiento de Inventario - IMPORTADO DE INVENTARIO"""
-    # Este modelo ya existe en src/models/inventario.py
-    # No se redefine aquí para evitar conflictos
+class PrecioHistorico(db.Model, BaseModel):
+    __tablename__ = "precios_historicos"
+    id = db.Column(db.Integer, primary_key=True)
+    producto_id = db.Column(db.Integer, db.ForeignKey("productos.id"))
+    proveedor_id = db.Column(db.Integer, db.ForeignKey("proveedores.id"))
+    precio = db.Column(db.Float, nullable=False)
+    fecha = db.Column(db.DateTime, default=datetime.utcnow)
 
-
-class PrecioHistorico(BaseModel):
-    """Modelo de Histórico de Precios"""
-    __tablename__ = 'precios_historico'
-    
-    producto_id = db.Column(db.Integer, db.ForeignKey('productos.id'), nullable=False)
-    proveedor_id = db.Column(db.Integer, db.ForeignKey('proveedores.id'))
-    
-    costo_unitario = db.Column(db.Numeric(10, 2), nullable=False)
-    fecha_cambio = db.Column(db.Date, nullable=False)
-    
-    usuario_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
-    motivo = db.Column(db.String(255))
-    
-    # Relaciones
-    producto = db.relationship('Producto', backref='precios_historico')
-    proveedor = db.relationship('Proveedor', backref='precios_historico')
-    usuario = db.relationship('Usuario', backref='cambios_precio')
+    evidencia_factura_ruta = db.Column(
+        db.String(500)
+    )  # Ruta(s) de imágenes de la factura física
+    # Relaciones mínimas (evitar relaciones sin claves foráneas definidas)
+    proveedor = db.relationship("Proveedor", backref="precios_historicos")

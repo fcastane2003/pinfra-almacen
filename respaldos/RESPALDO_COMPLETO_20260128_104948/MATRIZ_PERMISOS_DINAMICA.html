@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Permisos - Almacén PINFRA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2em;
+        }
+
+        .header-info {
+            text-align: right;
+        }
+
+        .user-info {
+            background: #f0f4ff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .user-info p {
+            color: #555;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .user-info .label {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .user-info .role-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 8px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"], input[type="number"], select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: #6c757d;
+        }
+
+        button.secondary:hover {
+            background: #5a6268;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f5c6cb;
+            display: none;
+        }
+
+        .error.active {
+            display: block;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c3e6cb;
+            display: none;
+        }
+
+        .success.active {
+            display: block;
+        }
+
+        .matriz-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            border: 1px solid #ddd;
+        }
+
+        th.modulo-header {
+            text-align: left;
+            min-width: 200px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        td.modulo-cell {
+            text-align: left;
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modulo-icon {
+            font-size: 1.3em;
+        }
+
+        .checkbox-cell {
+            background: white;
+        }
+
+        .checkbox-cell.permitido {
+            background: #d4edda;
+        }
+
+        .checkbox-cell.denegado {
+            background: #f8d7da;
+        }
+
+        .permission-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .permission-indicator.permitido {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .permission-indicator.denegado {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        tbody tr:hover {
+            background: #f0f4ff;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 0.85em;
+            text-align: center;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8em;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .header-info {
+                text-align: left;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.8em;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>📊 Matriz de Permisos Dinámicos</h1>
+                <p style="color: #666; margin-top: 8px;">Cargados automáticamente desde la Base de Datos</p>
+            </div>
+            <div class="header-info" id="headerInfo">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+
+        <div class="error" id="errorMessage"></div>
+        <div class="success" id="successMessage"></div>
+
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="searchNombre" placeholder="🔍 Buscar por nombre de usuario...">
+                <button onclick="buscarPorNombre()" class="tooltip">
+                    Buscar
+                    <span class="tooltiptext">Busca un usuario por su nombre</span>
+                </button>
+                <button onclick="cargarPermisosActuales()" class="secondary tooltip">
+                    Mi Rol
+                    <span class="tooltiptext">Ver mis permisos actuales</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Cargando permisos desde la Base de Datos...</p>
+        </div>
+
+        <div class="matriz-container" id="matrizContainer">
+            <!-- Se llenará dinámicamente -->
+        </div>
+
+        <div class="stats" id="stats">
+            <!-- Se llenará dinámicamente -->
+        </div>
+
+        <div class="footer">
+            <p>Sistema de Gestión de Permisos - Almacén PINFRA | Datos sincronizados con Base de Datos en tiempo real</p>
+            <p id="timestamp"></p>
+        </div>
+    </div>
+
+    <script>
+        // Configuración
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const TOKEN = localStorage.getItem('token') || '';
+
+        // Estados
+        let usuarioActual = null;
+        let matrizActual = null;
+
+        // Mapeo de módulos con iconos
+        const MODULOS_INFO = {
+            'ordenes_compra': { icono: '📋', nombre: 'Órdenes de Compra' },
+            'requisiciones': { icono: '📝', nombre: 'Requisiciones' },
+            'inventario': { icono: '📦', nombre: 'Inventario' },
+            'reportes': { icono: '📊', nombre: 'Reportes' },
+            'usuarios': { icono: '👥', nombre: 'Gestión de Usuarios' },
+            'permisos': { icono: '🔐', nombre: 'Gestión de Permisos' }
+        };
+
+        // Mapeo de acciones con símbolos
+        const ACCIONES_INFO = {
+            'crear': '➕',
+            'leer': '👁️',
+            'editar': '✏️',
+            'eliminar': '🗑️',
+            'validar': '✅',
+            'aprobar': '👍',
+            'confirmar_recepcion': '📥',
+            'registrar_entrega': '📦',
+            'cambiar_rol': '🔄'
+        };
+
+        /**
+         * Carga los permisos del usuario actual
+         */
+        async function cargarPermisosActuales() {
+            mostrarLoading(true);
+            limpiarMensajes();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/permisos/permisos-usuario-actual`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${TOKEN}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error ${response.status}: ${response.statusText}`);
+                }
+
+                const datos = await response.json();
+                usuarioActual = datos.usuario;
+                matrizActual = datos.matriz;
+
+                mostrarMatriz(datos);
+                mostrarExito('✅ Permisos cargados exitosamente desde la Base de Datos');
+
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError(`Error al cargar permisos: ${error.message}`);
+            } finally {
+                mostrarLoading(false);
+            }
+        }
+
+        /**
+         * Busca un usuario por nombre
+         */
+        async function buscarPorNombre() {
+            const nombre = document.getElementById('searchNombre').value.trim();
+
+            if (!nombre) {
+                mostrarError('Por favor ingresa un nombre de usuario');
+                return;
+            }
+
+            mostrarLoading(true);
+            limpiarMensajes();
+
+            try {
+                // Primero buscar el usuario
+                const searchResponse = await fetch(`${API_BASE_URL}/usuarios/buscar?nombre=${nombre}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${TOKEN}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!searchResponse.ok) {
+                    throw new Error('Usuario no encontrado');
+                }
+
+                const usuarios = await searchResponse.json();
+                
+                if (usuarios.length === 0) {
+                    mostrarError('No se encontró ningún usuario con ese nombre');
+                    return;
+                }
+
+                const usuario = usuarios[0]; // Tomar el primer resultado
+                
+                // Luego obtener sus permisos
+                const permisosResponse = await fetch(`${API_BASE_URL}/permisos/permisos-usuario/${usuario.id}/dinamica`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${TOKEN}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!permisosResponse.ok) {
+                    throw new Error('No se pudieron cargar los permisos');
+                }
+
+                const datos = await permisosResponse.json();
+                usuarioActual = datos.usuario;
+                matrizActual = datos.matriz;
+
+                mostrarMatriz(datos);
+                mostrarExito(`✅ Permisos de ${usuario.nombre} cargados desde la Base de Datos`);
+                document.getElementById('searchNombre').value = '';
+
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarError(`Error: ${error.message}`);
+            } finally {
+                mostrarLoading(false);
+            }
+        }
+
+        /**
+         * Muestra la matriz de permisos
+         */
+        function mostrarMatriz(datos) {
+            const header = document.getElementById('headerInfo');
+            const container = document.getElementById('matrizContainer');
+
+            // Actualizar información del usuario
+            header.innerHTML = `
+                <div class="user-info">
+                    <p><span class="label">Usuario:</span> ${datos.usuario.nombre}</p>
+                    <p><span class="label">Email:</span> ${datos.usuario.email}</p>
+                    <div class="role-badge">Rol: ${datos.usuario.rol}</div>
+                </div>
+            `;
+
+            // Construir tabla de permisos
+            let html = '<table>';
+            html += '<thead><tr><th class="modulo-header">Módulo</th>';
+
+            // Encabezados de acciones
+            const acciones = Object.keys(ACCIONES_INFO);
+            for (const accion of acciones) {
+                html += `<th title="${accion}">${ACCIONES_INFO[accion]}</th>`;
+            }
+            html += '</tr></thead><tbody>';
+
+            // Filas de módulos
+            let totalPermisos = 0;
+            let permisosOtorgados = 0;
+
+            for (const [moduloKey, moduloData] of Object.entries(datos.matriz)) {
+                html += '<tr>';
+                html += `<td class="modulo-cell"><span class="modulo-icon">${moduloData.icono}</span>${moduloData.nombre}</td>`;
+
+                for (const accion of acciones) {
+                    const permitido = moduloData.permisos[accion] || false;
+                    const clase = permitido ? 'permitido' : 'denegado';
+                    const simbolo = permitido ? '✓' : '—';
+                    const title = `${moduloData.nombre} > ${accion}: ${permitido ? 'Permitido' : 'Denegado'}`;
+
+                    html += `<td class="checkbox-cell ${clase}" title="${title}">`;
+                    html += `<div class="permission-indicator ${clase}">${simbolo}</div>`;
+                    html += '</td>';
+
+                    totalPermisos++;
+                    if (permitido) permisosOtorgados++;
+                }
+
+                html += '</tr>';
+            }
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+
+            // Actualizar estadísticas
+            mostrarEstadisticas(datos.usuario, totalPermisos, permisosOtorgados);
+        }
+
+        /**
+         * Muestra estadísticas
+         */
+        function mostrarEstadisticas(usuario, totalPermisos, permisosOtorgados) {
+            const stats = document.getElementById('stats');
+            const porcentaje = totalPermisos > 0 ? ((permisosOtorgados / totalPermisos) * 100).toFixed(1) : 0;
+
+            stats.innerHTML = `
+                <div class="stat-box">
+                    <h3>${permisosOtorgados}</h3>
+                    <p>Permisos Otorgados</p>
+                </div>
+                <div class="stat-box">
+                    <h3>${totalPermisos}</h3>
+                    <p>Permisos Totales</p>
+                </div>
+                <div class="stat-box">
+                    <h3>${porcentaje}%</h3>
+                    <p>Cobertura de Permisos</p>
+                </div>
+                <div class="stat-box">
+                    <h3>${usuario.rol}</h3>
+                    <p>Rol Actual</p>
+                </div>
+            `;
+
+            // Actualizar timestamp
+            document.getElementById('timestamp').textContent = 
+                `Últimalización: ${new Date().toLocaleString('es-ES')}`;
+        }
+
+        /**
+         * Utilidades de UI
+         */
+        function mostrarLoading(mostrar) {
+            const loading = document.getElementById('loading');
+            if (mostrar) {
+                loading.classList.add('active');
+            } else {
+                loading.classList.remove('active');
+            }
+        }
+
+        function mostrarError(mensaje) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = mensaje;
+            errorDiv.classList.add('active');
+        }
+
+        function mostrarExito(mensaje) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = mensaje;
+            successDiv.classList.add('active');
+            setTimeout(() => {
+                successDiv.classList.remove('active');
+            }, 4000);
+        }
+
+        function limpiarMensajes() {
+            document.getElementById('errorMessage').classList.remove('active');
+            document.getElementById('successMessage').classList.remove('active');
+        }
+
+        /**
+         * Event Listeners
+         */
+        document.getElementById('searchNombre').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                buscarPorNombre();
+            }
+        });
+
+        // Cargar permisos actuales al abrir la página
+        window.addEventListener('load', function() {
+            cargarPermisosActuales();
+        });
+    </script>
+</body>
+</html>

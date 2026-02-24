@@ -1,0 +1,135 @@
+[
+  {
+    "sku": "PROD-009",
+    "producto": "Bolsa Chica 24x24",
+    "stock_anterior": 15844.0,
+    "stock_nuevo": 14000.0,
+    "diferencia": -1844.0
+  },
+  {
+    "sku": "PROD-017",
+    "producto": "Escoba plástico Hechicera",
+    "stock_anterior": 20.0,
+    "stock_nuevo": 15.0,
+    "diferencia": -5.0
+  },
+  {
+    "sku": "PROD-018",
+    "producto": "Cloralex",
+    "stock_anterior": 64.0,
+    "stock_nuevo": 51.0,
+    "diferencia": -13.0
+  },
+  {
+    "sku": "PROD-028",
+    "producto": "Fabuloso",
+    "stock_anterior": 52.0,
+    "stock_nuevo": 39.0,
+    "diferencia": -13.0
+  },
+  {
+    "sku": "PROD-033",
+    "producto": "Guantes Amarillo 7",
+    "stock_anterior": 64.0,
+    "stock_nuevo": 59.0,
+    "diferencia": -5.0
+  },
+  {
+    "sku": "PROD-036",
+    "producto": "Guantes Rojo 7",
+    "stock_anterior": 13.0,
+    "stock_nuevo": 8.0,
+    "diferencia": -5.0
+  },
+  {
+    "sku": "PROD-037",
+    "producto": "Guantes Rojo 8",
+    "stock_anterior": 11.0,
+    "stock_nuevo": 10.0,
+    "diferencia": -1.0
+  },
+  {
+    "sku": "PROD-058",
+    "producto": "Micro Fibra Amarilla",
+    "stock_anterior": 50.0,
+    "stock_nuevo": 62.0,
+    "diferencia": 12.0
+  },
+  {
+    "sku": "PROD-059",
+    "producto": "Micro Fibra Amarilla (ch)",
+    "stock_anterior": 5.0,
+    "stock_nuevo": 4.0,
+    "diferencia": -1.0
+  },
+  {
+    "sku": "PROD-060",
+    "producto": "Micro Fibra Azul",
+    "stock_anterior": 43.0,
+    "stock_nuevo": 34.0,
+    "diferencia": -9.0
+  },
+  {
+    "sku": "PROD-063",
+    "producto": "Micro Fibra Verde",
+    "stock_anterior": 34.0,
+    "stock_nuevo": 24.0,
+    "diferencia": -10.0
+  },
+  {
+    "sku": "PROD-067",
+    "producto": "Pastillas media luna sanitisantes",
+    "stock_anterior": 242.0,
+    "stock_nuevo": 142.0,
+    "diferencia": -100.0
+  },
+  {
+    "sku": "PROD-069",
+    "producto": "Pinol",
+    "stock_anterior": 50.0,
+    "stock_nuevo": 38.0,
+    "diferencia": -12.0
+  },
+  {
+    "sku": "PROD-075",
+    "producto": "Bolsa Gde 40x48",
+    "stock_anterior": 3514.0,
+    "stock_nuevo": 2750.0,
+    "diferencia": -764.0
+  },
+  {
+    "sku": "PROD-077",
+    "producto": "Fabuloso Concentrado (g)",
+    "stock_anterior": 53.0,
+    "stock_nuevo": 50.0,
+    "diferencia": -3.0
+  },
+  {
+    "sku": "PROD-078",
+    "producto": "Guantes Amarillo 9",
+    "stock_anterior": 13.0,
+    "stock_nuevo": 14.0,
+    "diferencia": 1.0
+  },
+  {
+    "sku": "PROD-079",
+    "producto": "Jerga Carpe",
+    "stock_anterior": 90.0,
+    "stock_nuevo": 71.0,
+    "diferencia": -19.0
+  },
+  {
+    "sku": "PROD-091",
+    "producto": "Atomizador 1/2 lt",
+    "stock_anterior": 29.0,
+    "stock_nuevo": 19.0,
+    "diferencia": -10.0
+  },
+  {
+    "sku": "PROD-096",
+    "producto": "Micro Fibra",
+    "stock_anterior": 30.0,
+    "stock_nuevo": 10.0,
+    "diferencia": -20.0
+  }
+]

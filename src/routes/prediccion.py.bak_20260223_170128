@@ -1,0 +1,13 @@
+"""
+Blueprint de predicción para el sistema de almacén PINFRA
+"""
+
+from flask import Blueprint, render_template
+
+prediccion_bp = Blueprint("prediccion", __name__)
+
+
+@prediccion_bp.route("/prediccion")
+def mostrar_prediccion():
+    # Aquí iría la lógica para mostrar predicción
+    return render_template("prediccion/listar.html")

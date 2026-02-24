@@ -1,0 +1,15 @@
+tabla_afectada,tipo_accion,registro_id,datos_anterior,datos_nuevo,usuario_id,fecha_accion,ip_address,observaciones,id,creado_en,actualizado_en
+sistema,INIT,,,,1,2026-01-10 07:26:43.735655,,Aplicación iniciada correctamente,1,2026-01-10 13:31:43.737900,2026-01-10 13:31:43.737909
+modulo,ACCESS,,,,1,2026-01-10 07:30:43.735655,,Acceso al módulo de Configuración,2,2026-01-10 13:31:43.737915,2026-01-10 13:31:43.737920
+logs,READ,,,,1,2026-01-10 07:31:43.735655,,Carga de registros de auditoría,3,2026-01-10 13:31:43.737924,2026-01-10 13:31:43.737928
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-12 21:56:49.553383,,Descarga de respaldo de BD,4,2026-01-12 21:56:49.553393,2026-01-12 21:56:49.553399
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-13 14:52:23.526444,,Descarga de respaldo de BD,5,2026-01-13 14:52:23.526455,2026-01-13 14:52:23.526462
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-15 00:00:38.849879,,Descarga de respaldo de BD,6,2026-01-15 00:00:38.849891,2026-01-15 00:00:38.849899
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-15 15:13:21.756539,,Descarga de respaldo de BD,7,2026-01-15 15:13:21.756549,2026-01-15 15:13:21.756554
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-15 19:07:26.088062,,Descarga de respaldo de BD,8,2026-01-15 19:07:26.088074,2026-01-15 19:07:26.088081
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-29 22:29:05.109762,,Descarga de respaldo de BD,9,2026-01-29 22:29:05.109767,2026-01-29 22:29:05.109770
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-30 19:38:12.814560,,Descarga de respaldo de BD,10,2026-01-30 19:38:12.814572,2026-01-30 19:38:12.814579
+configuracion,DESCARGA_BACKUP,,,,1,2026-01-30 21:59:00.527768,,Descarga de respaldo de BD,11,2026-01-30 21:59:00.527774,2026-01-30 21:59:00.527777
+configuracion,DESCARGA_BACKUP,,,,1,2026-02-04 15:32:00.561190,,Descarga de respaldo de BD,12,2026-02-04 15:32:00.561190,2026-02-04 15:32:00.561190
+configuracion,DESCARGA_BACKUP,,,,1,2026-02-05 00:42:06.795634,,Descarga de respaldo de BD,13,2026-02-05 00:42:06.795634,2026-02-05 00:42:06.795634
+configuracion,DESCARGA_BACKUP,,,,1,2026-02-11 16:53:00.688445,,Descarga de respaldo de BD,14,2026-02-11 16:53:00.688445,2026-02-11 16:53:00.688445

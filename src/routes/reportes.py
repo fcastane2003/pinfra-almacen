@@ -162,15 +162,30 @@ def get_productos_mas_vendidos():
 @reportes_bp.route("/movimientos", methods=["GET"])
 @jwt_required_flexible()
 def get_movimientos():
-    """Obtener reporte de movimientos"""
+    """Obtener reporte de movimientos con trazabilidad completa"""
     try:
         page = request.args.get("page", 1, type=int)
         per_page = request.args.get("per_page", 20, type=int)
         tipo = request.args.get("tipo", None, type=str)
+        estado_recepcion = request.args.get(
+            "estado_recepcion", None, type=str
+        )  # Entregada, Recibida
 
         query = MovimientoInventario.query
+
         if tipo:
             query = query.filter_by(tipo=tipo)
+
+        # Filtrar por estado de recepción
+        if estado_recepcion:
+            if estado_recepcion == "Recibida":
+                query = query.filter(
+                    MovimientoInventario.usuario_recepcion_id.isnot(None)
+                )
+            elif estado_recepcion == "Entregada":
+                query = query.filter(
+                    MovimientoInventario.usuario_recepcion_id.is_(None)
+                )
 
         pagination = query.order_by(MovimientoInventario.fecha.desc()).paginate(
             page=page, per_page=per_page, error_out=False
@@ -189,10 +204,38 @@ def get_movimientos():
                             "costo_unitario": (
                                 float(m.costo_unitario) if m.costo_unitario else 0
                             ),
+                            "valor_total": (
+                                float(m.cantidad or 0) * float(m.costo_unitario or 0)
+                            ),
                             "fecha": (
                                 m.fecha.strftime("%d/%m/%Y %H:%M") if m.fecha else "N/A"
                             ),
-                            "usuario": m.usuario.nombre if m.usuario else "Sistema",
+                            "usuario": (
+                                m.usuario_recepcion.nombre
+                                if m.tipo == "SALIDA" and m.usuario_recepcion
+                                else (m.usuario.nombre if m.usuario else "Sistema")
+                            ),
+                            "usuario_entrega": (
+                                m.usuario.nombre if m.usuario else "Sistema"
+                            ),
+                            "usuario_recepcion": (
+                                m.usuario_recepcion.nombre
+                                if m.usuario_recepcion
+                                else "-"
+                            ),
+                            "estado_recepcion": (
+                                "Recibida" if m.usuario_recepcion_id else "Entregada"
+                            ),
+                            "fecha_recepcion": (
+                                m.fecha_recepcion.strftime("%d/%m/%Y %H:%M")
+                                if m.fecha_recepcion
+                                else "-"
+                            ),
+                            "dias_en_transito": (
+                                (m.fecha_recepcion - m.fecha).days
+                                if m.fecha_recepcion and m.fecha
+                                else None
+                            ),
                             "observaciones": m.observaciones or "",
                             "referencia_tipo": m.referencia_tipo or "",
                             "referencia_id": m.referencia_id,
@@ -201,6 +244,133 @@ def get_movimientos():
                     ],
                     "total": pagination.total,
                     "pages": pagination.pages,
+                    "filtros_disponibles": {
+                        "tipo": ["ENTRADA", "SALIDA", "AJUSTE"],
+                        "estado_recepcion": ["Entregada", "Recibida"],
+                    },
+                }
+            ),
+            200,
+        )
+    except Exception as e:
+        import traceback
+
+        traceback.print_exc()
+        return jsonify({"error": str(e)}), 500
+
+
+@reportes_bp.route("/estadisticas-entrega-recepcion", methods=["GET"])
+@jwt_required_flexible()
+def get_estadisticas_entrega_recepcion():
+    """Obtener estadísticas de entregas y recepciones (trazabilidad)"""
+    try:
+        from datetime import datetime, timedelta
+
+        # Parámetros
+        dias = request.args.get("dias", 30, type=int)
+        fecha_inicio = datetime.now() - timedelta(days=dias)
+
+        # Movimientos totales en el período
+        total_movimientos = MovimientoInventario.query.filter(
+            MovimientoInventario.fecha >= fecha_inicio
+        ).count()
+
+        # Movimientos SALIDA (entregas)
+        entregas = MovimientoInventario.query.filter(
+            MovimientoInventario.tipo == "SALIDA",
+            MovimientoInventario.fecha >= fecha_inicio,
+        ).count()
+
+        # Entregas recibidas (confirmadas)
+        recibidas = MovimientoInventario.query.filter(
+            MovimientoInventario.tipo == "SALIDA",
+            MovimientoInventario.usuario_recepcion_id.isnot(None),
+            MovimientoInventario.fecha >= fecha_inicio,
+        ).count()
+
+        # Entregas pendientes de confirmación
+        pendientes = entregas - recibidas
+
+        # Promedio de días en tránsito
+        dias_transito = (
+            db.session.query(
+                func.avg(
+                    (
+                        (
+                            func.julianday(MovimientoInventario.fecha_recepcion)
+                            - func.julianday(MovimientoInventario.fecha)
+                        )
+                    )
+                )
+            )
+            .filter(
+                MovimientoInventario.usuario_recepcion_id.isnot(None),
+                MovimientoInventario.fecha >= fecha_inicio,
+            )
+            .scalar()
+        ) or 0
+
+        # Usuarios más activos en entregas
+        usuarios_entregas = (
+            db.session.query(
+                Usuario.nombre, func.count(MovimientoInventario.id).label("entregas")
+            )
+            .join(
+                MovimientoInventario,
+                MovimientoInventario.usuario_id == Usuario.id,
+            )
+            .filter(
+                MovimientoInventario.tipo == "SALIDA",
+                MovimientoInventario.fecha >= fecha_inicio,
+            )
+            .group_by(Usuario.id)
+            .order_by(func.count(MovimientoInventario.id).desc())
+            .limit(5)
+            .all()
+        )
+
+        # Usuarios más activos en recepciones
+        usuarios_recepciones = (
+            db.session.query(
+                Usuario.nombre, func.count(MovimientoInventario.id).label("recepciones")
+            )
+            .join(
+                MovimientoInventario,
+                MovimientoInventario.usuario_recepcion_id == Usuario.id,
+            )
+            .filter(
+                MovimientoInventario.tipo == "SALIDA",
+                MovimientoInventario.fecha >= fecha_inicio,
+            )
+            .group_by(Usuario.id)
+            .order_by(func.count(MovimientoInventario.id).desc())
+            .limit(5)
+            .all()
+        )
+
+        return (
+            jsonify(
+                {
+                    "periodo_dias": dias,
+                    "estadisticas": {
+                        "total_movimientos": total_movimientos,
+                        "total_entregas": entregas,
+                        "entregas_recibidas": recibidas,
+                        "entregas_pendientes": pendientes,
+                        "tasa_confirmacion": (
+                            round((recibidas / entregas * 100), 2)
+                            if entregas > 0
+                            else 0
+                        ),
+                        "promedio_dias_transito": round(float(dias_transito), 2),
+                    },
+                    "usuarios_entregas": [
+                        {"usuario": u[0], "cantidad": u[1]} for u in usuarios_entregas
+                    ],
+                    "usuarios_recepciones": [
+                        {"usuario": u[0], "cantidad": u[1]}
+                        for u in usuarios_recepciones
+                    ],
                 }
             ),
             200,
@@ -537,99 +707,126 @@ def exportar_inventario_pdf():
 @jwt_required_flexible()
 def get_analisis_peps_fifo():
     """
-    Análisis PEPS/FIFO de los productos en almacén
+    Análisis PEPS/FIFO de los productos en almacén - CON DATOS REALES DE LOTES
     PEPS (Primero en Entrar, Primero en Salir) = FIFO
     """
     try:
-        productos = Producto.query.all()
+        from src.models.inventario import Lote
+
+        # Obtener productos que tengan lotes con cantidad disponible > 0
+        productos_ids_con_lotes = (
+            db.session.query(Lote.producto_id)
+            .filter(Lote.cantidad_disponible > 0)
+            .distinct()
+            .all()
+        )
+        producto_ids = [p[0] for p in productos_ids_con_lotes]
+
+        # Si no hay lotes, buscar productos con stock en tabla de productos
+        if not producto_ids:
+            productos = Producto.query.filter(Producto.stock_actual > 0).all()
+        else:
+            productos = Producto.query.filter(Producto.id.in_(producto_ids)).all()
+
         analisis = []
 
         for p in productos:
-            # Obtener movimientos ordenados cronológicamente (FIFO)
-            movimientos = (
-                MovimientoInventario.query.filter_by(producto_id=p.id)
-                .order_by(MovimientoInventario.fecha.asc())
+            # Obtener lotes del producto ordenados por fecha de entrada (FIFO)
+            lotes = (
+                Lote.query.filter_by(producto_id=p.id)
+                .order_by(Lote.fecha_entrada.asc())
                 .all()
             )
 
-            # Calcular rotación
-            entradas = sum(m.cantidad for m in movimientos if m.tipo == "ENTRADA")
-            salidas = sum(m.cantidad for m in movimientos if m.tipo == "SALIDA")
-            stock_actual = p.stock_actual or 0
+            # Construir lista de lotes con datos reales
+            lotes_data = []
+            fecha_entrada_mas_antigua = None
 
-            # índice de rotación (veces que el inventario se renovó)
-            rotacion = salidas / stock_actual if stock_actual > 0 else 0
+            for lote in lotes:
+                if lote.cantidad_disponible > 0:
+                    # Usar costo del lote o del producto, fallback a 0
+                    costo_lote = (
+                        float(lote.costo_unitario)
+                        if lote.costo_unitario
+                        else float(p.costo_promedio or p.costo_unitario or 0)
+                    )
 
-            # Días de inventario disponible
-            dias_promedio = 365 / rotacion if rotacion > 0 else 0
+                    lotes_data.append(
+                        {
+                            "lote_id": lote.id,
+                            "codigo_lote": lote.codigo_lote,
+                            "cantidad": float(lote.cantidad_disponible),
+                            "costo_unitario": costo_lote,
+                            "fecha_entrada": (
+                                str(lote.fecha_entrada) if lote.fecha_entrada else None
+                            ),
+                            "fecha_vencimiento": (
+                                str(lote.fecha_vencimiento)
+                                if lote.fecha_vencimiento
+                                else None
+                            ),
+                            "valor_lote": float(lote.cantidad_disponible) * costo_lote,
+                        }
+                    )
+                    if fecha_entrada_mas_antigua is None:
+                        fecha_entrada_mas_antigua = lote.fecha_entrada
 
-            # Edad promedio del inventario (aproximación)
-            edad_promedio = 0
-            if movimientos:
-                ages = [
-                    (datetime.now() - m.fecha).days
-                    for m in movimientos
-                    if m.tipo == "ENTRADA"
-                ]
-                edad_promedio = sum(ages) / len(ages) if ages else 0
+            # Si no hay lotes, usar stock actual
+            if not lotes_data and float(p.stock_actual) > 0:
+                lotes_data.append(
+                    {
+                        "lote_id": None,
+                        "codigo_lote": "SIN-LOTE-ASIGNADO",
+                        "cantidad": float(p.stock_actual),
+                        "costo_unitario": float(
+                            p.costo_promedio or p.costo_unitario or 0
+                        ),
+                        "fecha_entrada": None,
+                        "fecha_vencimiento": None,
+                        "valor_lote": float(p.stock_actual)
+                        * float(p.costo_promedio or p.costo_unitario or 0),
+                    }
+                )
+
+            stock_actual = float(p.stock_actual) or 0
+            costo_unitario = float(p.costo_promedio or p.costo_unitario or 0)
 
             analisis.append(
                 {
                     "producto_id": p.id,
+                    "sku": p.sku,
                     "nombre": p.nombre,
-                    "codigo": p.sku,
-                    "stock_actual": float(stock_actual),
-                    "stock_minimo": float(p.stock_minimo or 0),
-                    "entradas_totales": float(entradas),
-                    "salidas_totales": float(salidas),
-                    "indice_rotacion": round(rotacion, 2),
-                    "dias_inventario_disponible": round(dias_promedio, 2),
-                    "edad_promedio_dias": round(edad_promedio, 1),
-                    "valor_inventario": float(stock_actual)
-                    * float(p.costo_promedio or p.costo_unitario or 0),
-                    "eficiencia_peps": (
-                        "í“ptima"
-                        if 30 < dias_promedio < 90
-                        else ("Alta" if dias_promedio <= 30 else "Baja")
+                    "stock_actual": stock_actual,
+                    "costo_unitario": costo_unitario,
+                    "valor_total_inventario": stock_actual * costo_unitario,
+                    "fecha_entrada_mas_antigua": (
+                        str(fecha_entrada_mas_antigua)
+                        if fecha_entrada_mas_antigua
+                        else None
                     ),
+                    "lotes": lotes_data,
                 }
             )
 
         return (
             jsonify(
                 {
+                    "success": True,
                     "data": analisis,
                     "resumen": {
                         "productos_analizados": len(analisis),
-                        "rotacion_promedio": (
-                            round(
-                                sum(a["indice_rotacion"] for a in analisis)
-                                / len(analisis),
-                                2,
-                            )
-                            if analisis
-                            else 0
-                        ),
-                        "dias_promedio_inventario": (
-                            round(
-                                sum(a["dias_inventario_disponible"] for a in analisis)
-                                / len(analisis),
-                                2,
-                            )
-                            if analisis
-                            else 0
-                        ),
                     },
                 }
             ),
             200,
         )
     except Exception as e:
+        import traceback
+
+        traceback.print_exc()
         return jsonify({"error": str(e)}), 500
 
 
-@reportes_bp.route("/flujo-cadena-suministro", methods=["GET"])
-@jwt_required_flexible()
 def get_flujo_cadena_suministro():
     """
     Análisis del flujo de la cadena de suministro:
@@ -663,10 +860,10 @@ def get_flujo_cadena_suministro():
             )
         ).all()
 
-        # 5. REQUISICIONES COMPLETADAS
+        # 5. REQUISICIONES COMPLETADAS (Estado: Recibida)
         requisiciones_completadas = Requisicion.query.filter(
             and_(
-                Requisicion.estado == "Completada",
+                Requisicion.estado == "Recibida",
                 Requisicion.fecha_solicitud >= fecha_inicio,
             )
         ).all()
@@ -1964,13 +2161,21 @@ def get_balance_financiero():
             )
 
         facturas = query_facturas.all()
-        total_facturas = sum(float(f.total or 0) for f in facturas)
+        # Aplicar IVA (16%) a las facturas para mantener consistencia con otros módulos
+        total_facturas = sum(float(f.total or 0) for f in facturas) * 1.16
         cantidad_facturas = len(facturas)
 
         # === SALIDAS: Requisiciones entregadas ===
         query_requisiciones = Requisicion.query.filter(
             Requisicion.estado.in_(
-                ["Entregada", "entregada", "Completada", "completada"]
+                [
+                    "Entregada",
+                    "entregada",
+                    "Completada",
+                    "completada",
+                    "Recibida",
+                    "recibida",
+                ]
             )
         )
         if fecha_inicio:
@@ -1999,6 +2204,9 @@ def get_balance_financiero():
                         producto.costo_promedio or producto.costo_unitario or 0
                     )
                     total_requisiciones += cantidad * costo
+
+        # Aplicar IVA (16%) a las requisiciones para mantener consistencia
+        total_requisiciones = total_requisiciones * 1.16
 
         # === BALANCE ===
         balance = total_facturas - total_requisiciones
@@ -2080,7 +2288,14 @@ def get_requisiciones_desglosadas():
 
         query = Requisicion.query.filter(
             Requisicion.estado.in_(
-                ["Entregada", "entregada", "Completada", "completada"]
+                [
+                    "Entregada",
+                    "entregada",
+                    "Completada",
+                    "completada",
+                    "Recibida",
+                    "recibida",
+                ]
             )
         )
 
@@ -2128,6 +2343,8 @@ def get_requisiciones_desglosadas():
                         }
                     )
 
+            # Aplicar IVA (16%) a requisiciones para mantener consistencia
+            subtotal_req = subtotal_req * 1.16
             total_general += subtotal_req
 
             # Obtener nombre del solicitante
@@ -2304,11 +2521,19 @@ def exportar_balance_excel():
         if fecha_fin:
             query_facturas = query_facturas.filter(Factura.fecha_factura <= fecha_fin)
         facturas = query_facturas.all()
-        total_facturas = sum(float(f.total or 0) for f in facturas)
+        # Aplicar IVA (16%) a las facturas
+        total_facturas = sum(float(f.total or 0) for f in facturas) * 1.16
 
         query_req = Requisicion.query.filter(
             Requisicion.estado.in_(
-                ["Entregada", "entregada", "Completada", "completada"]
+                [
+                    "Entregada",
+                    "entregada",
+                    "Completada",
+                    "completada",
+                    "Recibida",
+                    "recibida",
+                ]
             )
         )
         if fecha_inicio:
@@ -2324,6 +2549,8 @@ def exportar_balance_excel():
                 if prod:
                     cant = float(det.cantidad_entregada or det.cantidad_solicitada or 0)
                     total_requisiciones += cant * float(prod.costo_unitario or 0)
+        # Aplicar IVA (16%) a requisiciones
+        total_requisiciones = total_requisiciones * 1.16
 
         balance = total_facturas - total_requisiciones
 
@@ -2472,11 +2699,19 @@ def exportar_balance_pdf():
         if fecha_fin:
             query_facturas = query_facturas.filter(Factura.fecha_factura <= fecha_fin)
         facturas = query_facturas.all()
-        total_facturas = sum(float(f.total or 0) for f in facturas)
+        # Aplicar IVA (16%) a las facturas
+        total_facturas = sum(float(f.total or 0) for f in facturas) * 1.16
 
         query_req = Requisicion.query.filter(
             Requisicion.estado.in_(
-                ["Entregada", "entregada", "Completada", "completada"]
+                [
+                    "Entregada",
+                    "entregada",
+                    "Completada",
+                    "completada",
+                    "Recibida",
+                    "recibida",
+                ]
             )
         )
         if fecha_inicio:
@@ -2497,7 +2732,8 @@ def exportar_balance_pdf():
                     costo = float(prod.costo_promedio or prod.costo_unitario or 0)
                     subtotal_req += cant * costo
                     items_count += 1
-
+            # Aplicar IVA (16%) a cada requisición
+            subtotal_req = subtotal_req * 1.16
             total_requisiciones += subtotal_req
             solicitante = Usuario.query.get(req.solicitante_id)
             requisiciones_data.append(
@@ -2961,4 +3197,644 @@ def get_trazabilidad_producto(producto_id):
 
     except Exception as e:
         logger.error(f"Error en trazabilidad-producto: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@reportes_bp.route("/trazabilidad/lote/<int:lote_id>", methods=["GET"])
+@rate_limit_strict
+def trazabilidad_lote(lote_id):
+    """
+    Obtiene la trazabilidad completa de un lote específico.
+    Muestra: entrada → almacenamiento → salida → entrega
+
+    Retorna información de PEPS incluyendo:
+    - Datos de entrada (fecha_entrada, origen, factura/OC)
+    - Ubicación en almacén
+    - Datos de salida (fecha_salida, ubicación_salida)
+    - Requisición que consumió el lote
+    - Timestamps de asignación y entrega
+    """
+    try:
+        from src.models.inventario import Lote
+        from src.models.requisiciones import RequisicionDetalle
+        import json
+
+        lote = Lote.query.get(lote_id)
+        if not lote:
+            return jsonify({"error": "Lote no encontrado"}), 404
+
+        # Datos de entrada
+        entrada_info = {
+            "codigo_lote": lote.codigo_lote,
+            "fecha_entrada": str(lote.fecha_entrada),
+            "cantidad_inicial": float(lote.cantidad_inicial),
+            "costo_unitario": float(lote.costo_unitario),
+            "origen": lote.origen,
+            "referencia_id": lote.referencia_id,
+        }
+
+        # Información de vencimiento
+        vencimiento_info = {
+            "fecha_vencimiento": (
+                str(lote.fecha_vencimiento) if lote.fecha_vencimiento else None
+            ),
+            "stock_restante": float(lote.cantidad_disponible),
+        }
+
+        # Ubicación actual en almacén
+        ubicacion_info = {
+            "ubicacion_id": lote.ubicacion_id,
+            "ubicacion_nombre": (
+                lote.ubicacion.nombre if lote.ubicacion else "Sin ubicación"
+            ),
+        }
+
+        # Datos de salida
+        salida_info = {
+            "fecha_salida": str(lote.fecha_salida) if lote.fecha_salida else None,
+            "ubicacion_salida": lote.ubicacion_salida,
+        }
+
+        # Buscar requisiciones que usaron este lote
+        requisiciones_consumo = []
+        detalles = RequisicionDetalle.query.filter(
+            RequisicionDetalle.lotes_utilizados.ilike(f'%"lote_id": {lote_id}%')
+        ).all()
+
+        for detalle in detalles:
+            try:
+                lotes_data = json.loads(detalle.lotes_utilizados)
+                for lote_info in lotes_data:
+                    if lote_info.get("lote_id") == lote_id:
+                        requisicion_info = {
+                            "requisicion_id": detalle.requisicion_id,
+                            "requisicion_numero": (
+                                detalle.requisicion.numero
+                                if detalle.requisicion
+                                else "N/A"
+                            ),
+                            "cantidad_entregada": float(lote_info.get("cantidad", 0)),
+                            "costo_unitario_utilizado": float(
+                                lote_info.get("costo_unitario", 0)
+                            ),
+                            "asignado_en": lote_info.get("asignado_en"),
+                            "entregado_en": lote_info.get("entregado_en"),
+                            "fecha_entrega_requisicion": (
+                                str(detalle.requisicion.fecha_entrega)
+                                if detalle.requisicion
+                                and detalle.requisicion.fecha_entrega
+                                else None
+                            ),
+                            "estado_requisicion": (
+                                detalle.requisicion.estado
+                                if detalle.requisicion
+                                else "N/A"
+                            ),
+                        }
+                        requisiciones_consumo.append(requisicion_info)
+            except json.JSONDecodeError:
+                continue
+
+        # Buscar movimientos del Kardex para este lote
+        movimientos = (
+            MovimientoInventario.query.filter_by(lote_id=lote_id)
+            .order_by(MovimientoInventario.fecha_creacion.asc())
+            .all()
+        )
+
+        movimientos_info = []
+        for mov in movimientos:
+            movimiento_dict = {
+                "tipo": mov.tipo,
+                "fecha": str(mov.fecha_creacion),
+                "cantidad": float(mov.cantidad),
+                "referencia_tipo": mov.referencia_tipo,
+                "referencia_id": mov.referencia_id,
+                "usuario": mov.usuario.nombre if mov.usuario else "Sistema",
+                "observaciones": mov.observaciones,
+            }
+            movimientos_info.append(movimiento_dict)
+
+        # Información de auditoría
+        auditoria_info = {
+            "creado_por": lote.creado_por.nombre if lote.creado_por else "Sistema",
+            "fecha_creacion": str(lote.fecha_creacion),
+        }
+
+        # Resumen PEPS
+        resumen_peps = {
+            "estado": (
+                "Completamente consumido"
+                if lote.cantidad_disponible <= 0
+                else "Parcialmente disponible"
+            ),
+            "cantidad_consumida": float(
+                lote.cantidad_inicial - lote.cantidad_disponible
+            ),
+            "cantidad_restante": float(lote.cantidad_disponible),
+            "porcentaje_consumo": round(
+                (
+                    (
+                        (lote.cantidad_inicial - lote.cantidad_disponible)
+                        / lote.cantidad_inicial
+                        * 100
+                    )
+                    if lote.cantidad_inicial > 0
+                    else 0
+                ),
+                2,
+            ),
+            "numero_requisiciones": len(requisiciones_consumo),
+        }
+
+        trazabilidad_completa = {
+            "entrada": entrada_info,
+            "vencimiento": vencimiento_info,
+            "almacenamiento": ubicacion_info,
+            "salida": salida_info,
+            "requisiciones_consumo": requisiciones_consumo,
+            "movimientos_kardex": movimientos_info,
+            "auditoria": auditoria_info,
+            "resumen_peps": resumen_peps,
+        }
+
+        return (
+            jsonify(
+                {
+                    "status": "ok",
+                    "lote_id": lote_id,
+                    "trazabilidad": trazabilidad_completa,
+                }
+            ),
+            200,
+        )
+
+    except Exception as e:
+        logger.error(f"Error en trazabilidad-lote {lote_id}: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+# ========== RESPALDO ULTRA COMPLETO DEL SISTEMA ==========
+
+
+@reportes_bp.route("/descargar-excel/respaldo-completo", methods=["GET"])
+@jwt_required_flexible()
+def descargar_respaldo_completo():
+    """
+    Genera un respaldo ultra completo del sistema en Excel.
+    Incluye: requisiciones con flujo completo, detalles, entregas,
+    resúmenes por semana/destino/solicitante/producto, catálogos y estadísticas.
+    """
+    try:
+        import pandas as pd
+        from io import BytesIO
+
+        # Obtener conexión a la base de datos
+        from sqlalchemy import text
+
+        logger.info("Iniciando generación de respaldo ultra completo")
+
+        # ============================================================
+        # 1. REQUISICIONES CON FLUJO COMPLETO
+        # ============================================================
+        query_requisiciones_flujo = text(
+            """
+        SELECT 
+            r.id as Requisicion_ID,
+            r.numero as Numero_Requisicion,
+            r.estado as Estado,
+            r.fecha_solicitud as Fecha_Solicitud,
+            r.fecha_aprobacion as Fecha_Aprobacion,
+            r.fecha_entrega as Fecha_Entrega,
+            r.semana as Semana,
+            r.destino as Destino,
+            r.solicitante_id as Solicitante_ID,
+            us.nombre as Solicitante_Nombre,
+            r.supervisor_id as Supervisor_ID,
+            usup.nombre as Supervisor_Nombre,
+            r.coordinador_id as Coordinador_ID,
+            ucor.nombre as Coordinador_Nombre,
+            r.almacen_id as Almacen_ID,
+            ualm.nombre as Almacen_Nombre,
+            r.turno_id as Turno_ID,
+            t.nombre as Turno_Nombre,
+            r.area_id as Area_ID,
+            a.nombre as Area_Nombre,
+            r.tipo_entrega as Tipo_Entrega,
+            COUNT(rd.id) as Total_Productos,
+            SUM(rd.cantidad_solicitada) as Total_Cantidad_Solicitada,
+            SUM(rd.cantidad_entregada) as Total_Cantidad_Entregada,
+            ROUND(SUM(rd.cantidad_solicitada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Solicitado,
+            ROUND(SUM(rd.cantidad_entregada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Entregado,
+            r.observaciones as Observaciones,
+            r.creado_en as Creado_En,
+            r.actualizado_en as Actualizado_En
+        FROM requisiciones r
+        LEFT JOIN usuarios us ON r.solicitante_id = us.id
+        LEFT JOIN usuarios usup ON r.supervisor_id = usup.id
+        LEFT JOIN usuarios ucor ON r.coordinador_id = ucor.id
+        LEFT JOIN usuarios ualm ON r.almacen_id = ualm.id
+        LEFT JOIN turnos t ON r.turno_id = t.id
+        LEFT JOIN areas a ON r.area_id = a.id
+        LEFT JOIN requisiciones_detalle rd ON r.id = rd.requisicion_id
+        LEFT JOIN productos p ON rd.producto_id = p.id
+        GROUP BY r.id
+        ORDER BY r.id
+        """
+        )
+        df_req_flujo = pd.read_sql_query(query_requisiciones_flujo, db.engine)
+
+        # ============================================================
+        # 2. REQUISICIONES DETALLE COMPLETO
+        # ============================================================
+        query_detalles = text(
+            """
+        SELECT 
+            rd.id as Detalle_ID,
+            rd.requisicion_id as Requisicion_ID,
+            r.numero as Numero_Requisicion,
+            r.estado as Estado_Requisicion,
+            r.fecha_solicitud as Fecha_Solicitud,
+            r.fecha_entrega as Fecha_Entrega,
+            r.semana as Semana,
+            r.destino as Destino,
+            rd.producto_id as Producto_ID,
+            p.sku as Producto_SKU,
+            p.nombre as Producto_Nombre,
+            rd.cantidad_solicitada as Cantidad_Solicitada,
+            rd.cantidad_entregada as Cantidad_Entregada,
+            COALESCE(p.costo_promedio, p.costo_unitario, 0) as Costo_Unitario,
+            ROUND(rd.cantidad_solicitada * COALESCE(p.costo_promedio, p.costo_unitario, 0), 2) as Valor_Solicitado,
+            ROUND(rd.cantidad_entregada * COALESCE(p.costo_promedio, p.costo_unitario, 0), 2) as Valor_Entregado,
+            p.stock_actual as Stock_Actual,
+            p.stock_minimo as Stock_Minimo,
+            p.stock_maximo as Stock_Maximo,
+            rd.lotes_utilizados as Lotes_Utilizados,
+            rd.observaciones as Observaciones_Detalle,
+            rd.creado_en as Creado_En,
+            rd.actualizado_en as Actualizado_En
+        FROM requisiciones_detalle rd
+        JOIN requisiciones r ON rd.requisicion_id = r.id
+        JOIN productos p ON rd.producto_id = p.id
+        ORDER BY rd.id
+        """
+        )
+        df_detalles = pd.read_sql_query(query_detalles, db.engine)
+
+        # ============================================================
+        # 3. ENTREGAS COMPLETAS
+        # ============================================================
+        query_entregas = text(
+            """
+        SELECT 
+            e.id as Entrega_ID,
+            e.requisicion_id as Requisicion_ID,
+            r.numero as Numero_Requisicion,
+            r.semana as Semana,
+            r.destino as Destino,
+            e.fecha_entrega as Fecha_Entrega,
+            e.entregado_por_id as Entregado_Por_ID,
+            ue.nombre as Entregado_Por_Nombre,
+            e.recibido_por_id as Recibido_Por_ID,
+            ur.nombre as Recibido_Por_Nombre,
+            e.tipo_entrega as Tipo_Entrega,
+            e.observaciones as Observaciones,
+            e.creado_en as Creado_En
+        FROM entregas e
+        JOIN requisiciones r ON e.requisicion_id = r.id
+        LEFT JOIN usuarios ue ON e.entregado_por_id = ue.id
+        LEFT JOIN usuarios ur ON e.recibido_por_id = ur.id
+        ORDER BY e.id
+        """
+        )
+        df_entregas = pd.read_sql_query(query_entregas, db.engine)
+
+        # ============================================================
+        # 4. RESUMEN POR SEMANA
+        # ============================================================
+        query_resumen_semana = text(
+            """
+        SELECT 
+            r.semana as Semana,
+            COUNT(DISTINCT r.id) as Num_Requisiciones,
+            COUNT(rd.id) as Total_Lineas,
+            COUNT(DISTINCT rd.producto_id) as Productos_Unicos,
+            SUM(rd.cantidad_solicitada) as Total_Solicitado,
+            SUM(rd.cantidad_entregada) as Total_Entregado,
+            ROUND(SUM(rd.cantidad_solicitada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Solicitado,
+            ROUND(SUM(rd.cantidad_entregada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Entregado,
+            GROUP_CONCAT(DISTINCT r.destino) as Destinos,
+            MIN(r.fecha_solicitud) as Primera_Fecha,
+            MAX(r.fecha_solicitud) as Ultima_Fecha
+        FROM requisiciones r
+        LEFT JOIN requisiciones_detalle rd ON r.id = rd.requisicion_id
+        LEFT JOIN productos p ON rd.producto_id = p.id
+        GROUP BY r.semana
+        ORDER BY CASE WHEN r.semana >= 41 THEN r.semana - 100 ELSE r.semana END
+        """
+        )
+        df_resumen_semana = pd.read_sql_query(query_resumen_semana, db.engine)
+
+        # ============================================================
+        # 5. RESUMEN POR DESTINO
+        # ============================================================
+        query_resumen_destino = text(
+            """
+        SELECT 
+            COALESCE(r.destino, '(Sin Destino)') as Destino,
+            COUNT(DISTINCT r.id) as Num_Requisiciones,
+            COUNT(rd.id) as Total_Lineas,
+            COUNT(DISTINCT rd.producto_id) as Productos_Unicos,
+            SUM(rd.cantidad_solicitada) as Total_Solicitado,
+            SUM(rd.cantidad_entregada) as Total_Entregado,
+            ROUND(SUM(rd.cantidad_solicitada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Solicitado,
+            ROUND(SUM(rd.cantidad_entregada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Entregado,
+            MIN(r.fecha_solicitud) as Primera_Fecha,
+            MAX(r.fecha_solicitud) as Ultima_Fecha
+        FROM requisiciones r
+        LEFT JOIN requisiciones_detalle rd ON r.id = rd.requisicion_id
+        LEFT JOIN productos p ON rd.producto_id = p.id
+        GROUP BY r.destino
+        ORDER BY Num_Requisiciones DESC
+        """
+        )
+        df_resumen_destino = pd.read_sql_query(query_resumen_destino, db.engine)
+
+        # ============================================================
+        # 6. RESUMEN POR SOLICITANTE
+        # ============================================================
+        query_resumen_solicitante = text(
+            """
+        SELECT 
+            r.solicitante_id as Solicitante_ID,
+            u.nombre as Solicitante_Nombre,
+            COUNT(DISTINCT r.id) as Num_Requisiciones,
+            COUNT(rd.id) as Total_Lineas,
+            SUM(rd.cantidad_solicitada) as Total_Solicitado,
+            SUM(rd.cantidad_entregada) as Total_Entregado,
+            ROUND(SUM(rd.cantidad_solicitada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Solicitado,
+            ROUND(SUM(rd.cantidad_entregada * COALESCE(p.costo_promedio, p.costo_unitario, 0)), 2) as Valor_Entregado,
+            GROUP_CONCAT(DISTINCT r.destino) as Destinos_Frecuentes
+        FROM requisiciones r
+        LEFT JOIN usuarios u ON r.solicitante_id = u.id
+        LEFT JOIN requisiciones_detalle rd ON r.id = rd.requisicion_id
+        LEFT JOIN productos p ON rd.producto_id = p.id
+        GROUP BY r.solicitante_id
+        ORDER BY Num_Requisiciones DESC
+        """
+        )
+        df_resumen_solicitante = pd.read_sql_query(query_resumen_solicitante, db.engine)
+
+        # ============================================================
+        # 7. RESUMEN POR PRODUCTO
+        # ============================================================
+        query_resumen_producto = text(
+            """
+        SELECT 
+            p.id as Producto_ID,
+            p.sku as SKU,
+            p.nombre as Nombre_Producto,
+            COUNT(DISTINCT rd.requisicion_id) as Num_Requisiciones,
+            COUNT(rd.id) as Veces_Solicitado,
+            SUM(rd.cantidad_solicitada) as Total_Solicitado,
+            SUM(rd.cantidad_entregada) as Total_Entregado,
+            ROUND(AVG(rd.cantidad_solicitada), 2) as Promedio_Por_Solicitud,
+            p.stock_actual as Stock_Actual,
+            p.stock_minimo as Stock_Minimo,
+            p.stock_maximo as Stock_Maximo,
+            COALESCE(p.costo_promedio, p.costo_unitario, 0) as Costo_Unitario,
+            ROUND(SUM(rd.cantidad_solicitada) * COALESCE(p.costo_promedio, p.costo_unitario, 0), 2) as Valor_Total_Solicitado,
+            ROUND(SUM(rd.cantidad_entregada) * COALESCE(p.costo_promedio, p.costo_unitario, 0), 2) as Valor_Total_Entregado,
+            CASE 
+                WHEN p.stock_actual = 0 THEN 'SIN STOCK'
+                WHEN p.stock_actual <= p.stock_minimo THEN 'BAJO STOCK'
+                WHEN p.stock_actual >= p.stock_maximo THEN 'EXCESO STOCK'
+                ELSE 'NORMAL'
+            END as Estado_Stock
+        FROM productos p
+        LEFT JOIN requisiciones_detalle rd ON p.id = rd.producto_id
+        GROUP BY p.id
+        ORDER BY Total_Solicitado DESC
+        """
+        )
+        df_resumen_producto = pd.read_sql_query(query_resumen_producto, db.engine)
+
+        # ============================================================
+        # 8. CATÁLOGO PRODUCTOS
+        # ============================================================
+        query_productos = text(
+            """
+        SELECT 
+            p.id as Producto_ID,
+            p.sku as SKU,
+            p.nombre as Nombre,
+            p.descripcion as Descripcion,
+            p.stock_actual as Stock_Actual,
+            p.stock_minimo as Stock_Minimo,
+            p.stock_maximo as Stock_Maximo,
+            p.costo_promedio as Costo_Promedio,
+            p.costo_unitario as Costo_Unitario,
+            CASE 
+                WHEN p.stock_actual = 0 THEN 'SIN STOCK'
+                WHEN p.stock_actual <= p.stock_minimo THEN 'BAJO STOCK'
+                WHEN p.stock_actual >= p.stock_maximo THEN 'EXCESO STOCK'
+                ELSE 'NORMAL'
+            END as Estado_Stock,
+            p.activo as Activo,
+            m.nombre as Marca,
+            cp.nombre as Categoria,
+            um.nombre as Unidad_Medida,
+            p.creado_en as Creado_En,
+            p.actualizado_en as Actualizado_En
+        FROM productos p
+        LEFT JOIN marcas m ON p.marca_id = m.id
+        LEFT JOIN categorias_productos cp ON p.categoria_id = cp.id
+        LEFT JOIN unidades_medida um ON p.unidad_medida_id = um.id
+        ORDER BY p.id
+        """
+        )
+        df_productos = pd.read_sql_query(query_productos, db.engine)
+
+        # ============================================================
+        # 9. ÓRDENES DE COMPRA
+        # ============================================================
+        query_ordenes = text(
+            """
+        SELECT 
+            oc.id as OC_ID,
+            oc.numero as Numero_OC,
+            oc.estado as Estado,
+            oc.fecha_creacion as Fecha_Creacion,
+            oc.total as Total,
+            oc.observaciones as Observaciones,
+            pr.nombre as Proveedor
+        FROM ordenes_compra oc
+        LEFT JOIN proveedores pr ON oc.proveedor_id = pr.id
+        ORDER BY oc.id
+        """
+        )
+        df_ordenes = pd.read_sql_query(query_ordenes, db.engine)
+
+        # ============================================================
+        # 10. USUARIOS
+        # ============================================================
+        query_usuarios = text(
+            """
+        SELECT 
+            u.id as Usuario_ID,
+            u.codigo as Codigo,
+            u.nombre as Nombre,
+            u.email as Email,
+            u.username as Username,
+            u.rol_id as Rol_ID,
+            r.nombre as Rol_Nombre,
+            u.activo as Activo
+        FROM usuarios u
+        LEFT JOIN roles r ON u.rol_id = r.id
+        ORDER BY u.id
+        """
+        )
+        df_usuarios = pd.read_sql_query(query_usuarios, db.engine)
+
+        # ============================================================
+        # 11. PROVEEDORES
+        # ============================================================
+        df_proveedores = pd.read_sql_query(
+            text("SELECT * FROM proveedores ORDER BY id"), db.engine
+        )
+
+        # ============================================================
+        # 12. CATÁLOGOS
+        # ============================================================
+        df_roles = pd.read_sql_query(text("SELECT * FROM roles ORDER BY id"), db.engine)
+        df_turnos = pd.read_sql_query(
+            text("SELECT * FROM turnos ORDER BY id"), db.engine
+        )
+        df_areas = pd.read_sql_query(text("SELECT * FROM areas ORDER BY id"), db.engine)
+
+        # ============================================================
+        # 13. ESTADÍSTICAS GENERALES
+        # ============================================================
+        total_req = len(df_req_flujo)
+        total_det = len(df_detalles)
+
+        stats_data = {
+            "Métrica": [
+                "--- REQUISICIONES ---",
+                "Total Requisiciones",
+                "Requisiciones ENTREGADAS",
+                "--- DETALLES ---",
+                "Total Líneas de Detalle",
+                "Productos Únicos Solicitados",
+                "Total Cantidad Solicitada",
+                "Total Cantidad Entregada",
+                "Promedio Productos por Requisición",
+                "--- VALORES ---",
+                "Valor Total Solicitado",
+                "Valor Total Entregado",
+                "--- CLASIFICACIÓN ---",
+                "Destinos Únicos",
+                "Semanas con Actividad",
+                "Solicitantes Activos",
+                "--- CATÁLOGOS ---",
+                "Productos en Catálogo",
+                "Órdenes de Compra",
+                "Usuarios en Sistema",
+                "Proveedores Registrados",
+                "Entregas Registradas",
+                "--- GENERADO ---",
+                "Fecha de Generación",
+            ],
+            "Valor": [
+                "",
+                total_req,
+                (
+                    len(df_req_flujo[df_req_flujo["Estado"] == "ENTREGADA"])
+                    if total_req > 0
+                    else 0
+                ),
+                "",
+                total_det,
+                df_detalles["Producto_ID"].nunique() if total_det > 0 else 0,
+                df_detalles["Cantidad_Solicitada"].sum() if total_det > 0 else 0,
+                df_detalles["Cantidad_Entregada"].sum() if total_det > 0 else 0,
+                round(total_det / total_req, 2) if total_req > 0 else 0,
+                "",
+                (
+                    f"${df_detalles['Valor_Solicitado'].sum():,.2f}"
+                    if total_det > 0
+                    else "$0.00"
+                ),
+                (
+                    f"${df_detalles['Valor_Entregado'].sum():,.2f}"
+                    if total_det > 0
+                    else "$0.00"
+                ),
+                "",
+                df_req_flujo["Destino"].nunique() if total_req > 0 else 0,
+                df_req_flujo["Semana"].nunique() if total_req > 0 else 0,
+                df_req_flujo["Solicitante_ID"].nunique() if total_req > 0 else 0,
+                "",
+                len(df_productos),
+                len(df_ordenes),
+                len(df_usuarios),
+                len(df_proveedores),
+                len(df_entregas),
+                "",
+                datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+            ],
+        }
+        df_estadisticas = pd.DataFrame(stats_data)
+
+        # ============================================================
+        # GENERAR ARCHIVO EXCEL
+        # ============================================================
+        excel_buffer = BytesIO()
+
+        with pd.ExcelWriter(excel_buffer, engine="openpyxl") as writer:
+            df_estadisticas.to_excel(writer, sheet_name="01_ESTADISTICAS", index=False)
+            df_req_flujo.to_excel(
+                writer, sheet_name="02_Requisiciones_Flujo", index=False
+            )
+            df_detalles.to_excel(writer, sheet_name="03_Detalle_Completo", index=False)
+            df_entregas.to_excel(writer, sheet_name="04_Entregas", index=False)
+            df_resumen_semana.to_excel(
+                writer, sheet_name="05_Resumen_x_Semana", index=False
+            )
+            df_resumen_destino.to_excel(
+                writer, sheet_name="06_Resumen_x_Destino", index=False
+            )
+            df_resumen_solicitante.to_excel(
+                writer, sheet_name="07_Resumen_x_Solicitante", index=False
+            )
+            df_resumen_producto.to_excel(
+                writer, sheet_name="08_Resumen_x_Producto", index=False
+            )
+            df_productos.to_excel(
+                writer, sheet_name="09_Catalogo_Productos", index=False
+            )
+            df_ordenes.to_excel(writer, sheet_name="10_Ordenes_Compra", index=False)
+            df_usuarios.to_excel(writer, sheet_name="11_Usuarios", index=False)
+            df_proveedores.to_excel(writer, sheet_name="12_Proveedores", index=False)
+            df_roles.to_excel(writer, sheet_name="13_CAT_Roles", index=False)
+            df_turnos.to_excel(writer, sheet_name="14_CAT_Turnos", index=False)
+            df_areas.to_excel(writer, sheet_name="15_CAT_Areas", index=False)
+
+        excel_buffer.seek(0)
+
+        filename = (
+            f'RESPALDO_COMPLETO_SISTEMA_{datetime.now().strftime("%Y%m%d_%H%M%S")}.xlsx'
+        )
+
+        logger.info(f"Respaldo ultra completo generado: {filename}")
+
+        return send_file(
+            excel_buffer,
+            mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            as_attachment=True,
+            download_name=filename,
+        )
+
+    except Exception as e:
+        logger.error(f"Error generando respaldo completo: {e}")
         return jsonify({"error": str(e)}), 500

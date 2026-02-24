@@ -1,0 +1,245 @@
+====================================================================================================
+AUDITORA EXHAUSTIVA DE REQUISICIONES Y DESCUENTOS DE INVENTARIO
+====================================================================================================
+
+Fecha de auditora: 2026-01-21 18:24:00
+
+RESUMEN:
+  Total requisiciones entregadas: 100
+  Descuentos correctos: 552
+  Descuentos fallidos/parciales: 38
+  Tasa de xito: 93.6%
+
+
+DISCREPANCIAS ENCONTRADAS (38):
+----------------------------------------------------------------------------------------------------
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Pino del Bosque
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Hipoclorito al 10%
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Pastillas media luna sanitisantes
+  Problema: Sin descuento
+  Cantidad esperada: 4.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Jabon con cloro (g)
+  Problema: Sin descuento
+  Cantidad esperada: 0.50
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Micro Fibra Amarilla (ch)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Franela Gris
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-022 (ID: 99)
+  Producto: Fabuloso Concentrado (g)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Ajax Amonia (g)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Hipoclorito al 10%
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Pino del Bosque
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Pastillas media luna sanitisantes
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-021 (ID: 98)
+  Producto: Fabuloso Concentrado (g)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-020 (ID: 97)
+  Producto: Fabuloso Concentrado (g)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-210126-019 (ID: 96)
+  Producto: Fabuloso Concentrado (g)
+  Problema: Sin descuento
+  Cantidad esperada: 1.00
+  Cantidad actual: 0
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Fabuloso
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Cloralex
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Pino del Bosque
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Guantes Rojo 8
+  Problema: Descuento parcial
+  Cantidad esperada: 2.00
+  Cantidad actual: 4.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Cepillo pelo de camello (vidrios)
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Fibra Verde
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Jabon para trastes (g)
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-190126-016 (ID: 93)
+  Producto: Micro Fibra Azul
+  Problema: Descuento parcial
+  Cantidad esperada: 1.00
+  Cantidad actual: 2.00
+
+Requisicin: REQ-140126-014 (ID: 91)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-140126-013 (ID: 90)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-140126-012 (ID: 89)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 7.00
+  Cantidad actual: 0
+
+Requisicin: REQ-140126-011 (ID: 88)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-140126-010 (ID: 87)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 5.00
+  Cantidad actual: 0
+
+Requisicin: REQ-140126-009 (ID: 86)
+  Producto: Lampara FLC Lineal
+  Problema: Descuento parcial
+  Cantidad esperada: 25.00
+  Cantidad actual: 20.00
+
+Requisicin: REQ-070126-007 (ID: 84)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-070126-006 (ID: 83)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-070126-005 (ID: 82)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 7.00
+  Cantidad actual: 0
+
+Requisicin: REQ-070126-004 (ID: 81)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-070126-003 (ID: 80)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 6.00
+  Cantidad actual: 0
+
+Requisicin: REQ-070126-002 (ID: 79)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 50.00
+  Cantidad actual: 0
+
+Requisicin: REQ-181225-068 (ID: 68)
+  Producto: Bolsa Gde 40x48
+  Problema: Sin descuento
+  Cantidad esperada: 50.00
+  Cantidad actual: 0
+
+Requisicin: REQ-181225-068 (ID: 68)
+  Producto: Bolsa Chica 24x24
+  Problema: Sin descuento
+  Cantidad esperada: 30.00
+  Cantidad actual: 0
+
+
+====================================================================================================

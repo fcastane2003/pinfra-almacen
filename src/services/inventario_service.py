@@ -1,18 +1,26 @@
 """
+
 Servicio de Inventario - Políticas y Lógica de Negocio
+
 Almacén PINFRA v2.0
+
 """
 
 from src.models import db
+
 from src.models.inventario import (
     Producto,
     PoliticasInventario,
     MovimientoInventario,
     Lote,
 )
+
 from src.models.alertas import Alerta
+
 from datetime import datetime, timedelta
+
 import logging
+
 
 logger = logging.getLogger(__name__)
 
@@ -23,14 +31,19 @@ class InventarioService:
     @staticmethod
     def get_politicas_activas():
         """Obtener políticas activas"""
+
         return PoliticasInventario.query.filter_by(activo=True).first()
 
     @staticmethod
     def verificar_stock_bajo():
         """Verificar productos con stock bajo y generar alertas"""
+
         try:
+
             politicas = InventarioService.get_politicas_activas()
+
             if not politicas or not politicas.alerta_stock_bajo:
+
                 return
 
             productos_bajo = Producto.query.filter(
@@ -38,12 +51,15 @@ class InventarioService:
             ).all()
 
             for producto in productos_bajo:
+
                 # Verificar si ya existe alerta activa
+
                 alerta_existente = Alerta.query.filter_by(
                     tipo="stock_bajo", producto_id=producto.id, estado="activa"
                 ).first()
 
                 if not alerta_existente:
+
                     alerta = Alerta(
                         tipo="stock_bajo",
                         titulo=f"Stock bajo: {producto.nombre}",
@@ -52,18 +68,25 @@ class InventarioService:
                         producto_id=producto.id,
                         estado="activa",
                     )
+
                     db.session.add(alerta)
 
             db.session.commit()
+
         except Exception as e:
+
             logger.error(f"Error verificando stock bajo: {e}")
 
     @staticmethod
     def verificar_vencimientos():
         """Verificar lotes próximos a vencer"""
+
         try:
+
             politicas = InventarioService.get_politicas_activas()
+
             if not politicas or not politicas.alerta_vencimiento:
+
                 return
 
             fecha_limite = datetime.utcnow().date() + timedelta(
@@ -75,11 +98,13 @@ class InventarioService:
             ).all()
 
             for lote in lotes_vencimiento:
+
                 alerta_existente = Alerta.query.filter_by(
                     tipo="vencimiento", producto_id=lote.producto_id, estado="activa"
                 ).first()
 
                 if not alerta_existente:
+
                     alerta = Alerta(
                         tipo="vencimiento",
                         titulo=f"Lote próximo a vencer: {lote.producto.nombre}",
@@ -88,49 +113,70 @@ class InventarioService:
                         producto_id=lote.producto_id,
                         estado="activa",
                     )
+
                     db.session.add(alerta)
 
             db.session.commit()
+
         except Exception as e:
+
             logger.error(f"Error verificando vencimientos: {e}")
 
     @staticmethod
     def aplicar_politica_rotacion(producto_id, cantidad_requerida):
         """Aplicar política de rotación (PEPS/UEPS) para salida de inventario"""
+
         politicas = InventarioService.get_politicas_activas()
+
         politica = politicas.politica_rotacion if politicas else "PEPS"
 
         if politica == "PEPS":
+
             # First In, First Out
+
             orden = Lote.fecha_entrada.asc()
+
         elif politica == "UEPS":
+
             # Last In, First Out
+
             orden = Lote.fecha_entrada.desc()
+
         else:
+
             orden = Lote.fecha_entrada.asc()
 
         lotes = (
-            Lote.query.filter_by(producto_id=producto_id, cantidad_disponible__gt=0)
+            Lote.query.filter(
+                Lote.producto_id == producto_id, Lote.cantidad_disponible > 0
+            )
             .order_by(orden)
             .all()
         )
 
         lotes_utilizados = []
+
         cantidad_restante = cantidad_requerida
 
         for lote in lotes:
+
             if cantidad_restante <= 0:
+
                 break
 
             cantidad_a_usar = min(cantidad_restante, lote.cantidad_disponible)
+
             lote.cantidad_disponible -= cantidad_a_usar
+
             cantidad_restante -= cantidad_a_usar
 
             lotes_utilizados.append(
                 {
                     "lote_id": lote.id,
                     "codigo_lote": lote.codigo_lote,
-                    "cantidad": cantidad_a_usar,
+                    "cantidad": float(cantidad_a_usar),
+                    "costo_unitario": float(lote.costo_unitario),
+                    "asignado_en": datetime.utcnow().isoformat(),
                 }
             )
 
@@ -148,6 +194,7 @@ class InventarioService:
         observaciones=None,
     ):
         """Crear movimiento de inventario"""
+
         movimiento = MovimientoInventario(
             tipo=tipo,
             producto_id=producto_id,
@@ -160,13 +207,19 @@ class InventarioService:
         )
 
         # Actualizar stock del producto
+
         producto = Producto.query.get(producto_id)
+
         if tipo == "ENTRADA":
+
             producto.stock_actual += cantidad
+
         elif tipo == "SALIDA":
+
             producto.stock_actual -= cantidad
 
         db.session.add(movimiento)
+
         db.session.commit()
 
         return movimiento
@@ -174,14 +227,23 @@ class InventarioService:
     @staticmethod
     def initialize():
         """Inicializar políticas de inventario por defecto"""
+
         try:
+
             # Verificar si ya existen políticas activas
+
             politicas_existentes = PoliticasInventario.query.first()
+
             if politicas_existentes:
+
                 logger.info("Políticas de inventario ya existen")
+
+                db.session.commit()  # Commit la transacción para evitar ROLLBACK
+
                 return
 
             # Crear políticas por defecto
+
             politicas_default = PoliticasInventario(
                 nombre="Políticas por Defecto",
                 descripcion="Políticas de inventario estándar del sistema",
@@ -193,10 +255,13 @@ class InventarioService:
             )
 
             db.session.add(politicas_default)
+
             db.session.commit()
 
             logger.info("Políticas de inventario inicializadas correctamente")
 
         except Exception as e:
+
             logger.error(f"Error inicializando políticas de inventario: {e}")
+
             db.session.rollback()

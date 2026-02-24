@@ -1,0 +1,126 @@
+====================================================================================================================================================================================
+REPORTE DETALLADO DE INVENTARIO - ANALISIS POR PRODUCTO
+====================================================================================================================================================================================
+
+Fórmula: Stock Real = OC-INICIAL + Otras OC - Requisiciones Entregadas
+
+Generado: 2026-01-19 17:46:54
+
+SKU             Nombre                                   OC-INI       Otras OC     Req.Ent      Calculado    Stock Real   Diferencia   Estado    
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+PROD-001        Aceite lustrador para madera Rojo Atomiz 5            0            0            5            5            0            OK        
+PROD-002        Aceite lustrador para madera Rojo Botell 7            0            2            5            5            0            OK        
+PROD-003        Ajax Amonia (g)                          9            40           50           -1           -1           0            OK        
+PROD-004        Ajax en Polvo                            5            0            0            5            5            0            OK        
+PROD-005        Alcohol en gel galon 10 (g) (Mant)       19           0            0            19           19           0            OK        
+PROD-006        Alcohol en gel galon 20 (g) (Mant)       11           0            0            11           11           0            OK        
+PROD-007        Aspiradoras (Mant)                       4            0            0            4            4            0            OK        
+PROD-008        Bolsa Alta 50r 60x60                     -2000        2000         476          -476         -476         0            OK        
+PROD-009        Bolsa Chica 24x24                        10495        2000         495          12000        12000        0            OK        
+PROD-010        Bolsa Mediana 50x70                      780          0            30           750          750          0            OK        
+PROD-011        Bolsa Alta 60x90                         250          0            0            250          250          0            OK        
+PROD-012        Bomba destapacaños                       2            3            2            3            3            0            OK        
+PROD-013        Bote de basura residuos peligrosos (Mant 7            0            0            7            7            0            OK        
+PROD-014        Botes de basura chicos                   93           0            0            93           93           0            OK        
+PROD-015        Botes de basura grandes                  7            0            0            7            7            0            OK        
+PROD-016        Cepillo pelo de camello (vidrios)        3            0            0            3            3            0            OK        
+PROD-017        Escoba plástico Hechicera                2            8            3            7            7            0            OK        
+PROD-018        Cloralex                                 -8           36           13           15           15           0            OK        
+PROD-019        Cubeta Verde                             5            0            2            3            3            0            OK        
+PROD-020        Detergente en Polvo                      2            0            1            1            1            0            OK        
+PROD-021        Disco Bonet Blanco                       1            0            0            1            1            0            OK        
+PROD-022        Disco Bonet Canela                       0            0            0            0            0            0            OK        
+PROD-023        Disco Bonet Negro                        3            0            0            3            3            0            OK        
+PROD-024        Disco Bonet Verde                        9            0            0            9            9            0            OK        
+PROD-025        Easy off                                 4            0            0            4            4            0            OK        
+PROD-026        Escoba de mijo                           13           5            3            15           15           0            OK        
+PROD-027        Escoba plastico grande                   0            0            2            -2           -2           0            OK        
+PROD-028        Fabuloso                                 -19          36           14           3            3            0            OK        
+PROD-029        Fibra Blanca                             2            48           3            47           47           0            OK        
+PROD-030        Fibra Negra                              6            48           7            47           47           0            OK        
+PROD-031        Fibra Verde                              2            48           19           31           31           0            OK        
+PROD-032        Franela Blanca                           -10          50           5            35           35           0            OK        
+PROD-033        Guantes Amarillo 7                       30           15           1            44           44           0            OK        
+PROD-034        Guantes Amarillo 8                       40           5            12           33           33           0            OK        
+PROD-035        Guantes de nitrilo (Mant)                66           0            0            66           66           0            OK        
+PROD-036        Guantes Rojo 7                           -2           10           1            7            7            0            OK        
+PROD-037        Guantes Rojo 8                           -3           15           17           -5           -5           0            OK        
+PROD-038        Hipoclorito al 10%                       -33          80           57           -10          -10          0            OK        
+PROD-039        Hipoclorito al 13% (Mant)                20           0            0            20           20           0            OK        
+PROD-040        Jabon con cloro (g)                      -34          50           26           -9           -9           0            OK        
+PROD-041        Desengrasante Solvoplus HP (Mant)        20           0            1            19           19           0            OK        
+PROD-042        Jabon para Alfombras 10 kg Polvo         3            0            0            3            3            0            OK        
+PROD-043        Jabon para trastes (g)                   -11          40           7            22           22           0            OK        
+PROD-044        Jalador para Piso                        7            0            1            6            6            0            OK        
+PROD-045        Jalador para vidrios Azul                4            0            0            4            4            0            OK        
+PROD-046        Limpia vidrios (g)                       37           0            9            28           28           0            OK        
+PROD-047        Limpiador multiusos (fabuloso g)         66           0            62           4            4            0            OK        
+PROD-048        Limpiador p/acero inoxidable             1            0            0            1            1            0            OK        
+PROD-049        Limpiador para madera - Pledge           3            7            1            9            9            0            OK        
+PROD-050        Limpiador para piso de madera - Bruce    2            0            0            2            2            0            OK        
+PROD-051        Limpiador para piso de madera - DU CHATE 2            0            0            2            2            0            OK        
+PROD-052        Limpiador para pisos de madera - Alex    17           0            5            12           12           0            OK        
+PROD-053        Limpiador para serpentines (Mant)        0            0            15           -15          -15          0            OK        
+PROD-054        Masetas de mimbre (Mant)                 7            0            0            7            7            0            OK        
+PROD-055        Masetas de plastico color café (Mant)    10           0            0            10           10           0            OK        
+PROD-056        Mechudo                                  26           3            12           17           17           0            OK        
+PROD-057        Mechudo rojo                             4            0            0            4            4            0            OK        
+PROD-058        Micro Fibra Amarilla                     25           20           3            42           42           0            OK        
+PROD-059        Micro Fibra Amarilla (ch)                4            0            0            4            4            0            OK        
+PROD-060        Micro Fibra Azul                         2            20           8            14           14           0            OK        
+PROD-061        Micro Fibra Blanca                       8            0            5            3            3            0            OK        
+PROD-062        Micro Fibra Gris                         0            0            1            -1           -1           0            OK        
+PROD-063        Micro Fibra Verde                        -12          20           4            4            4            0            OK        
+PROD-064        Mop                                      2            0            0            2            2            0            OK        
+PROD-065        Papel Higienico (Rollo) Dalia            -726         756          549          -519         -519         0            OK        
+PROD-066        Papel Higienico Petalo (colchón)         -168         288          33           87           87           0            OK        
+PROD-067        Pastillas media luna sanitisantes        -184         200          74           -58          -58          0            OK        
+PROD-068        Pino del Bosque                          -6           12           14           -8           -8           0            OK        
+PROD-069        Pinol                                    -4           24           6            14           14           0            OK        
+PROD-070        Recojedor metalico                       7            0            0            7            7            0            OK        
+PROD-071        Sanitizante Biodegradable Fercom (Mant)  65           0            0            65           65           0            OK        
+PROD-072        Shampoo  para manos (g)                  0            0            20           -20          -20          0            OK        
+PROD-073        Tapete anti salpicadura                  -30          40           8            2            2            0            OK        
+PROD-074        Toalla (Rollo) PETALO                    -403         492          229          -140         -140         0            OK        
+PROD-075        Bolsa Gde 40x48                          -6250        9000         161          2589         2589         0            OK        
+PROD-076        Jabón Líquido para manos Rojo (g)        -50          100          10           40           40           0            OK        
+PROD-077        Fabuloso Concentrado (g)                 -50          100          0            50           50           0            OK        
+PROD-078        Guantes Amarillo 9                       -13          15           3            -1           -1           0            OK        
+PROD-079        Jerga Carpe                              -75          75           4            -4           -4           0            OK        
+PROD-080        Lampara Led MR-16                        -40          40           40           -40          -40          0            OK        
+PROD-081        Lampara FLC Lineal                       -30          30           25           -25          -25          0            OK        
+PROD-082        LUM SOB TECH                             -4           4            4            -4           -4           0            OK        
+PROD-083        LUM BL FLAT                              -4           4            4            -4           -4           0            OK        
+PROD-084        Lampara Led Illux TL-1530                -2           2            0            0            0            0            OK        
+PROD-085        Cepillo Lava Vidrios                     -1           3            0            2            2            0            OK        
+PROD-086        Disco Melamina 20                        -5           5            0            0            0            0            OK        
+PROD-087        Disco Bonette 19                         -11          11           0            0            0            0            OK        
+PROD-088        Guantes Rojo 9                           -5           10           1            4            4            0            OK        
+PROD-089        Franela Roja                             -25          25           5            -5           -5           0            OK        
+PROD-090        Franela Gris                             -25          25           5            -5           -5           0            OK        
+PROD-091        Atomizador 1/2 lt                        -20          20           1            -1           -1           0            OK        
+PROD-092        Disco de piso Canela 19                  -10          10           2            -2           -2           0            OK        
+PROD-093        Disco de piso Azul 19                    -5           5            0            0            0            0            OK        
+PROD-094        Limpiador para vidrios Windex            -12          12           1            -1           -1           0            OK        
+PROD-095        Fibra para Trastes Verde con Amarillo    -4           24           1            19           19           0            OK        
+PROD-096        Micro Fibra                              -20          30           0            10           10           0            OK        
+PROD-097        Master Trapeador                         -9           9            0            0            0            0            OK        
+PROD-098        Cuñas de 3 Pulgadas                      -5           5            0            0            0            0            OK        
+PROD-099        Espátula Flexible de 2 pulgadas          -5           5            0            0            0            0            OK        
+PROD-100        Dispensador de Jabón                     -2           2            0            0            0            0            OK        
+PROD-101        Dispensador de Toalla                    -2           2            0            0            0            0            OK        
+PROD-102        Dispensador de Papel Jumbo               -2           2            0            0            0            0            OK        
+PROD-103        Cepillos Lava                            -5           5            0            0            0            0            OK        
+PROD-104        Repuesto par Master Trapeador            -1           1            0            0            0            0            OK        
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+RESUMEN: 104/104 productos correctos, 0 con errores
+
+====================================================================================================================================================================================
+TOTALES
+====================================================================================================================================================================================
+Total OC-INICIAL: 1880 unidades
+Total Otras OC: 16000 unidades
+Total Requisiciones: 2574 unidades
+Total Stock Real: 15305 unidades
+Calculado (OC-INI + Otras OC - Req): 15305 unidades

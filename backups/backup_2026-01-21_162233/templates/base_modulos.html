@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Almacén PINFRA{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/icono.png') }}">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos Corporativos -->
+    <link href="{{ url_for('static', filename='css/corporate.css') }}" rel="stylesheet">
+    
+    <style>
+        /* IMPORTANTE: Todos los módulos ocultos por defecto hasta que JS los filtre */
+        .sidebar-item-custom[data-modulo] {
+            display: none !important;
+        }
+        
+        /* Navbar mejorado */
+        .top-navbar {
+            background: white;
+            border-bottom: 3px solid #0066CC;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand-custom {
+            font-weight: 700;
+            color: #003366 !important;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand-custom img {
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+
+        /* Contenedor principal con sidebar */
+        .main-container {
+            display: flex;
+            margin-top: 0;
+        }
+
+        .sidebar-wrapper {
+            width: 180px;
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+            border-right: 1px solid #e9ecef;
+            min-height: calc(100vh - 56px);
+            position: sticky;
+            top: 56px;
+            overflow-y: auto;
+        }
+
+        .sidebar-header-custom {
+            padding: 1rem;
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 700;
+            color: #003366;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-menu-custom {
+            list-style: none;
+            padding: 1rem 0;
+            margin: 0;
+        }
+
+        .sidebar-item-custom {
+            margin: 0;
+        }
+
+        .sidebar-link-custom {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-link-custom:hover {
+            background-color: rgba(0,102,204,0.05);
+            border-left-color: #0066CC;
+            color: #0066CC;
+        }
+
+        .sidebar-link-custom.active {
+            background-color: rgba(0,102,204,0.1);
+            border-left-color: #0066CC;
+            color: #0066CC;
+            font-weight: 600;
+        }
+
+        .sidebar-link-custom i {
+            width: 20px;
+            margin-right: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-icon-text {
+            flex: 1;
+        }
+
+        /* Contenido principal */
+        .content-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #f5f7fa;
+            min-height: calc(100vh - 56px);
+        }
+
+        .content-header {
+            background: white;
+            padding: 2rem;
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 2rem;
+        }
+
+        .content-header h1 {
+            color: #003366;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .content-main {
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        /* Hamburger button para móvil */
+        .hamburger-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #003366;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 767.98px) {
+            .main-container {
+                flex-wrap: wrap;
+            }
+
+            .sidebar-wrapper {
+                position: fixed;
+                left: -180px;
+                top: 56px;
+                width: 180px;
+                height: calc(100vh - 56px);
+                z-index: 1020;
+                transition: left 0.3s ease;
+                box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+            }
+
+            .sidebar-wrapper.show {
+                left: 0;
+            }
+
+            .content-wrapper {
+                width: 100%;
+                min-height: calc(100vh - 56px);
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: none;
+                z-index: 1010;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .hamburger-toggle {
+                display: block;
+            }
+
+            .content-header {
+                padding: 1.5rem;
+            }
+
+            .content-main {
+                padding: 0 1rem 1rem 1rem;
+            }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar top-navbar">
+        <div class="container-fluid">
+            <button class="hamburger-toggle" id="sidebarToggleMobile">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand-custom" href="/dashboard">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" width="45" height="45">
+                <span>REQUISICIÓN</span>
+            </a>
+            <div class="ms-auto">
+                <span style="color: #003366; margin-right: 1rem; font-weight: 600;">
+                    <i class="fas fa-user-circle me-1"></i>
+                    <span id="usuarioNombre">Usuario</span>
+                </span>
+                <button class="btn btn-outline-primary btn-sm" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar-wrapper" id="sidebarWrapper">
+            <div class="sidebar-header-custom">
+                <i class="fas fa-cube me-2"></i>Módulos
+            </div>
+            <ul class="sidebar-menu-custom" id="sidebarMenu">
+                <!-- Módulos - Se filtran por JavaScript según el rol del usuario -->
+                <li class="sidebar-item-custom" data-modulo="inventario">
+                    <a href="/inventario" class="sidebar-link-custom" data-page="inventario">
+                        <i class="fas fa-boxes"></i>
+                        <span class="sidebar-icon-text">Inventario</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="requisiciones">
+                    <a href="/requisiciones" class="sidebar-link-custom" data-page="requisiciones">
+                        <i class="fas fa-list-check"></i>
+                        <span class="sidebar-icon-text">Requisiciones</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="compras">
+                    <a href="/compras" class="sidebar-link-custom" data-page="compras">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="sidebar-icon-text">Compras</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="proveedores">
+                    <a href="/proveedores" class="sidebar-link-custom" data-page="proveedores">
+                        <i class="fas fa-handshake"></i>
+                        <span class="sidebar-icon-text">Proveedores</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="reportes">
+                    <a href="/reportes" class="sidebar-link-custom" data-page="reportes">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="sidebar-icon-text">Reportes</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="usuarios">
+                    <a href="/usuarios" class="sidebar-link-custom" data-page="usuarios">
+                        <i class="fas fa-users"></i>
+                        <span class="sidebar-icon-text">Usuarios</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="permisos">
+                    <a href="/permisos" class="sidebar-link-custom" data-page="permisos">
+                        <i class="fas fa-lock"></i>
+                        <span class="sidebar-icon-text">Permisos</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="configuracion">
+                    <a href="/configuracion" class="sidebar-link-custom" data-page="configuracion">
+                        <i class="fas fa-cog"></i>
+                        <span class="sidebar-icon-text">Configuración</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="ia">
+                    <a href="/ia" class="sidebar-link-custom" data-page="ia">
+                        <i class="fas fa-brain"></i>
+                        <span class="sidebar-icon-text">IA</span>
+                    </a>
+                </li>
+                <li class="sidebar-item-custom" data-modulo="alertas">
+                    <a href="/alertas-recomendaciones" class="sidebar-link-custom" data-page="alertas-recomendaciones">
+                        <i class="fas fa-bell"></i>
+                        <span class="sidebar-icon-text">Alertas</span>
+                    </a>
+                </li>
+            </ul>
+            
+
+        </aside>
+
+        <!-- Sidebar Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Content Area -->
+        <main class="content-wrapper">
+            {% block page_content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Client -->
+    <script src="{{ url_for('static', filename='js/api-client.js') }}?v=4.0"></script>
+    
+    <!-- Scripts base -->
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=4.0"></script>
+    
+    <!-- Control de Módulos por Rol -->
+    <script src="{{ url_for('static', filename='js/modulos-control.js') }}?v=4.1"></script>
+
+    <!-- FILTRADO DE MÓDULOS POR ROL - EJECUTAR INMEDIATAMENTE -->
+    <script>
+    (function filtrarSidebar() {
+        // Mapeo de módulos por rol
+        const MODULOS_ROL = {
+            'Administrador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'usuarios', 'permisos', 'configuracion', 'ia', 'alertas'],
+            'Coordinador': ['inventario', 'requisiciones', 'captura-requisiciones', 'compras', 'proveedores', 'reportes', 'ia', 'alertas'],
+            'Almacén': ['inventario', 'requisiciones', 'compras', 'proveedores', 'reportes', 'alertas'],
+            'Supervisor de Intendencia': ['inventario', 'requisiciones', 'captura-requisiciones'],
+            'Auxiliar de Intendencia': ['requisiciones', 'captura-requisiciones'],
+            'Mantenimiento': ['requisiciones', 'captura-requisiciones'],
+            'Compras': ['inventario', 'compras', 'proveedores', 'reportes']
+        };
+        
+        // Obtener rol del localStorage
+        var rol = 'Auxiliar de Intendencia';
+        var nombreUsuario = 'Usuario';
+        try {
+            var usuarioStr = localStorage.getItem('usuario');
+            console.log('📦 localStorage usuario:', usuarioStr);
+            if (usuarioStr) {
+                var usuario = JSON.parse(usuarioStr);
+                nombreUsuario = usuario.nombre || usuario.username || 'Usuario';
+                // Actualizar el nombre en el header
+                var spanNombre = document.getElementById('usuarioNombre');
+                if (spanNombre) {
+                    spanNombre.textContent = nombreUsuario;
+                }
+                rol = usuario.rol || 'Auxiliar de Intendencia';
+            }
+        } catch(e) { console.error('Error parseando usuario:', e); }
+        
+        var permitidos = MODULOS_ROL[rol] || ['requisiciones'];
+        console.log('🔐 FILTRO SIDEBAR - ROL:', rol, '| PERMITIDOS:', permitidos);
+        
+        // Obtener todos los items del sidebar
+        var items = document.querySelectorAll('.sidebar-item-custom[data-modulo]');
+        console.log('📊 Encontrados', items.length, 'elementos con data-modulo');
+        
+        items.forEach(function(item) {
+            var modulo = item.getAttribute('data-modulo');
+            if (permitidos.includes(modulo)) {
+                item.style.cssText = 'display: block !important;';
+                console.log('✅ VISIBLE:', modulo);
+            } else {
+                item.style.cssText = 'display: none !important;';
+                console.log('❌ OCULTO:', modulo);
+            }
+        });
+        
+        console.log('🔐 Filtrado de sidebar completado');
+    })();
+    </script>
+
+    <script>
+        // Sidebar toggle for mobile
+        const hamburger = document.getElementById('sidebarToggleMobile');
+        const sidebar = document.getElementById('sidebarWrapper');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+                overlay.classList.toggle('show');
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('show');
+                overlay.classList.remove('show');
+            });
+        }
+
+        // Close sidebar when clicking a link on mobile
+        const sidebarLinks = document.querySelectorAll('.sidebar-link-custom');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.remove('show');
+                    overlay.classList.remove('show');
+                }
+            });
+        });
+
+        // Mark active link
+        const currentPage = window.location.pathname;
+        sidebarLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            if (currentPage === href || currentPage.startsWith(href.replace(/\/$/, ''))) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

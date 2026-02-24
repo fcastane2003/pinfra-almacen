@@ -31,6 +31,8 @@ from src.routes.auditoria import auditoria_bp
 from src.routes.acceso import acceso_bp
 from src.routes.dashboard import dashboard_bp
 from src.routes.prediccion import prediccion_bp
+from src.routes.reportes_peps import reportes_peps_bp
+from src.routes.reportes_auditoria import reportes_auditoria_bp
 from src.config.logging_config import setup_logging
 from src.utils.route_helpers import register_error_handlers
 from src.services.inventario_service import InventarioService
@@ -50,6 +52,21 @@ def create_app(config_env=None):
     # Aplicar configuracion
     app.config.from_object(config[config_env])
 
+    # Deshabilitar caché de Jinja2 para desarrollo
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
+    app.jinja_env.cache = None
+    app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0  # No cachear archivos estáticos
+
+    # Middleware para prevenir caché de navegador
+    @app.after_request
+    def add_no_cache_headers(response):
+        response.headers["Cache-Control"] = (
+            "no-store, no-cache, must-revalidate, max-age=0"
+        )
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+        return response
+
     # Configurar logging centralizado
     logger = setup_logging(app)
 
@@ -67,8 +84,8 @@ def create_app(config_env=None):
         app=app,
         key_func=get_remote_address,
         default_limits=[
-            "2000 per day",
-            "500 per hour",
+            "20000 per day",
+            "5000 per hour",
         ],
     )
     print("[OK] Rate limiter configurado")
@@ -92,6 +109,8 @@ def create_app(config_env=None):
         (acceso_bp, "/api/acceso"),
         (dashboard_bp, "/api/dashboard"),
         (prediccion_bp, "/api/prediccion"),
+        (reportes_peps_bp, "/api/reportes-peps"),
+        (reportes_auditoria_bp, "/api/reportes-auditoria"),
     ]
 
     for bp, prefix in blueprints_list:
@@ -110,6 +129,7 @@ def create_app(config_env=None):
     # Registrar documentacion Swagger/OpenAPI
     try:
         from src.docs.swagger import create_api
+
         create_api(app)
         print("  [OK] docs_bp (Swagger) registrado")
     except Exception as e:
@@ -136,7 +156,9 @@ def create_app(config_env=None):
 
     @app.route("/service-worker.js")
     def service_worker():
-        return send_from_directory(app.static_folder, "service-worker.js", mimetype="application/javascript")
+        return send_from_directory(
+            app.static_folder, "service-worker.js", mimetype="application/javascript"
+        )
 
     @app.route("/manifest.json")
     def manifest():
@@ -144,7 +166,9 @@ def create_app(config_env=None):
 
     @app.route("/favicon.ico")
     def favicon():
-        return send_from_directory(app.static_folder, "favicon.ico", mimetype="image/x-icon")
+        return send_from_directory(
+            app.static_folder, "favicon.ico", mimetype="image/x-icon"
+        )
 
     @app.route("/login")
     def login():
@@ -219,11 +243,14 @@ def create_app(config_env=None):
     # Inicializar servicios
     with app.app_context():
         # Crear tablas si no existen
+        # NOTA: create_all() no actualiza tablas existentes, solo crea las que faltan
+        # Si hay cambios de esquema, necesitas eliminar la base de datos manualmente
         db.create_all()
 
         # Inicializar datos base si es necesario
         try:
             from database.init_data import init_db_data
+
             init_db_data(app)
         except Exception:
             pass
@@ -253,5 +280,5 @@ if __name__ == "__main__":
     app.run(
         host=app.config.get("HOST", "0.0.0.0"),
         port=app.config.get("PORT", 5000),
-        debug=app.config.get("DEBUG", True),
+        debug=False,  # Disabled to prevent Werkzeug restart issues
     )

@@ -1,0 +1,435 @@
+{
+  "fecha_auditoria": "2026-02-11 13:09:19",
+  "modulo": "Usuarios",
+  "version": "2.0",
+  "estado_general": "EXCELENTE - Sistema completo de usuarios y seguridad",
+  "secciones": {
+    "estructura_usuarios": {
+      "usuarios": {
+        "registros": 15,
+        "columnas": [
+          {
+            "nombre": "codigo",
+            "tipo": "VARCHAR(10)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "VARCHAR(100)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "email",
+            "tipo": "VARCHAR(100)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "username",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "password_hash",
+            "tipo": "VARCHAR(255)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "rol_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "area_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "turno_id",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "telefono",
+            "tipo": "VARCHAR(20)",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "activo",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "ultimo_login",
+            "tipo": "DATETIME",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "intentos_fallidos",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "bloqueado_hasta",
+            "tipo": "DATETIME",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "debe_cambiar_password",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "roles": {
+        "registros": 9,
+        "columnas": [
+          {
+            "nombre": "codigo",
+            "tipo": "VARCHAR(50)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "nombre",
+            "tipo": "VARCHAR(100)",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "descripcion",
+            "tipo": "TEXT",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "nivel_jerarquia",
+            "tipo": "INTEGER",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "activo",
+            "tipo": "BOOLEAN",
+            "nullable": true,
+            "default": null
+          },
+          {
+            "nombre": "id",
+            "tipo": "INTEGER",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "creado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          },
+          {
+            "nombre": "actualizado_en",
+            "tipo": "DATETIME",
+            "nullable": false,
+            "default": null
+          }
+        ]
+      },
+      "privilegios": {
+        "error": "no such table: privilegios"
+      },
+      "rol_privilegio": {
+        "error": "no such table: rol_privilegio"
+      }
+    },
+    "sistema_autenticacion": {
+      "jwt_tokens": {
+        "access_token": true,
+        "refresh_token": true,
+        "token_expiration": true
+      },
+      "seguridad": {
+        "bcrypt_hashing": true,
+        "rate_limiting": true,
+        "password_validation": true
+      },
+      "sesiones": {
+        "login_tracking": true,
+        "logout_proper": true,
+        "session_management": true
+      },
+      "estadisticas_usuarios": {
+        "total": 15,
+        "activos": 15,
+        "inactivos": 0,
+        "roles_utilizados": 7
+      }
+    },
+    "roles_permisos": {
+      "roles": [
+        {
+          "id": 1,
+          "nombre": "Administrador",
+          "nivel_jerarquia": 1,
+          "usuarios_asignados": 1
+        },
+        {
+          "id": 2,
+          "nombre": "Coordinador",
+          "nivel_jerarquia": 2,
+          "usuarios_asignados": 1
+        },
+        {
+          "id": 8,
+          "nombre": "Supervisor de Intendencia",
+          "nivel_jerarquia": 2,
+          "usuarios_asignados": 1
+        },
+        {
+          "id": 9,
+          "nombre": "Auxiliar de Intendencia",
+          "nivel_jerarquia": 2,
+          "usuarios_asignados": 9
+        },
+        {
+          "id": 3,
+          "nombre": "Supervisor",
+          "nivel_jerarquia": 3,
+          "usuarios_asignados": 0
+        },
+        {
+          "id": 4,
+          "nombre": "Almacén",
+          "nivel_jerarquia": 4,
+          "usuarios_asignados": 1
+        },
+        {
+          "id": 5,
+          "nombre": "Usuario",
+          "nivel_jerarquia": 5,
+          "usuarios_asignados": 0
+        },
+        {
+          "id": 6,
+          "nombre": "Supervisor de Mantenimiento",
+          "nivel_jerarquia": 6,
+          "usuarios_asignados": 1
+        },
+        {
+          "id": 7,
+          "nombre": "Mantenimiento",
+          "nivel_jerarquia": 7,
+          "usuarios_asignados": 1
+        }
+      ],
+      "error": "no such table: privilegios"
+    },
+    "funcionalidades_gestion": {
+      "gestion_usuarios": {
+        "crear_usuario": true,
+        "editar_usuario": true,
+        "eliminar_usuario": true,
+        "activar_desactivar": true,
+        "cambiar_password": true,
+        "reset_password": true,
+        "estados_soportados": [
+          1
+        ]
+      },
+      "gestion_roles": {
+        "crear_rol": true,
+        "editar_rol": true,
+        "asignar_permisos": true,
+        "jerarquia_roles": true,
+        "niveles_jerarquia": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "seguridad": {
+        "validacion_password": true,
+        "logs_auditoria": true,
+        "rate_limiting": true,
+        "encriptacion_datos": true
+      },
+      "interfaz_usuario": {
+        "formularios_crud": true,
+        "tablas_paginadas": true,
+        "filtros_busqueda": true,
+        "modales_edicion": true,
+        "notificaciones": true
+      }
+    },
+    "logs_auditoria": {
+      "sistema_logs": {
+        "audit_service": true,
+        "system_logger": true,
+        "login_tracking": true,
+        "user_actions": true
+      },
+      "tipos_logs": [
+        "Inicio de sesión",
+        "Cambio de contraseña",
+        "Creación de usuario",
+        "Modificación de usuario",
+        "Eliminación de usuario",
+        "Cambio de rol",
+        "Acceso a módulos"
+      ],
+      "logs_archivos": {
+        "directorio": "C:\\Users\\francisco.castaneda\\almacen-pinfra\\logs",
+        "archivos_logs": 0,
+        "archivos_recientes": []
+      }
+    },
+    "archivos_modulo": {
+      "backend_usuarios": {
+        "ruta": "src/routes/usuarios.py",
+        "existe": true,
+        "tamano_kb": 8.8
+      },
+      "backend_auth": {
+        "ruta": "src/routes/auth.py",
+        "existe": true,
+        "tamano_kb": 10.95
+      },
+      "modelos_usuarios": {
+        "ruta": "src/models/usuarios.py",
+        "existe": true,
+        "tamano_kb": 7.25
+      },
+      "audit_service": {
+        "ruta": "src/services/audit_service.py",
+        "existe": true,
+        "tamano_kb": 18.76
+      },
+      "template": {
+        "ruta": "templates/modules/usuarios.html",
+        "existe": true,
+        "tamano_kb": 8.87
+      },
+      "javascript": {
+        "ruta": "static/js/usuarios.js",
+        "existe": true,
+        "tamano_kb": 16.49
+      },
+      "total_tamano_kb": 71.12
+    },
+    "seguridad": {
+      "autenticacion": {
+        "jwt_tokens": true,
+        "bcrypt_passwords": true,
+        "session_management": true,
+        "token_expiration": true,
+        "passwords_hashed": true
+      },
+      "autorizacion": {
+        "role_based_access": true,
+        "permission_system": true,
+        "route_protection": true,
+        "api_rate_limiting": true,
+        "roles_activos": 9
+      },
+      "validaciones": {
+        "password_strength": true,
+        "input_sanitization": true,
+        "sql_injection_protection": true,
+        "csrf_protection": true
+      },
+      "auditoria": {
+        "login_logs": true,
+        "user_action_logs": true,
+        "security_events": true,
+        "audit_trail": true
+      }
+    },
+    "mejoras_potenciales": [
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Alta",
+        "descripcion": "Implementar sistema de recuperación de contraseña por email."
+      },
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Alta",
+        "descripcion": "Implementar autenticación de dos factores (2FA) para mayor seguridad."
+      },
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Media",
+        "descripcion": "Implementar gestión avanzada de sesiones con invalidación remota."
+      },
+      {
+        "categoria": "Funcionalidad",
+        "prioridad": "Baja",
+        "descripcion": "Agregar perfiles de usuario con información adicional (foto, teléfono, etc.)."
+      },
+      {
+        "categoria": "UX",
+        "prioridad": "Media",
+        "descripcion": "Implementar sistema de notificaciones para eventos de usuario."
+      },
+      {
+        "categoria": "Auditoría",
+        "prioridad": "Media",
+        "descripcion": "Mejorar sistema de logs con más detalles de acciones de usuario."
+      },
+      {
+        "categoria": "Administración",
+        "prioridad": "Baja",
+        "descripcion": "Implementar importación masiva de usuarios desde Excel/CSV."
+      },
+      {
+        "categoria": "Visualización",
+        "prioridad": "Baja",
+        "descripcion": "Crear dashboard con estadísticas detalladas de usuarios y actividad."
+      },
+      {
+        "categoria": "Seguridad",
+        "prioridad": "Media",
+        "descripcion": "Implementar políticas avanzadas de contraseña (historial, complejidad)."
+      }
+    ]
+  },
+  "resumen": {
+    "usuarios_total": 15,
+    "roles_total": 9,
+    "archivos_analizados": 6,
+    "mejoras_identificadas": 9
+  }
+}
