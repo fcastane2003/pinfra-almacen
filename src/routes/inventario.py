@@ -10,6 +10,8 @@ from src.models.inventario import Producto
 from src.models.inventario import UnidadMedida
 from src.models.inventario import Marca, CategoriaProducto
 from src.models.inventario import Lote
+from src.models import db
+from sqlalchemy import func
 
 inventario_bp = Blueprint("inventario", __name__, url_prefix="/api/inventario")
 
@@ -129,5 +131,61 @@ def get_lote(lote_id):
         if not l:
             return jsonify({"error": "Lote no encontrado"}), 404
         return jsonify(_lote_to_dict(l)), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@inventario_bp.route("/categorias", methods=["GET"])
+@jwt_required()
+def get_categorias():
+    try:
+        items = [
+            {"id": c.id, "nombre": getattr(c, "nombre", None)}
+            for c in CategoriaProducto.query.order_by(CategoriaProducto.nombre).all()
+        ]
+        return jsonify({"data": items, "total": len(items)}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@inventario_bp.route("/estadisticas", methods=["GET"])
+@jwt_required()
+def get_estadisticas():
+    try:
+        total_productos = Producto.query.count()
+        total_categorias = CategoriaProducto.query.count()
+        try:
+            stock_bajo = Producto.query.filter(
+                Producto.stock_actual < Producto.stock_minimo
+            ).count()
+        except Exception:
+            stock_bajo = 0
+
+        # Calcular valor total: sumar stock_actual * costo_unitario (o precio_unitario)
+        costo_attr = None
+        if hasattr(Producto, "costo_unitario"):
+            costo_attr = getattr(Producto, "costo_unitario")
+        elif hasattr(Producto, "precio_unitario"):
+            costo_attr = getattr(Producto, "precio_unitario")
+
+        if costo_attr is not None:
+            valor_total = (
+                db.session.query(func.sum(Producto.stock_actual * costo_attr)).scalar()
+                or 0
+            )
+        else:
+            valor_total = 0
+
+        return (
+            jsonify(
+                {
+                    "total_productos": int(total_productos),
+                    "total_categorias": int(total_categorias),
+                    "stock_bajo": int(stock_bajo),
+                    "valor_total": float(valor_total) if valor_total is not None else 0,
+                }
+            ),
+            200,
+        )
     except Exception as e:
         return jsonify({"error": str(e)}), 500
