@@ -16,6 +16,9 @@ class Proveedor(BaseModel):
     email = db.Column(db.String(100))
     telefono = db.Column(db.String(20))
     cuenta_bancaria = db.Column(db.String(50))
+    rfc = db.Column(db.String(13))
+    clabe = db.Column(db.String(18))
+    banco = db.Column(db.String(100))
     terminos_pago = db.Column(db.String(50))
     dias_entrega = db.Column(db.Integer, default=5)
     activo = db.Column(db.Boolean, default=True)
@@ -30,12 +33,16 @@ class OrdenCompra(BaseModel):
     
     numero = db.Column(db.String(50), unique=True, nullable=False)  # ORD-20241210-001
     proveedor_id = db.Column(db.Integer, db.ForeignKey('proveedores.id'), nullable=False)
+    requisicion_id = db.Column(db.Integer, db.ForeignKey('requisiciones.id'))
     
     fecha_creacion = db.Column(db.Date, nullable=False)
     fecha_estimada_entrega = db.Column(db.Date)
     fecha_entrega_real = db.Column(db.Date)
     
-    estado = db.Column(db.String(20))  # Creada, Aprobada, Facturada, Completada
+    estado = db.Column(db.String(20), default='Creada')  # Creada, Aprobada, Facturada, Completada
+    estado_pago = db.Column(db.String(20), default='Pendiente')  # Pendiente, Pagado
+    fecha_pago = db.Column(db.DateTime)
+    comprobante_pago_ruta = db.Column(db.String(500))
     total = db.Column(db.Numeric(12, 2))
     
     creado_por_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'))
@@ -49,6 +56,7 @@ class OrdenCompra(BaseModel):
     # Relaciones
     creado_por = db.relationship('Usuario', foreign_keys=[creado_por_id], backref='ordenes_compra_creadas')
     aprobado_por = db.relationship('Usuario', foreign_keys=[aprobado_por_id], backref='ordenes_compra_aprobadas')
+    requisicion = db.relationship('Requisicion', backref='ordenes_compra')
     detalles = db.relationship('OrdenCompraDetalle', backref='orden', cascade='all, delete-orphan')
 
 
@@ -118,12 +126,6 @@ class FacturaDetalle(BaseModel):
         """Calcula monto automáticamente"""
         self.monto = float(self.cantidad) * float(self.precio_unitario)
         return float(self.monto)
-
-
-class MovimientoInventario(BaseModel):
-    """Modelo de Movimiento de Inventario - IMPORTADO DE INVENTARIO"""
-    # Este modelo ya existe en src/models/inventario.py
-    # No se redefine aquí para evitar conflictos
 
 
 class PrecioHistorico(BaseModel):

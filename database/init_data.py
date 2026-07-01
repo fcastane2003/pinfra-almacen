@@ -104,6 +104,24 @@ def init_db_data(app):
                 'descripcion': 'Personal de mantenimiento',
                 'nivel_jerarquia': 7
             },
+            {
+                'codigo': 'SERV_GEN',
+                'nombre': 'Servicios Generales',
+                'descripcion': 'Crea requisiciones y selecciona cotizaciones',
+                'nivel_jerarquia': 3
+            },
+            {
+                'codigo': 'JEFE_COMPRAS',
+                'nombre': 'Jefe de Compras',
+                'descripcion': 'Gestiona órdenes de compra y proveedores',
+                'nivel_jerarquia': 2
+            },
+            {
+                'codigo': 'CXP',
+                'nombre': 'Cuentas por Pagar',
+                'descripcion': 'Aprueba compras y ejecuta pagos',
+                'nivel_jerarquia': 2
+            },
         ]
         
         for rol_data in roles_data:
@@ -119,6 +137,65 @@ def init_db_data(app):
             if not existe:
                 priv = RolPrivilegio(rol_id=rol.id, modulo='requisiciones', accion='leer', permitido=True)
                 db.session.add(priv)
+        db.session.commit()
+
+        # 4.1. Asignar privilegios base a nuevos roles de proceso de compra
+        print("  • Asignando privilegios base a roles del proceso de compra...")
+        privilegios_por_rol = {
+            'SERV_GEN': [
+                ('requisiciones', 'leer'),
+                ('requisiciones', 'crear'),
+                ('requisiciones', 'actualizar'),
+                ('compras', 'leer'),
+                ('proveedores', 'leer'),
+                ('proceso_compra', 'leer'),
+                ('proceso_compra', 'crear'),
+                ('proceso_compra', 'actualizar')
+            ],
+            'JEFE_COMPRAS': [
+                ('compras', 'leer'),
+                ('compras', 'crear'),
+                ('compras', 'actualizar'),
+                ('proveedores', 'leer'),
+                ('proveedores', 'crear'),
+                ('proveedores', 'actualizar'),
+                ('facturas', 'leer'),
+                ('facturas', 'crear'),
+                ('proceso_compra', 'leer'),
+                ('proceso_compra', 'actualizar')
+            ],
+            'CXP': [
+                ('compras', 'leer'),
+                ('facturas', 'leer'),
+                ('facturas', 'actualizar'),
+                ('pagos', 'leer'),
+                ('pagos', 'crear'),
+                ('pagos', 'actualizar'),
+                ('proceso_compra', 'leer'),
+                ('proceso_compra', 'actualizar')
+            ]
+        }
+
+        for rol_codigo, permisos in privilegios_por_rol.items():
+            rol = Rol.query.filter_by(codigo=rol_codigo).first()
+            if not rol:
+                continue
+
+            for modulo, accion in permisos:
+                existe = RolPrivilegio.query.filter_by(
+                    rol_id=rol.id,
+                    modulo=modulo,
+                    accion=accion
+                ).first()
+                if not existe:
+                    db.session.add(
+                        RolPrivilegio(
+                            rol_id=rol.id,
+                            modulo=modulo,
+                            accion=accion,
+                            permitido=True
+                        )
+                    )
         db.session.commit()
         
         # 5. Crear usuario administrador
@@ -326,7 +403,7 @@ if __name__ == '__main__':
         print('  • Asignando privilegios base a roles nuevos...')
         modulos = ['requisiciones', 'inventario', 'reportes']
         acciones = ['leer', 'crear', 'actualizar', 'eliminar']
-        roles_codigos = ['SUP_MANT', 'MANT']
+        roles_codigos = ['SUP_MANT', 'MANT', 'SERV_GEN', 'JEFE_COMPRAS', 'CXP']
         for rol_codigo in roles_codigos:
             rol = Rol.query.filter_by(codigo=rol_codigo).first()
             if rol:
