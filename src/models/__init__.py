@@ -13,6 +13,7 @@ from src.models.requisiciones import (
 from src.models.compras import (
     Proveedor, OrdenCompra, OrdenCompraDetalle, Factura, FacturaDetalle, PrecioHistorico
 )
+from src.models.proceso_compra import SolicitudCompra, PagoProveedor
 from src.models.auditoria import Auditoria, ConfiguracionSistema
 from src.models.alertas import Alerta, PrediccionDemanda
 
@@ -23,7 +24,7 @@ __all__ = [
     'Lote', 'MovimientoInventario',
     'Requisicion', 'RequisicionDetalle', 'RequisicionEstado', 'Entrega',
     'Proveedor', 'OrdenCompra', 'OrdenCompraDetalle', 'Factura',
-    'PrecioHistorico',
+    'PrecioHistorico', 'SolicitudCompra', 'PagoProveedor',
     'Auditoria', 'ConfiguracionSistema',
     'Alerta', 'PrediccionDemanda'
 ]

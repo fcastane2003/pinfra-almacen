@@ -15,7 +15,8 @@ from src.models import db
 from src.routes import (
     auth_bp, inventario_bp, requisiciones_bp, usuarios_bp,
     compras_bp, reportes_bp, configuracion_bp, modulos_bp,
-    permisos_bp, proveedores_bp, alertas_bp, sistema_bp, ia_bp
+    permisos_bp, proveedores_bp, alertas_bp, sistema_bp, ia_bp,
+    proceso_compra_bp
 )
 from src.config.logging_config import setup_logging
 from src.utils.route_helpers import register_error_handlers
@@ -44,7 +45,7 @@ def create_app(config_env=None):
     CORS(app)
 
     # Configurar límites de rate limiting
-    print("🔄 Configurando rate limiter...")
+    print("Configurando rate limiter...")
     from flask_limiter import Limiter
     from flask_limiter.util import get_remote_address
     limiter = Limiter(
@@ -52,92 +53,98 @@ def create_app(config_env=None):
         key_func=get_remote_address,
         default_limits=["200 per day", "50 per hour"]
     )
-    print("✅ Rate limiter configurado")
+    print("Rate limiter configurado")
 
     # Registrar blueprints
-    print("🔄 Registrando blueprints...")
+    print("Registrando blueprints...")
     try:
         app.register_blueprint(auth_bp, url_prefix='/api/auth')
-        print("  ✅ auth_bp registrado")
+        print("  [OK] auth_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando auth_bp: {e}")
+        print(f"  [ERR] Error registrando auth_bp: {e}")
         
     try:
         app.register_blueprint(inventario_bp, url_prefix='/api/inventario')
-        print("  ✅ inventario_bp registrado")
+        print("  [OK] inventario_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando inventario_bp: {e}")
+        print(f"  [ERR] Error registrando inventario_bp: {e}")
         
     try:
         app.register_blueprint(requisiciones_bp, url_prefix='/api/requisiciones')
-        print("  ✅ requisiciones_bp registrado")
+        print("  [OK] requisiciones_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando requisiciones_bp: {e}")
+        print(f"  [ERR] Error registrando requisiciones_bp: {e}")
         
     try:
         app.register_blueprint(usuarios_bp, url_prefix='/api/usuarios')
-        print("  ✅ usuarios_bp registrado")
+        print("  [OK] usuarios_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando usuarios_bp: {e}")
+        print(f"  [ERR] Error registrando usuarios_bp: {e}")
         
     try:
         app.register_blueprint(compras_bp, url_prefix='/api/compras')
-        print("  ✅ compras_bp registrado")
+        print("  [OK] compras_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando compras_bp: {e}")
+        print(f"  [ERR] Error registrando compras_bp: {e}")
         
     try:
         app.register_blueprint(reportes_bp, url_prefix='/api/reportes')
-        print("  ✅ reportes_bp registrado")
+        print("  [OK] reportes_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando reportes_bp: {e}")
+        print(f"  [ERR] Error registrando reportes_bp: {e}")
         
     try:
         app.register_blueprint(configuracion_bp, url_prefix='/api/configuracion')
-        print("  ✅ configuracion_bp registrado")
+        print("  [OK] configuracion_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando configuracion_bp: {e}")
+        print(f"  [ERR] Error registrando configuracion_bp: {e}")
         
     try:
         app.register_blueprint(modulos_bp, url_prefix='/api/modulos')
-        print("  ✅ modulos_bp registrado")
+        print("  [OK] modulos_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando modulos_bp: {e}")
+        print(f"  [ERR] Error registrando modulos_bp: {e}")
         
     try:
         app.register_blueprint(permisos_bp, url_prefix='/api/permisos')
-        print("  ✅ permisos_bp registrado")
+        print("  [OK] permisos_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando permisos_bp: {e}")
+        print(f"  [ERR] Error registrando permisos_bp: {e}")
         
     try:
         app.register_blueprint(proveedores_bp, url_prefix='/api/proveedores')
-        print("  ✅ proveedores_bp registrado")
+        print("  [OK] proveedores_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando proveedores_bp: {e}")
+        print(f"  [ERR] Error registrando proveedores_bp: {e}")
         
     try:
         app.register_blueprint(alertas_bp, url_prefix='/api/alertas')
-        print("  ✅ alertas_bp registrado")
+        print("  [OK] alertas_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando alertas_bp: {e}")
+        print(f"  [ERR] Error registrando alertas_bp: {e}")
         
     try:
         app.register_blueprint(sistema_bp, url_prefix='/api/sistema')
-        print("  ✅ sistema_bp registrado")
+        print("  [OK] sistema_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando sistema_bp: {e}")
+        print(f"  [ERR] Error registrando sistema_bp: {e}")
         
     try:
         app.register_blueprint(ia_bp, url_prefix='/api/ia')
-        print("  ✅ ia_bp registrado")
+        print("  [OK] ia_bp registrado")
     except Exception as e:
-        print(f"  ❌ Error registrando ia_bp: {e}")
+        print(f"  [ERR] Error registrando ia_bp: {e}")
+
+    try:
+        app.register_blueprint(proceso_compra_bp, url_prefix='/api/proceso-compra')
+        print("  [OK] proceso_compra_bp registrado")
+    except Exception as e:
+        print(f"  [ERR] Error registrando proceso_compra_bp: {e}")
         
-    print("✅ Blueprints registrados")
+    print("Blueprints registrados")
 
     # Registrar rutas raíz para templates HTML
-    print("🔄 Registrando rutas raíz...")
+    print("Registrando rutas raíz...")
     
     @app.route('/')
     def index():
@@ -220,7 +227,7 @@ def create_app(config_env=None):
         """Página del módulo de alertas"""
         return render_template('modules/alertas_recomendaciones.html')
     
-    print("✅ Rutas raíz registradas")
+    print("Rutas raíz registradas")
 
     # Registrar manejadores de errores
     register_error_handlers(app)

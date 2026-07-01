@@ -20,6 +20,7 @@ from src.models import db
 from src.models.requisiciones import Requisicion, RequisicionDetalle, RequisicionEstado
 from src.models.inventario import Producto
 from src.models.usuarios import Usuario
+from src.services.proceso_compra_service import ProcesoCompraService
 from src.utils.auth_decorators import require_role, require_permission, require_auth, jwt_required_flexible
 from sqlalchemy import func
 import os
@@ -28,6 +29,7 @@ requisiciones_bp = Blueprint('requisiciones', __name__, url_prefix='/api/requisi
 
 
 @requisiciones_bp.route('/requisiciones', methods=['GET'])
+@jwt_required()
 def get_requisiciones():
     """Obtener lista de requisiciones"""
     try:
@@ -244,7 +246,7 @@ def delete_requisicion(id):
             return jsonify({'error': 'Requisición no encontrada'}), 404
         
         # Si fue aprobada, restaurar stock antes de eliminar
-        if req.estado == 'Aprobado':
+        if req.estado == 'Aprobada':
             for detalle in req.detalles:
                 if detalle.producto:
                     producto = detalle.producto
@@ -286,12 +288,13 @@ def aprobar_requisicion(id):
     """Aprobar requisición y descontar stock automáticamente"""
     try:
         from src.models.inventario import MovimientoInventario
+        usuario_id = int(get_jwt_identity())
         
         req = Requisicion.query.get(id)
         if not req:
             return jsonify({'error': 'Requisición no encontrada'}), 404
         
-        req.estado = 'Aprobado'
+        req.estado = 'Aprobada'
         
         # Descontar stock de cada artículo en la requisición
         for detalle in req.detalles:
@@ -315,13 +318,21 @@ def aprobar_requisicion(id):
                     cantidad=cantidad,
                     referencia_tipo='requisicion',
                     referencia_id=req.id,
-                    usuario_id=req.solicitante_id,
+                    usuario_id=usuario_id,
                     observaciones=f"Salida por Requisición {req.numero} aprobada"
                 )
                 db.session.add(movimiento)
+
+        # Iniciar flujo de proceso de compra de forma atómica con la aprobación
+        ProcesoCompraService.iniciar_proceso_compra(
+            requisicion_id=req.id,
+            usuario_id=usuario_id,
+            observaciones="Solicitud generada automáticamente al aprobar requisición",
+            auto_commit=False
+        )
         
         db.session.commit()
-        return jsonify({'mensaje': 'Aprobado y stock descontado'}), 200
+        return jsonify({'mensaje': 'Aprobada y stock descontado'}), 200
     except Exception as e:
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
@@ -339,7 +350,7 @@ def rechazar_requisicion(id):
             return jsonify({'error': 'Requisición no encontrada'}), 404
         
         # Si fue aprobada, restaurar stock
-        if req.estado == 'Aprobado':
+        if req.estado == 'Aprobada':
             for detalle in req.detalles:
                 if detalle.producto:
                     producto = detalle.producto
@@ -364,9 +375,9 @@ def rechazar_requisicion(id):
                     )
                     db.session.add(movimiento)
         
-        req.estado = 'Rechazado'
+        req.estado = 'Rechazada'
         db.session.commit()
-        return jsonify({'mensaje': 'Rechazado y stock restaurado'}), 200
+        return jsonify({'mensaje': 'Rechazada y stock restaurado'}), 200
     except Exception as e:
         db.session.rollback()
         return jsonify({'error': str(e)}), 500
@@ -1073,4 +1084,3 @@ def exportar_excel_requisicion(id):
         import traceback
         traceback.print_exc()
         return jsonify({'error': str(e)}), 500
-

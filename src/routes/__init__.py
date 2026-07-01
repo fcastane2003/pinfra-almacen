@@ -15,9 +15,11 @@ from .proveedores import proveedores_bp
 from .alertas import alertas_bp
 from .sistema import sistema_bp
 from .ia import ia_bp
+from .proceso_compra import proceso_compra_bp
 
 __all__ = [
     'auth_bp', 'inventario_bp', 'requisiciones_bp', 'usuarios_bp',
     'compras_bp', 'reportes_bp', 'configuracion_bp', 'modulos_bp',
-    'permisos_bp', 'proveedores_bp', 'alertas_bp', 'sistema_bp', 'ia_bp'
+    'permisos_bp', 'proveedores_bp', 'alertas_bp', 'sistema_bp', 'ia_bp',
+    'proceso_compra_bp'
 ]
