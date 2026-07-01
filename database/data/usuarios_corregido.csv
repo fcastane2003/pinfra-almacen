@@ -1,0 +1,17 @@
+id,codigo,nombre,email,password,rol,turno,area,activo
+1,USR-001,Francisco Castaneda,francisco@almacen.mx,admin123,Administrador,Matutino,Administracion,1
+2,USR-002,Maria Lopez,maria@almacen.mx,pass456,Gerente,Vespertino,Almacen,1
+3,USR-003,Juan Rodriguez,juan@almacen.mx,pass789,Supervisor,Matutino,Almacen,1
+4,USR-004,Ana Garcia,ana@almacen.mx,pass101,Operario,Nocturno,Almacen,1
+5,USR-005,Carlos Mendez,carlos@almacen.mx,pass202,Operario,Matutino,Servicios Generales,1
+6,USR-006,Laura Fernandez,laura@almacen.mx,pass303,Jefe Compras,Vespertino,Compras,1
+7,USR-007,Roberto Sanchez,roberto@almacen.mx,pass404,Contador,Matutino,Finanzas,1
+8,USR-008,Sofia Ramirez,sofia@almacen.mx,pass505,Vendedor,Vespertino,Ventas,1
+9,USR-009,Miguel Torres,miguel@almacen.mx,pass606,Operario,Nocturno,Almacen,1
+10,USR-010,Patricia Vargas,patricia@almacen.mx,pass707,Recepcionista,Matutino,Administracion,1
+11,USR-011,Diego Morales,diego@almacen.mx,pass808,Repartidor,Matutino,Logistica,1
+12,USR-012,Elena Romero,elena@almacen.mx,pass909,Analista,Vespertino,Sistemas,1
+13,USR-013,Antonio Gutierrez,antonio@almacen.mx,pass010,Supervisor,Matutino,Logistica,1
+
+14,USR-014,Pedro Pérez,pedro@almacen.mx,pass111,Supervisor de Mantenimiento,Matutino,Mantenimiento,1
+15,USR-015,Lucia Díaz,lucia@almacen.mx,pass222,Mantenimiento,Vespertino,Mantenimiento,1

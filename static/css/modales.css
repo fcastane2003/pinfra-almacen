@@ -1,0 +1,368 @@
+/**
+ * ESTILOS ESTÁNDAR PARA MODALES FLOTANTES
+ * Almacén PINFRA v2.0
+ * 
+ * Este archivo estandariza el diseño de todas las ventanas emergentes (modales)
+ * para que tengan un aspecto consistente, flotante y moderno
+ */
+
+/* =================================================================================
+   MODALES FLOTANTES - ESTILOS GLOBALES
+   ================================================================================= */
+
+/* Superposición (backdrop) */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Contenedor principal de la modal */
+.modal-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    animation: slideInModal 0.3s ease-out;
+    z-index: 1050;
+}
+
+/* Modal responsiva en dispositivos pequeños */
+@media (max-width: 768px) {
+    .modal-dialog {
+        width: 95%;
+        max-width: 90vw;
+    }
+}
+
+/* Animación de entrada */
+@keyframes slideInModal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Contenido de la modal */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header de la modal */
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.modal-header .modal-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* Body de la modal */
+.modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+    flex: 1;
+    background-color: #ffffff;
+}
+
+/* Scroll suave en modal body */
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Footer de la modal */
+.modal-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Botones en modal */
+.modal-footer .btn {
+    padding: 0.6rem 1.2rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.modal-footer .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+}
+
+.modal-footer .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.modal-footer .btn-secondary {
+    background-color: #e9ecef;
+    color: #495057;
+    border: none;
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: #dee2e6;
+}
+
+/* =================================================================================
+   ESTILOS ESPECÍFICOS PARA DIFERENTES TIPOS DE CONTENIDO
+   ================================================================================= */
+
+/* Formularios en modales */
+.modal-body .form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    padding: 0.75rem 0.75rem;
+    transition: border-color 0.2s;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.1);
+}
+
+/* Tablas en modales */
+.modal-body table {
+    border-collapse: collapse;
+}
+
+.modal-body table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.modal-body table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.modal-body table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Alertas en modales */
+.modal-body .alert {
+    border-radius: 6px;
+    border: none;
+}
+
+.modal-body .alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.modal-body .alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.modal-body .alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* =================================================================================
+   MODALES GRANDES (para contenido extenso)
+   ================================================================================= */
+
+.modal-dialog.modal-lg {
+    max-width: 900px;
+}
+
+/* =================================================================================
+   MODALES PEQUEÑOS
+   ================================================================================= */
+
+.modal-dialog.modal-sm {
+    max-width: 400px;
+}
+
+/* =================================================================================
+   ESTADOS DE TRANSICIÓN
+   ================================================================================= */
+
+/* Modal mostrándose */
+.modal.show .modal-dialog {
+    transform: translate(-50%, -50%);
+}
+
+/* Modal ocultándose */
+.modal:not(.show) .modal-dialog {
+    transform: translate(-50%, -48%);
+}
+
+/* =================================================================================
+   SCROLL BLOQUEADO EN BODY
+   ================================================================================= */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* =================================================================================
+   COMPATIBILIDAD CON MODALES ESPECÍFICAS
+   ================================================================================= */
+
+/* Modal de Producto */
+#modalProducto .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Detalles */
+#modalDetalles .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Requisiciones */
+#modalRequisicion .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Compras */
+#modalOrdenCompra .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Usuarios */
+#modalUsuario .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Proveedores */
+#modalProveedor .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Modal de Configuración */
+#modalConfiguracion .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* =================================================================================
+   MEJORAS DE ACCESIBILIDAD
+   ================================================================================= */
+
+/* Focus visible para navegación con teclado */
+.modal-header .btn-close:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.modal-footer .btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* =================================================================================
+   ANIMACIONES ADICIONALES
+   ================================================================================= */
+
+/* Entrada suave */
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    animation: fadeInModal 0.3s ease-out;
+}
+
+/* Hover en botones */
+.modal-footer .btn:not(:disabled) {
+    cursor: pointer;
+}
+
+/* =================================================================================
+   SOPORTE PARA TEMAS OSCUROS (futuro)
+   ================================================================================= */
+
+@media (prefers-color-scheme: dark) {
+    .modal-content {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+    }
+    
+    .modal-header {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b5b95 100%);
+    }
+    
+    .modal-body {
+        background-color: #1e1e1e;
+    }
+    
+    .modal-footer {
+        background-color: #2a2a2a;
+        border-top-color: #444;
+    }
+    
+    .modal-body .form-control,
+    .modal-body .form-select {
+        background-color: #2a2a2a;
+        border-color: #444;
+        color: #e0e0e0;
+    }
+}

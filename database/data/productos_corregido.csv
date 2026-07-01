@@ -1,0 +1,75 @@
+id,sku,nombre,descripcion,marca_id,categoria_id,unidad_medida_id,stock_minimo,stock_maximo,costo_unitario,precio_unitario,activo
+1,PROD-001,Laptop Lenovo ThinkPad E14,Laptop 14 pulgadas Intel i5 8GB RAM,1,1,1,5,50,450.00,750.00,1
+2,PROD-002,Monitor LG 27 inch 4K,Monitor 27 pulgadas resolucion 4K,2,1,1,3,30,350.00,600.00,1
+3,PROD-003,Teclado Mecanico Corsair,Teclado Gaming RGB,3,2,2,10,100,80.00,150.00,1
+4,PROD-004,Mouse Logitech MX Master,Mouse inalambrico profesional,2,2,2,15,150,50.00,100.00,1
+5,PROD-005,Escritorio Ejecutivo Negro,Escritorio de madera 1.5m,4,3,1,2,20,200.00,450.00,1
+6,PROD-006,Silla Ergonomica Negra,Silla ejecutiva con soporte lumbar,5,3,1,4,40,180.00,400.00,1
+7,PROD-007,Aspiradoras Industriales,Aspiradora trifasica 2000W,6,4,3,1,15,500.00,1200.00,1
+8,PROD-008,Cable HDMI 1.8m,Cable de conexion video,7,5,2,50,500,5.00,15.00,1
+9,PROD-009,Adaptador USB Tipo C,Adaptador multiples puertos,3,5,2,20,200,15.00,45.00,1
+10,PROD-010,Webcam Logitech HD,Webcam 1080p USB,2,2,2,5,50,60.00,120.00,1
+11,PROD-011,Auriculares Sony WH-1000,Auriculares Bluetooth ANC,8,2,2,3,40,200.00,450.00,1
+12,PROD-012,Impresora HP LaserJet,Impresora multifuncion laser,9,1,1,2,20,400.00,850.00,1
+13,PROD-013,Papel A4 Ream 500 hojas,Papel blanco premium 80g,7,6,4,100,1000,3.00,8.00,1
+14,PROD-014,Tinta Cartucho Negro,Cartucho tinta impresora HP,10,6,2,30,300,25.00,60.00,1
+15,PROD-015,Carpeta Plastica Azul,Carpeta archivo 12 divisiones,11,7,5,50,500,2.00,6.00,1
+16,PROD-016,Escritorio 1.2m Nogal,Escritorio de madera laminada,4,3,1,3,25,180.00,400.00,1
+17,PROD-017,Lamparita de Escritorio,Lampara LED 40W blanca,12,8,1,8,80,25.00,60.00,1
+18,PROD-018,Cafetera Electrica 12 tazas,Cafetera automatica,13,9,1,2,15,45.00,120.00,1
+19,PROD-019,Microondas 1000W,Microondas digital 30L,14,9,1,1,10,150.00,350.00,1
+20,PROD-020,Refrigerador Oficina,Mini refrigerador 110L,15,9,1,1,8,250.00,600.00,1
+21,PROD-021,Botella Agua Reutilizable,Botella acero inoxidable 750ml,16,10,6,20,200,8.00,25.00,1
+22,PROD-022,Termo Cafe 1 Litro,Termo aislante para cafe,17,10,7,10,100,12.00,35.00,1
+23,PROD-023,Vaso Plastico Desechable,Vasos plasticos 200ml paquete 100,18,10,8,50,500,5.00,15.00,1
+24,PROD-024,Plato Plastico Desechable,Platos plasticos paquete 50,18,10,8,30,300,3.00,10.00,1
+25,PROD-025,Cuchara Tenedor Kit,Kit plastico desechable paquete 100,18,10,8,40,400,4.00,12.00,1
+26,PROD-026,Servilleta Papel Blanca,Servilletas papel paquete 100,19,10,9,60,600,2.00,7.00,1
+27,PROD-027,Mantel Plastico Blanco,Mantel plastico desechable,20,10,5,15,150,5.00,18.00,1
+28,PROD-028,Papel Higienico Rollo,Papel higienico 2 capas paquete 12,19,10,10,100,1000,8.00,20.00,1
+29,PROD-029,Papel Toalla Rollo,Papel toalla paquete 6 rollos,19,10,10,80,800,5.00,15.00,1
+30,PROD-030,Jabon Liquido Dispensador,Jabon para manos 5L,21,11,11,5,50,15.00,45.00,1
+31,PROD-031,Desinfectante Multiuso,Desinfectante 1 litro,22,11,11,10,100,8.00,25.00,1
+32,PROD-032,Escoba Plastica,Escoba para limpieza,23,12,1,10,100,5.00,15.00,1
+33,PROD-033,Recogedora Metal,Recogedora con mango largo,24,12,1,8,80,8.00,20.00,1
+34,PROD-034,Trapeador Microfibra,Trapeador con refil,25,12,1,5,50,12.00,35.00,1
+35,PROD-035,Balde Plastico 20L,Balde resistente color rojo,26,12,1,8,80,8.00,22.00,1
+36,PROD-036,Guantes Nitrilo Caja 100,Guantes proteccion latex free,27,11,12,20,200,15.00,40.00,1
+37,PROD-037,Mascarilla N95 Caja 50,Mascarilla proteccion respiratoria,28,11,12,50,500,20.00,50.00,1
+38,PROD-038,Extintor ABC 2kg,Extintor polvo seco,29,13,1,3,20,45.00,120.00,1
+39,PROD-039,Botiquín Primeros Auxilios,Botiquín basico equipado,30,13,1,2,15,60.00,150.00,1
+40,PROD-040,Casco Seguridad Amarillo,Casco industrial proteccion,31,13,1,5,50,15.00,40.00,1
+41,PROD-041,Chaleco Reflectivo Naranja,Chaleco seguridad alta visibilidad,32,13,1,10,100,12.00,35.00,1
+42,PROD-042,Botas Seguridad Acero,Botas industrial acero inoxidable,33,13,1,5,40,80.00,180.00,1
+43,PROD-043,Documento Storage Box,Caja archivo A4 carton,34,14,1,50,500,2.50,7.00,1
+44,PROD-044,Archivero 4 Gavetas Metal,Archivero vertical 4 gavetas,35,14,1,2,15,200.00,450.00,1
+45,PROD-045,Estanteria Metalica 5 Niveles,Estanteria industrial,36,14,1,3,25,180.00,400.00,1
+46,PROD-046,Perchero Madera,Perchero pared 5 ganchos,37,14,1,5,50,25.00,60.00,1
+47,PROD-047,Pizarra Blanca Magnetica,Pizarra 120x90cm marco plastico,38,15,1,8,80,35.00,90.00,1
+48,PROD-048,Marcador Permanente Negro,Marcadores paquete 12 unidades,39,15,2,30,300,5.00,15.00,1
+49,PROD-049,Post-it Amarillo 100 hojas,Post-it 76x76mm color amarillo,40,15,13,50,500,1.50,5.00,1
+50,PROD-050,Cinta Adhesiva Transparente,Cinta scotch 18mm x 50m,41,15,2,40,400,2.00,8.00,1
+51,PROD-051,Pegamento UHU 35ml,Pegamento liquido tipex,42,15,14,20,200,3.00,10.00,1
+52,PROD-052,Tijera Oficina Acero,Tijera corte recto 25cm,43,15,1,15,150,8.00,22.00,1
+53,PROD-053,Perforador Papel 2 Agujeros,Perforador basico metal,44,15,1,10,100,15.00,40.00,1
+54,PROD-054,Engrapador Metalico,Engrapador resistente 25 hojas,45,15,1,8,80,12.00,35.00,1
+55,PROD-055,Grapas Cajon 1000 unidades,Grapas calibre 26,46,15,15,50,500,1.50,5.00,1
+56,PROD-056,Crayola 24 Colores,Crayolas surtidas paquete,47,15,13,40,400,2.50,7.00,1
+57,PROD-057,Lapiz Grafito HB,Lapices tradicionales paquete 12,48,15,2,100,1000,2.00,6.00,1
+58,PROD-058,Borrador Blanco PVC,Borradores para lapiz paquete 20,49,15,16,60,600,1.00,4.00,1
+59,PROD-059,Pluma Gel Azul,Pluma gel 0.7mm paquete 10,50,15,2,80,800,3.00,10.00,1
+60,PROD-060,Mochila Escolar Azul,Mochila capacidad 30L,51,16,1,10,80,45.00,120.00,1
+61,PROD-061,Lonchera Plastica Roja,Lonchera almuerzo 2 niveles,52,16,1,15,150,15.00,45.00,1
+62,PROD-062,Bolsa Plastica Biodegradable,Bolsas comestibles 20x30cm,53,17,17,200,2000,0.50,2.00,1
+63,PROD-063,Bolsa Papel Kraft,Bolsas kraft 22x12cm paquete 100,54,17,17,100,1000,5.00,15.00,1
+64,PROD-064,Caja Carton Corrugado,Cajas carton ondulado 30x20x20,55,17,1,80,800,3.00,10.00,1
+65,PROD-065,Packing Tape Claro,Cinta embalaje 48mm x 100m,56,17,18,30,300,4.00,12.00,1
+66,PROD-066,Etiqueta Blanca Adhesiva,Etiquetas 10x10cm rollo 500,57,17,19,50,500,8.00,25.00,1
+67,PROD-067,Marcador Permanente Rojo,Marcadores oleo rojo paquete 10,39,15,2,20,200,4.00,12.00,1
+68,PROD-068,Resaltador Amarillo,Resaltadores fluorescentes paq 6,58,15,2,40,400,3.00,10.00,1
+69,PROD-069,Corrector Liquido Tipex,Corrector tipex 20ml,42,15,14,30,300,4.00,12.00,1
+70,PROD-070,Anotador Espiral Rayado,Cuaderno espiral 100 hojas,59,18,20,50,500,3.00,8.00,1
+71,PROD-071,Agenda 2025 Ejecutiva,Agenda planificador anual,60,18,20,15,150,12.00,35.00,1
+72,PROD-072,Separador Carton Multicolor,Separadores 5 divisiones,61,18,5,40,400,2.50,7.00,1
+73,PROD-073,Goma Elastica Colores,Gomitas elasticas paquete 100,62,19,21,100,1000,1.00,3.00,1
+74,PROD-074,Sujetapapeles Metalico,Sujetapapeles 28mm caja 100,63,20,15,80,800,2.00,7.00,1
