@@ -107,9 +107,9 @@ class InventarioService:
         else:
             orden = Lote.fecha_entrada.asc()
         
-        lotes = Lote.query.filter_by(
-            producto_id=producto_id,
-            cantidad_disponible__gt=0
+        lotes = Lote.query.filter(
+            Lote.producto_id == producto_id,
+            Lote.cantidad_disponible > 0
         ).order_by(orden).all()
         
         lotes_utilizados = []

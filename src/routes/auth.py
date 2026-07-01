@@ -8,6 +8,9 @@ from src.models import Usuario, db
 from src.utils.security import rate_limit
 from src.utils.rate_limiter import rate_limit_login, rate_limit_api
 from src.services.audit_service import SystemLogger
+import logging
+
+logger = logging.getLogger(__name__)
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -16,6 +19,10 @@ auth_bp = Blueprint('auth', __name__)
 def test_login():
     """Endpoint de prueba para login sin rate limiting"""
     try:
+        from flask import current_app
+        if not (current_app.config.get('DEBUG') or current_app.config.get('TESTING')):
+            return jsonify({'error': 'Endpoint no disponible en este entorno'}), 404
+
         data = request.get_json()
         
         if not data or not data.get('username') or not data.get('password'):
@@ -46,11 +53,11 @@ def test_login():
         
         # Crear tokens JWT
         access_token = create_access_token(
-            identity=usuario.id,
+            identity=str(usuario.id),
             expires_delta=timedelta(hours=8)
         )
         refresh_token = create_refresh_token(
-            identity=usuario.id,
+            identity=str(usuario.id),
             expires_delta=timedelta(days=7)
         )
         
@@ -68,23 +75,15 @@ def test_login():
         }), 200
         
     except Exception as e:
-        print(f"[ERROR TEST LOGIN] {str(e)}")
-        import traceback
-        traceback.print_exc()
+        logger.exception("Error en test_login")
         return jsonify({'error': f'Error en servidor: {str(e)}'}), 500
 
 
 @auth_bp.route('/login', methods=['POST'])
 def login():
     """Endpoint de login - Sin rate limit para permitir reintentos"""
-    print(f"[DEBUG LOGIN] ===== INICIANDO LOGIN =====")
     try:
         data = request.get_json()
-        
-        if not data or not data.get('username') or not data.get('password'):
-            return jsonify({'error': 'Username y password requeridos'}), 400
-        
-        usuario = Usuario.query.filter_by(username=data['username']).first()
         
         if not data or not data.get('username') or not data.get('password'):
             return jsonify({'error': 'Username y password requeridos'}), 400
@@ -104,16 +103,9 @@ def login():
             return jsonify({'error': f'Usuario bloqueado por {minutos} minutos'}), 401
         
         # Verificar contraseña
-        print(f"[DEBUG LOGIN] Verificando contraseña para usuario: {usuario.username}")
-        print(f"[DEBUG LOGIN] Password hash type: {type(usuario.password_hash)}")
-        print(f"[DEBUG LOGIN] Password hash length: {len(usuario.password_hash) if usuario.password_hash else 0}")
-        print(f"[DEBUG LOGIN] Password input: '{data['password']}'")
-        
         password_valida = usuario.verify_password(data['password'])
-        print(f"[DEBUG LOGIN] verify_password result: {password_valida}")
         
         if not password_valida:
-            print(f"[DEBUG LOGIN] CONTRASEÑA INVÁLIDA - INCREMENTANDO INTENTOS FALLIDOS")
             usuario.intentos_fallidos += 1
             
             # Bloquear después de 5 intentos
@@ -128,8 +120,6 @@ def login():
             }), 401
         
         # Contraseña correcta - continuar con login exitoso
-        print(f"[DEBUG LOGIN] CONTRASEÑA VÁLIDA - CONTINUANDO CON LOGIN EXITOSO")
-        
         # Reset intentos fallidos y bloqueo
         usuario.intentos_fallidos = 0
         usuario.bloqueado_hasta = None
@@ -152,11 +142,11 @@ def login():
         
         # Crear tokens JWT
         access_token = create_access_token(
-            identity=usuario.id,
+            identity=str(usuario.id),
             expires_delta=timedelta(hours=8)
         )
         refresh_token = create_refresh_token(
-            identity=usuario.id,
+            identity=str(usuario.id),
             expires_delta=timedelta(days=7)
         )
         
@@ -174,9 +164,7 @@ def login():
         }), 200
         
     except Exception as e:
-        print(f"[ERROR LOGIN] {str(e)}")
-        import traceback
-        traceback.print_exc()
+        logger.exception("Error en login")
         return jsonify({'error': f'Error en servidor: {str(e)}'}), 500
 
 
@@ -187,7 +175,7 @@ def refresh():
     usuario_id = int(get_jwt_identity())
     
     new_access_token = create_access_token(
-        identity=usuario_id,
+        identity=str(usuario_id),
         expires_delta=timedelta(hours=8)
     )
     
