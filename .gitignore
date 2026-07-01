@@ -1,7 +1,55 @@
+venv/
+env/
+.venv/
 __pycache__/
 *.pyc
-.venv/
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Base de datos
+database/almacen.db
+database/almacen.db-journal
+
+# Archivos de entorno
 .env
+.env.local
+
+# Uploads
+uploads/
+
+# Logs
+*.log
+logs/
+
+# Backups
+*.bak
+*.backup
 database/backups/
 
-
+# Archivos temporales
+tmp/
+temp/
+*.tmp
